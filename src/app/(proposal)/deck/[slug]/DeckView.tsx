@@ -216,6 +216,28 @@ export default function DeckView({ d }: { d: Deck }) {
         </div>
       </section>
 
+      {/* 2c. Venue walk-through video (Djarum: smoking area) */}
+      {d.venue.walkthrough && (
+        <section className="dk-slide">
+          <div className="dk-wrap">
+            <h2 className="dk-h">{d.venue.walkthrough.title}</h2>
+            <div className="dk-split dk-walk">
+              <div className="dk-walk-video">
+                <Shot p={d.venue.walkthrough.video} />
+              </div>
+              <div>
+                <p className="dk-lead">{d.venue.walkthrough.lead}</p>
+                <ol className="dk-walk-stops">
+                  {d.venue.walkthrough.stops.map((s) => (
+                    <li key={s}>{s}</li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* 3. Case study */}
       <section className="dk-slide">
         <div className="dk-wrap">
@@ -333,6 +355,34 @@ export default function DeckView({ d }: { d: Deck }) {
                 <Shot p={d.live.photo} />
               </div>
             )}
+            {d.live.photos && d.live.photos.length > 0 && (
+              <div className="dk-shots dk-live-shots">
+                {d.live.photos.map((p) => (
+                  <Shot key={p.label} p={p} />
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+      )}
+
+      {/* 6c. How the brand looks on the live reaction (Djarum) */}
+      {d.live?.mockup && (
+        <section className="dk-slide">
+          <div className="dk-wrap">
+            <h2 className="dk-h">{d.live.mockup.title}</h2>
+            <p className="dk-lead">{d.live.mockup.lead}</p>
+            <div className="dk-shots dk-shots-1 dk-natural dk-mockup">
+              <Shot p={d.live.mockup.photo} />
+            </div>
+            <ul className="dk-points dk-points-grid dk-mockup-points">
+              {d.live.mockup.points.map((pt) => (
+                <li key={pt.name}>
+                  <b>{pt.name}</b>
+                  <span>{pt.detail}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       )}
