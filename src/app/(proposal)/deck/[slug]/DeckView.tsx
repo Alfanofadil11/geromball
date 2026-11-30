@@ -308,14 +308,14 @@ export default function DeckView({ d }: { d: Deck }) {
         <section className="dk-slide">
           <div className="dk-wrap">
             <h2 className="dk-h">
-              Tiket masuk <i>{d.ticket.price}</i>
+              {d.ticket.title ?? "Tiket masuk"} <i>{d.ticket.price}</i>
             </h2>
             <div className="dk-ticket">
               <div className="dk-ticket-stub">
                 {d.ticket.status && (
                   <span className="dk-badge dk-badge-tbc">To be confirmed</span>
                 )}
-                <small>Tiket nobar</small>
+                <small>{d.ticket.label ?? "Tiket nobar"}</small>
                 <b>{d.ticket.price}</b>
                 <span>
                   {d.match.home} vs {d.match.away}
@@ -415,7 +415,9 @@ export default function DeckView({ d }: { d: Deck }) {
               <b>{d.match.kickoff}</b>
             </li>
           </ul>
+          {(d.tbc.length > 0 || d.contacts.length > 0) && (
           <div className="dk-close">
+            {d.tbc.length > 0 && (
             <div className="dk-tbc">
               <h3>Masih perlu dikonfirmasi</h3>
               <ul>
@@ -424,6 +426,8 @@ export default function DeckView({ d }: { d: Deck }) {
                 ))}
               </ul>
             </div>
+            )}
+            {d.contacts.length > 0 && (
             <ul className="dk-contacts">
               {d.contacts.map((c) => (
                 <li key={c.name}>
@@ -442,7 +446,9 @@ export default function DeckView({ d }: { d: Deck }) {
                 </li>
               ))}
             </ul>
+            )}
           </div>
+          )}
         </div>
       </section>
     </div>

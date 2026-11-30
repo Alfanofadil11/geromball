@@ -243,7 +243,7 @@ html:has(.dk) {
     max-height: 70svh;
   }
 }
-/* live reaction mockup: 16:10 frame on black, five overlay points in one row on desktop */
+/* live reaction mockup: 16:10 frame on black, four overlay points in one row on desktop */
 .dk-natural.dk-mockup .dk-shot {
   aspect-ratio: 16 / 10;
   width: auto;
@@ -254,7 +254,7 @@ html:has(.dk) {
   object-fit: cover;
 }
 .dk-points-grid.dk-mockup-points {
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   margin-top: 20px;
 }
 @media (max-width: 860px) {

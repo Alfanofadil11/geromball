@@ -27,7 +27,8 @@ export type Deck = {
   rundown: { step: string; detail: string; time?: string; cta?: boolean }[];
   brand: { title: string; lead: string; points: { name: string; detail: string }[]; photo?: Photo };
   live?: { title: string; lead: string; badge?: string; stats?: { value: string; label: string }[]; photo?: Photo; photos?: Photo[]; mockup?: { title: string; lead: string; photo: Photo; points: { name: string; detail: string }[] } };
-  ticket?: { price: string; gets: string[]; note: string; status?: string };
+  // title defaults to "Tiket masuk", label (on the ticket stub) to "Tiket nobar"
+  ticket?: { price: string; gets: string[]; note: string; status?: string; title?: string; label?: string };
   tbc: string[];
   contacts: { name: string; role?: string; whatsapp?: string; email?: string }[];
 };

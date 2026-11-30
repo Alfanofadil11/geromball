@@ -1,4 +1,4 @@
-import { brandingPhoto, brandingSpots, caseStudy, contacts, venue } from "./shared";
+import { brandingPhoto, brandingSpots, caseStudy, venue } from "./shared";
 import type { Deck } from "./types";
 
 const match: Deck["match"] = { home: "Chelsea", away: "Liverpool", day: "Sabtu", date: "5 Desember 2026", kickoff: "19.30 WIB", eventStart: "17.00 WIB", gateOpen: "16.00 WIB" };
@@ -41,7 +41,6 @@ export const djarumNobar: Deck = {
     { step: "Babak pertama", time: "19.30–20.15", detail: "Nobar dan live reaction." },
     { step: "Djarum Session", time: "20.15–20.30", detail: "Half time: bahas babak pertama dan sesi bebas dari Djarum Super.", cta: true },
     { step: "Babak kedua", time: "20.30–21.15", detail: "Nobar dan live reaction." },
-    { step: "Bahas after-match", time: "21.15–21.45", detail: "Ngobrol setelah pertandingan sampai selesai." },
   ],
   brand: {
     title: "Djarum Super di venue dan di layar",
@@ -78,7 +77,6 @@ export const djarumNobar: Deck = {
       points: [
         { name: "Squeeze frame Djarum Super", detail: "Aset frame yang sama dengan Pojok Debat, tampil sepanjang live." },
         { name: "Logo dan peringatan", detail: "Logo Djarum Super dan peringatan kesehatan 21+ di kolom kiri dan pojok kanan atas." },
-        { name: "Tagline", detail: "FEEL THE SUPER MOMENT di band bawah." },
         { name: "Scoreboard", detail: "Skor dan waktu pertandingan live dari Geromball." },
         { name: "Di venue", detail: "Display dan produk Djarum Super di meja talent, ikut tertangkap kamera." },
       ],
@@ -86,11 +84,14 @@ export const djarumNobar: Deck = {
   },
   // HTM per person for the reservation, confirmed by Fadil on 30 Nov 2026.
   ticket: {
-    price: "Rp 35 rb",
+    title: "Reservasi Nobar",
+    label: "Reservasi nobar",
+    price: "35k",
     gets: ["1 free drink", "1 bungkus rokok Djarum Super"],
-    note: "HTM reservasi Rp 35 rb per orang, sudah termasuk 1 free drink dan 1 bungkus rokok Djarum Super. Rokok hanya diberikan kepada penonton berusia 21 tahun ke atas.",
+    note: "Reservasi nobar 35k per orang, sudah termasuk 1 free drink dan 1 bungkus rokok Djarum Super. Rokok hanya diberikan kepada penonton berusia 21 tahun ke atas.",
   },
-  tbc: ["Penempatan branding dan produk Djarum Super"],
-  contacts,
+  // The match day slide shows no "still to confirm" list and no contact block for Djarum (Fadil, 30 Nov 2026).
+  tbc: [],
+  contacts: [],
 };
 
