@@ -308,14 +308,14 @@ export default function DeckView({ d }: { d: Deck }) {
         <section className="dk-slide">
           <div className="dk-wrap">
             <h2 className="dk-h">
-              Tiket masuk <i>{d.ticket.price}</i>
+              {d.ticket.title ?? "Tiket masuk"} <i>{d.ticket.price}</i>
             </h2>
             <div className="dk-ticket">
               <div className="dk-ticket-stub">
                 {d.ticket.status && (
                   <span className="dk-badge dk-badge-tbc">To be confirmed</span>
                 )}
-                <small>Tiket nobar</small>
+                <small>{d.ticket.label ?? "Tiket nobar"}</small>
                 <b>{d.ticket.price}</b>
                 <span>
                   {d.match.home} vs {d.match.away}

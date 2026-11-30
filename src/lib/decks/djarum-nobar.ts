@@ -84,9 +84,11 @@ export const djarumNobar: Deck = {
   },
   // HTM per person for the reservation, confirmed by Fadil on 30 Nov 2026.
   ticket: {
-    price: "Rp 35 rb",
+    title: "Reservasi Nobar",
+    label: "Reservasi nobar",
+    price: "35k",
     gets: ["1 free drink", "1 bungkus rokok Djarum Super"],
-    note: "HTM reservasi Rp 35 rb per orang, sudah termasuk 1 free drink dan 1 bungkus rokok Djarum Super. Rokok hanya diberikan kepada penonton berusia 21 tahun ke atas.",
+    note: "Reservasi nobar 35k per orang, sudah termasuk 1 free drink dan 1 bungkus rokok Djarum Super. Rokok hanya diberikan kepada penonton berusia 21 tahun ke atas.",
   },
   // The match day slide shows no "still to confirm" list and no contact block for Djarum (Fadil, 30 Nov 2026).
   tbc: [],
