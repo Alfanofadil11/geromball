@@ -41,7 +41,6 @@ export const djarumNobar: Deck = {
     { step: "Babak pertama", time: "19.30–20.15", detail: "Nobar dan live reaction." },
     { step: "Djarum Session", time: "20.15–20.30", detail: "Half time: bahas babak pertama dan sesi bebas dari Djarum Super.", cta: true },
     { step: "Babak kedua", time: "20.30–21.15", detail: "Nobar dan live reaction." },
-    { step: "Bahas after-match", time: "21.15–21.45", detail: "Ngobrol setelah pertandingan sampai selesai." },
   ],
   brand: {
     title: "Djarum Super di venue dan di layar",
