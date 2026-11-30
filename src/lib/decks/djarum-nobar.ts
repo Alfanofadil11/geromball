@@ -13,7 +13,16 @@ export const djarumNobar: Deck = {
   clientColor: { fill: "#b3121f", onDark: "#ff8a8a" },
   match,
   cover: { line: "Nobar Djarum Super di Geromball Grounds", banner: "/proposal/geromball-hero.webp" },
-  venue,
+  // Walk-through video (25 Nov 2026) of the smoking area used for the nobar, from the parking area to the cafe door.
+  venue: {
+    ...venue,
+    walkthrough: {
+      title: "Area smoking nobar",
+      lead: "Rute penonton dari parkiran sampai pintu masuk kafe. Semua area di rute ini boleh merokok.",
+      video: { label: "Video area smoking nobar, dari parkiran sampai pintu masuk kafe", src: "/deck/grounds/area-smoking-walkthrough.webp", video: "/deck/grounds/area-smoking-walkthrough.mp4" },
+      stops: ["Parkiran motor di depan venue", "Area duduk outdoor", "Pintu masuk Geromball Grounds", "Area dalam dengan TV", "Pintu masuk ke kafe"],
+    },
+  },
   // The 31 Oct soft opening was a Geromball x Djarum nobar.
   caseStudy: {
     ...caseStudy,
@@ -50,6 +59,30 @@ export const djarumNobar: Deck = {
     title: "Nobar dan Live Reaction YouTube",
     badge: "Confirmed",
     lead: "Nobar di Geromball Grounds bisa berjalan bersamaan dengan Live Reaction di YouTube Geromball.",
+    // Photos from a live stream during a nobar (Arsenal vs Man City) at Geromball Grounds.
+    photos: [
+      { label: "Nobar dengan kamera live stream di depan penonton", src: "/deck/grounds/live-stream-1.webp" },
+      { label: "Kamera live stream menghadap layar TV", src: "/deck/grounds/live-stream-2.webp" },
+      { label: "Talent Geromball live reaction bersama penonton", src: "/deck/grounds/live-stream-3.webp" },
+      { label: "Operator streaming di depan monitor switcher", src: "/deck/grounds/live-stream-4.webp" },
+      { label: "Crew live stream ikut menonton bareng", src: "/deck/grounds/live-stream-5.webp" },
+      { label: "Kamera tripod dan operator audio", src: "/deck/grounds/live-stream-6.webp" },
+      { label: "Lampu studio dan layar TV untuk live stream", src: "/deck/grounds/live-stream-7.webp" },
+      { label: "Meja talent saat live reaction", src: "/deck/grounds/live-stream-8.webp" },
+    ],
+    // Mockup: the real Arsenal vs Man City live reaction frame placed inside Djarum Super's own squeeze frame (taken from the Pojok Debat video).
+    mockup: {
+      title: "Tampilan Djarum Super di Live Reaction",
+      lead: "Frame asli live reaction nobar Arsenal vs Man City di Geromball Grounds, dipasang di squeeze frame Djarum Super yang sama dengan Pojok Debat.",
+      photo: { label: "Mockup live reaction nobar dengan squeeze frame Djarum Super", src: "/deck/grounds/live-react-djarum-mockup.webp" },
+      points: [
+        { name: "Squeeze frame Djarum Super", detail: "Aset frame yang sama dengan Pojok Debat, tampil sepanjang live." },
+        { name: "Logo dan peringatan", detail: "Logo Djarum Super dan peringatan kesehatan 21+ di kolom kiri dan pojok kanan atas." },
+        { name: "Tagline", detail: "FEEL THE SUPER MOMENT di band bawah." },
+        { name: "Scoreboard", detail: "Skor dan waktu pertandingan live dari Geromball." },
+        { name: "Di venue", detail: "Display dan produk Djarum Super di meja talent, ikut tertangkap kamera." },
+      ],
+    },
   },
   tbc: ["Penempatan branding dan produk Djarum Super"],
   contacts,

@@ -20,11 +20,13 @@ export type Deck = {
     facilities: string;
     zones: { id: string; kind: string; screen?: string; smoking: boolean }[];
     photos: Photo[];
+    // walk-through video of the venue, shown on its own slide after the floor plan
+    walkthrough?: { title: string; lead: string; video: Photo; stops: string[] };
   };
   caseStudy: { match: string; seats: number; lines: string[]; photos: Photo[] };
   rundown: { step: string; detail: string; time?: string; cta?: boolean }[];
   brand: { title: string; lead: string; points: { name: string; detail: string }[]; photo?: Photo };
-  live?: { title: string; lead: string; badge?: string; stats?: { value: string; label: string }[]; photo?: Photo };
+  live?: { title: string; lead: string; badge?: string; stats?: { value: string; label: string }[]; photo?: Photo; photos?: Photo[]; mockup?: { title: string; lead: string; photo: Photo; points: { name: string; detail: string }[] } };
   ticket?: { price: string; gets: string[]; note: string; status?: string };
   tbc: string[];
   contacts: { name: string; role?: string; whatsapp?: string; email?: string }[];

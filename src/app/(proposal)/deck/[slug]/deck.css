@@ -193,6 +193,89 @@ html:has(.dk) {
   aspect-ratio: 3 / 4;
   max-height: 44svh;
 }
+/* venue walk-through: portrait phone video beside the route */
+.dk-walk {
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 40px;
+}
+.dk-walk-video .dk-shot {
+  aspect-ratio: 9 / 16;
+  width: auto;
+  height: 64svh;
+  max-width: 100%;
+}
+.dk-walk-stops {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: stop;
+  display: grid;
+  gap: 12px;
+}
+.dk-walk-stops li {
+  counter-increment: stop;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 17px;
+  font-weight: 600;
+}
+.dk-walk-stops li::before {
+  content: counter(stop);
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  background: var(--rx);
+  color: #fff;
+}
+@media (max-width: 760px) {
+  .dk-walk {
+    grid-template-columns: 1fr;
+  }
+  .dk-walk-video .dk-shot {
+    height: auto;
+    width: 100%;
+    max-height: 70svh;
+  }
+}
+/* live reaction mockup: 16:10 frame on black, five overlay points in one row on desktop */
+.dk-natural.dk-mockup .dk-shot {
+  aspect-ratio: 16 / 10;
+  width: auto;
+  max-width: 100%;
+  max-height: 52svh;
+  margin: 0 auto;
+  background: #000;
+  object-fit: cover;
+}
+.dk-points-grid.dk-mockup-points {
+  grid-template-columns: repeat(5, 1fr);
+  margin-top: 20px;
+}
+@media (max-width: 860px) {
+  .dk-points-grid.dk-mockup-points {
+    grid-template-columns: 1fr;
+  }
+}
+/* live stream gallery: portrait phone shots, 4 per row */
+.dk-live-shots {
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 24px;
+}
+.dk-live-shots .dk-shot {
+  aspect-ratio: 3 / 4;
+  max-height: 26svh;
+}
+@media (max-width: 760px) {
+  .dk-live-shots {
+    grid-template-columns: 1fr 1fr;
+  }
+}
 
 /* two-column layout */
 .dk-split {
