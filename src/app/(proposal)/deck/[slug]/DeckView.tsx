@@ -415,7 +415,9 @@ export default function DeckView({ d }: { d: Deck }) {
               <b>{d.match.kickoff}</b>
             </li>
           </ul>
+          {(d.tbc.length > 0 || d.contacts.length > 0) && (
           <div className="dk-close">
+            {d.tbc.length > 0 && (
             <div className="dk-tbc">
               <h3>Masih perlu dikonfirmasi</h3>
               <ul>
@@ -424,6 +426,8 @@ export default function DeckView({ d }: { d: Deck }) {
                 ))}
               </ul>
             </div>
+            )}
+            {d.contacts.length > 0 && (
             <ul className="dk-contacts">
               {d.contacts.map((c) => (
                 <li key={c.name}>
@@ -442,7 +446,9 @@ export default function DeckView({ d }: { d: Deck }) {
                 </li>
               ))}
             </ul>
+            )}
           </div>
+          )}
         </div>
       </section>
     </div>

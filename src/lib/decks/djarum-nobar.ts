@@ -1,4 +1,4 @@
-import { brandingPhoto, brandingSpots, caseStudy, contacts, venue } from "./shared";
+import { brandingPhoto, brandingSpots, caseStudy, venue } from "./shared";
 import type { Deck } from "./types";
 
 const match: Deck["match"] = { home: "Chelsea", away: "Liverpool", day: "Sabtu", date: "5 Desember 2026", kickoff: "19.30 WIB", eventStart: "17.00 WIB", gateOpen: "16.00 WIB" };
@@ -77,7 +77,6 @@ export const djarumNobar: Deck = {
       points: [
         { name: "Squeeze frame Djarum Super", detail: "Aset frame yang sama dengan Pojok Debat, tampil sepanjang live." },
         { name: "Logo dan peringatan", detail: "Logo Djarum Super dan peringatan kesehatan 21+ di kolom kiri dan pojok kanan atas." },
-        { name: "Tagline", detail: "FEEL THE SUPER MOMENT di band bawah." },
         { name: "Scoreboard", detail: "Skor dan waktu pertandingan live dari Geromball." },
         { name: "Di venue", detail: "Display dan produk Djarum Super di meja talent, ikut tertangkap kamera." },
       ],
@@ -89,7 +88,8 @@ export const djarumNobar: Deck = {
     gets: ["1 free drink", "1 bungkus rokok Djarum Super"],
     note: "HTM reservasi Rp 35 rb per orang, sudah termasuk 1 free drink dan 1 bungkus rokok Djarum Super. Rokok hanya diberikan kepada penonton berusia 21 tahun ke atas.",
   },
-  tbc: ["Penempatan branding dan produk Djarum Super"],
-  contacts,
+  // The match day slide shows no "still to confirm" list and no contact block for Djarum (Fadil, 30 Nov 2026).
+  tbc: [],
+  contacts: [],
 };
 
