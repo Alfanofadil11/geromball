@@ -84,6 +84,12 @@ export const djarumNobar: Deck = {
       ],
     },
   },
+  // HTM per person for the reservation, confirmed by Fadil on 30 Nov 2026.
+  ticket: {
+    price: "Rp 35 rb",
+    gets: ["1 free drink", "1 bungkus rokok Djarum Super"],
+    note: "HTM reservasi Rp 35 rb per orang, sudah termasuk 1 free drink dan 1 bungkus rokok Djarum Super. Rokok hanya diberikan kepada penonton berusia 21 tahun ke atas.",
+  },
   tbc: ["Penempatan branding dan produk Djarum Super"],
   contacts,
 };
