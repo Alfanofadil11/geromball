@@ -1,0 +1,331 @@
+import type { CSSProperties, ReactNode } from "react";
+import { Inter, Inter_Tight } from "next/font/google";
+import type { Platform, Report } from "@/lib/reports/types";
+import { DailyColumns, Donut, Ext, KpiColumns, RankBars, StackedBars, TargetBars, short } from "./charts";
+import ReportNav from "./ReportNav";
+import "./report.css";
+
+// Growgami article layout (StableJack × Growgami): Inter for text, Inter Tight for display,
+// one reading column, numbered figures with captions, the client's name under a highlighter.
+const inter = Inter({ subsets: ["latin"], variable: "--rp-sans", display: "swap" });
+const interTight = Inter_Tight({ subsets: ["latin"], variable: "--rp-display", display: "swap" });
+
+const id = (n: number) => n.toLocaleString("id-ID");
+const pct = (a: number, b: number) => Math.round((a / b) * 100);
+const PLATFORMS: Platform[] = ["TikTok", "IG Reels", "YT Shorts"];
+const PLATFORM_COLOR: Record<Platform, string> = { TikTok: "#1d1d1f", "IG Reels": "#e1306c", "YT Shorts": "#ff3b30" };
+const CHANNEL_COLOR = ["#ff9f0a", "#af52de", "var(--rx-bar)"];
+const GROUP_COLOR = ["var(--rx-bar)", "#7fd6d9", "#c7c7cc"];
+
+const SECTIONS = [
+  { id: "ringkasan", label: "Ringkasan" },
+  { id: "long-form", label: "Long form YouTube" },
+  { id: "short-form", label: "Short form" },
+  { id: "clippers", label: "Community clippers" },
+  { id: "keranjang", label: "Keranjang kuning" },
+  { id: "sow", label: "Progress SOW" },
+  { id: "jadwal", label: "Jadwal berikutnya" },
+];
+
+/** A numbered figure: grey panel, caption "Gambar N: Title. Description." below. */
+function Fig({ title, children, desc, plain }: { title: string; children: ReactNode; desc?: string; plain?: boolean }) {
+  return (
+    <figure className="rp-fig">
+      <div className={plain ? "rp-fig-plain" : "rp-fig-panel"}>{children}</div>
+      <figcaption>
+        <b>{title}.</b>
+        {desc && ` ${desc}`}
+      </figcaption>
+    </figure>
+  );
+}
+
+function Sec({ id: sid, title, lead, children }: { id: string; title: string; lead?: ReactNode; children: ReactNode }) {
+  return (
+    <section id={sid} className="rp-sec" aria-labelledby={`${sid}-t`}>
+      <h2 id={`${sid}-t`} className="rp-h2">
+        {title}
+      </h2>
+      {lead && <p className="rp-lead">{lead}</p>}
+      {children}
+    </section>
+  );
+}
+
+export default function ReportView({ r }: { r: Report }) {
+  const vars = { "--rx": r.clientColor.fill, "--rx-bar": r.clientColor.onDark } as CSSProperties;
+  const lfKpi = r.longForm.reduce((s, x) => s + x.kpi, 0);
+  const lfViews = r.longForm.reduce((s, x) => s + x.views, 0);
+  const epMax = Math.max(...r.clippers.episodes.map((e) => e.views));
+  const allViews = r.channels.reduce((s, c) => s + c.views, 0);
+  const platformViews = PLATFORMS.map((pl) => r.shortForm.reduce((s, k) => s + (k.posts.find((p) => p.platform === pl)?.views ?? 0), 0));
+  const sfTotal = platformViews.reduce((s, v) => s + v, 0);
+  const topEp = r.clippers.episodes.reduce((a, b) => (b.views > a.views ? b : a));
+  const lfOver = r.longForm.filter((x) => x.views >= x.kpi).length;
+
+  return (
+    <main className={`rp ${inter.variable} ${interTight.variable}`} style={vars} id="top">
+      <ReportNav agency={r.agency} client={r.client} sections={SECTIONS} />
+
+      {/* Cover */}
+      <header className="rp-hero">
+        <p className="rp-lockup-line">
+          {r.agency} × <span className="rp-hl">{r.client}</span>
+        </p>
+        <h1 className="rp-h1">
+          Report campaign <span className="rp-hl">{r.client}</span> bersama {r.agency}
+        </h1>
+        <p className="rp-byline">
+          Oleh {r.agency} · {r.period} · data per {r.updated}
+        </p>
+        <ul className="rp-stats">
+          {r.summary.map((s) => (
+            <li key={s.label}>
+              <b>{s.value}</b>
+              <span>{s.label}</span>
+              {s.note && <small>{s.note}</small>}
+            </li>
+          ))}
+        </ul>
+      </header>
+
+      <Sec
+        id="ringkasan"
+        title={`${short(allViews)} views dari semua kanal.`}
+        lead={`Community clippers menyumbang ${pct(r.channels[2].views, allViews)}% views. Episode ${topEp.name} saja menghasilkan ${short(topEp.views)} views clip.`}
+      >
+        <Fig title="Asal views" desc="Pembagian total views antara long form YouTube, short form, dan clip TikTok dari community clippers.">
+          <Donut data={r.channels.map((c, i) => ({ label: c.name, value: c.views, color: CHANNEL_COLOR[i] }))} center={short(allViews)} caption="total views" />
+        </Fig>
+      </Sec>
+
+      <Sec id="long-form" title={`Long form: ${id(lfViews)} views dari KPI ${id(lfKpi)}.`} lead={`${lfOver} dari ${r.longForm.length} episode sudah melewati KPI views. Klik judul untuk membuka videonya.`}>
+        <Fig title="Views per episode dibanding KPI" desc="Batang hijau sudah di atas KPI, oranye masih di bawah. Garis putus-putus adalah KPI tiap episode.">
+          <KpiColumns rows={r.longForm.map((x) => ({ label: `${x.date}\n${x.format.replace("Creative · ", "")}`, views: x.views, kpi: x.kpi, href: `https://youtu.be/${x.ytId}` }))} />
+        </Fig>
+        <div className="rp-lf">
+          {r.longForm.map((x) => {
+            const a = pct(x.views, x.kpi);
+            return (
+              <a key={x.ytId} className="rp-lf-row" href={`https://youtu.be/${x.ytId}`} target="_blank" rel="noopener noreferrer">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`https://i.ytimg.com/vi/${x.ytId}/mqdefault.jpg`} alt="" loading="lazy" />
+                <div className="rp-lf-txt">
+                  <small>
+                    {x.format} · {x.date}
+                  </small>
+                  <b className="rp-lf-title">{x.title}</b>
+                  <div className="rp-bar" aria-hidden>
+                    <i className={a >= 100 ? "is-ok" : "is-low"} style={{ width: `${Math.min(a, 100)}%` }} />
+                  </div>
+                  <span className="rp-lf-meta">
+                    {id(x.likes)} likes · {x.comments} komentar
+                  </span>
+                </div>
+                <div className="rp-lf-num">
+                  <b>{id(x.views)}</b>
+                  <span>KPI {id(x.kpi)}</span>
+                  <em className={a >= 100 ? "is-ok" : "is-low"}>{a}%</em>
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      </Sec>
+
+      <Sec id="short-form" title={`Short form: ${r.shortForm.length} konten, ${short(sfTotal)} views.`} lead="Setiap konten tayang di TikTok, IG Reels, dan YT Shorts. Klik thumbnail atau judul untuk membuka videonya.">
+        <div className="rp-sf">
+          {r.shortForm.map((k) => {
+            const tt = k.posts.find((p) => p.platform === "TikTok");
+            const sum = k.posts.reduce((s, p) => s + (p.views ?? 0), 0);
+            return (
+              <article key={k.title} className="rp-sf-card">
+                <a className="rp-sf-thumb" href={tt?.url} target="_blank" rel="noopener noreferrer" aria-label={`Buka ${k.title} di TikTok`}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  {k.thumb && <img src={k.thumb} alt="" loading="lazy" />}
+                  <em>{short(sum)}</em>
+                </a>
+                <div className="rp-sf-body">
+                  <small>
+                    {k.sow} · {k.date}
+                  </small>
+                  <Ext href={tt?.url} className="rp-sf-title">
+                    {k.title}
+                  </Ext>
+                  <ul>
+                    {PLATFORMS.map((pl) => {
+                      const p = k.posts.find((x) => x.platform === pl);
+                      return (
+                        <li key={pl}>
+                          <span>
+                            <i style={{ background: PLATFORM_COLOR[pl] }} />
+                            {pl}
+                          </span>
+                          {p?.url ? <Ext href={p.url}>{p.views !== undefined ? id(p.views) : "Tayang"}</Ext> : <em>Belum diunggah</em>}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+        <Fig title="Views per konten" desc="Dipecah per platform. Klik judul untuk membuka versi TikTok.">
+          <StackedBars
+            rows={r.shortForm.map((k) => ({
+              label: k.title,
+              href: k.posts.find((p) => p.platform === "TikTok")?.url,
+              values: PLATFORMS.map((pl) => k.posts.find((p) => p.platform === pl)?.views ?? 0),
+            }))}
+            parts={PLATFORMS.map((pl) => ({ label: pl, color: PLATFORM_COLOR[pl] }))}
+          />
+        </Fig>
+        <Fig title="Views per platform" desc="Total views short form di setiap platform.">
+          <Donut data={PLATFORMS.map((pl, i) => ({ label: pl, value: platformViews[i], color: PLATFORM_COLOR[pl] }))} center={short(sfTotal)} caption="short form" />
+        </Fig>
+      </Sec>
+
+      <Sec
+        id="clippers"
+        title={`Clippers: ${r.clippers.clips} clip, ${short(r.clippers.views)} views.`}
+        lead={`Target ${r.clippers.perEpisode} clip per episode. ${r.clippers.accounts} akun ikut meng-clip episode Rexona di TikTok.`}
+      >
+        <Fig title="Views clip per tanggal posting" desc="Views yang dimiliki clip-clip yang diposting pada hari itu. Angka kecil di bawah adalah jumlah clip.">
+          <DailyColumns rows={r.clippers.daily} />
+        </Fig>
+        <Fig title="Views clip per episode" desc="Klik nama episode untuk membuka video YouTube-nya.">
+          <div className="rp-ep">
+            {r.clippers.episodes.map((e) => (
+              <div key={e.name} className="rp-ep-row">
+                <div className="rp-ep-name">
+                  <Ext href={`https://youtu.be/${e.ytId}`}>{e.name}</Ext>
+                  <span>
+                    {e.clips} clip
+                    {e.basket > 0 ? ` · ${e.basket} keranjang kuning` : ""}
+                  </span>
+                </div>
+                <div className="rp-ep-bar">
+                  <i style={{ width: `${Math.max((e.views / epMax) * 100, 1)}%` }} />
+                  <em>{short(e.views)}</em>
+                </div>
+              </div>
+            ))}
+          </div>
+        </Fig>
+        <Fig title="Jumlah clip per episode" desc={`Garis putus-putus adalah target ${r.clippers.perEpisode} clip per episode.`}>
+          <TargetBars rows={r.clippers.episodes.map((e) => ({ label: e.name, value: e.clips, href: `https://youtu.be/${e.ytId}` }))} target={r.clippers.perEpisode} unit="clip" />
+        </Fig>
+        <Fig title="Siapa yang meng-clip" desc="Clipper Geromball, clipper lain yang ikut, dan akun organik yang ditemukan lewat pencarian TikTok.">
+          <Donut data={r.clippers.groups.map((g, i) => ({ label: g.name, sub: `${g.clips} clip`, value: g.views, color: GROUP_COLOR[i] }))} center={String(r.clippers.accounts)} caption="akun" />
+        </Fig>
+        <Fig title="Akun clipper dengan views terbanyak" desc="Klik nama akun untuk membuka profil TikTok-nya.">
+          <RankBars rows={r.clippers.accountsTop.slice(0, 8).map((a) => ({ label: `@${a.account}`, value: a.views, sub: `${a.clips} clip`, href: `https://www.tiktok.com/@${a.account}` }))} />
+        </Fig>
+        <Fig plain title={`${r.clippers.top.length} clip dengan views tertinggi`} desc="Maksimal 2 clip per akun, supaya terlihat ragam clipper-nya. Klik untuk membuka clip.">
+          <div className="rp-top">
+            {r.clippers.top.map((c, i) => (
+              <a key={c.url} className="rp-top-card" href={c.url} target="_blank" rel="noopener noreferrer">
+                <div className="rp-top-img">
+                  {c.thumb ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={c.thumb} alt={`Clip @${c.account}`} loading="lazy" />
+                  ) : (
+                    <span>TikTok</span>
+                  )}
+                  <em>{i + 1}</em>
+                </div>
+                <b>{short(c.views)}</b>
+                <span className="rp-link-like">@{c.account}</span>
+                <small>{c.episode}</small>
+              </a>
+            ))}
+          </div>
+        </Fig>
+      </Sec>
+
+      <Sec
+        id="keranjang"
+        title={`Keranjang kuning: ${r.basket.clips} clip, ${short(r.basket.views)} views.`}
+        lead={`Clip yang memasang produk Rexona di keranjang kuning TikTok, sehingga penonton bisa langsung membeli dari clip. ${r.basket.episodes.map((e) => `${e.name}: ${e.clips} clip`).join(", ")}.`}
+      >
+        <ul className="rp-stats rp-stats-sm">
+          <li>
+            <b>{r.basket.clips}</b>
+            <span>clip berkeranjang</span>
+            <small>dari {r.clippers.clips} clip</small>
+          </li>
+          <li>
+            <b>{short(r.basket.views)}</b>
+            <span>views clip berkeranjang</span>
+          </li>
+          <li>
+            <b>{r.basket.accounts.length}</b>
+            <span>akun clipper</span>
+            <small>{r.basket.accounts.map((a) => `@${a.account}`).join(", ")}</small>
+          </li>
+        </ul>
+        <Fig title="Clip berkeranjang per akun" desc="Jumlah clip dan views clip yang memasang keranjang kuning Rexona.">
+          <RankBars rows={r.basket.accounts.map((a) => ({ label: `@${a.account}`, value: a.views, sub: `${a.clips} clip`, href: `https://www.tiktok.com/@${a.account}` }))} />
+        </Fig>
+        <Fig plain title="Semua clip berkeranjang kuning" desc="Diurutkan dari views terbesar. Klik untuk membuka clip.">
+          <div className="rp-bk">
+            {r.basket.list.map((c) => (
+              <a key={c.url} className="rp-bk-card" href={c.url} target="_blank" rel="noopener noreferrer">
+                <div className="rp-bk-img">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={c.thumb} alt={`Clip @${c.account}`} loading="lazy" />
+                  <em>{short(c.views)}</em>
+                </div>
+                <span>@{c.account}</span>
+                <small>{c.episode}</small>
+              </a>
+            ))}
+          </div>
+        </Fig>
+      </Sec>
+
+      <Sec id="sow" title="Progress SOW.">
+        <ul className="rp-sow">
+          {r.sow.map((s) => {
+            const a = Math.min(pct(s.done, s.target), 100);
+            return (
+              <li key={s.name}>
+                <div className="rp-sow-top">
+                  <b>{s.name}</b>
+                  <span>
+                    {s.done} / {s.target}
+                  </span>
+                </div>
+                <div className="rp-bar" aria-hidden>
+                  <i className={s.done >= s.target ? "is-ok" : "is-rx"} style={{ width: `${a}%` }} />
+                </div>
+                {s.note && <small>{s.note}</small>}
+              </li>
+            );
+          })}
+        </ul>
+      </Sec>
+
+      <Sec id="jadwal" title="Yang masih akan tayang.">
+        <ol className="rp-next">
+          {r.next.map((n) => (
+            <li key={n.what}>
+              <time>{n.date}</time>
+              <b>{n.what}</b>
+              <span>{n.status}</span>
+            </li>
+          ))}
+        </ol>
+        <div className="rp-notes">
+          <h3>Catatan data</h3>
+          <ul>
+            {r.notes.map((n) => (
+              <li key={n}>{n}</li>
+            ))}
+          </ul>
+        </div>
+      </Sec>
+    </main>
+  );
+}
