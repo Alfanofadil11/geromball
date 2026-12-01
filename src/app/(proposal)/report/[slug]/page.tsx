@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
@@ -5,6 +6,8 @@ import { getReport } from "@/lib/reports";
 import { accessCookie, hasAccess } from "@/lib/proposals/access";
 import Gate from "../../proposal/[slug]/Gate";
 import { unlockReport } from "./actions";
+import { inter, interTight } from "./fonts";
+import "./report.css";
 import ReportView from "./ReportView";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -27,6 +30,15 @@ export default async function ReportPage({ params }: Props) {
   return open ? (
     <ReportView r={r} />
   ) : (
-    <Gate client={r.client} agency={r.agency} title={r.title} button="Buka report" unlock={unlockReport.bind(null, slug)} />
+    <Gate
+      client={r.client}
+      agency={r.agency}
+      title={r.title}
+      button="Buka report"
+      unlock={unlockReport.bind(null, slug)}
+      clientLogo={r.clientLogo}
+      className={`rp-gate ${inter.variable} ${interTight.variable}`}
+      style={{ "--rx": r.clientColor.fill, "--rx-bar": r.clientColor.onDark } as CSSProperties}
+    />
   );
 }
