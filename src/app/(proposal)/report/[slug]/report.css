@@ -5,7 +5,9 @@
    Every rule starts with .rp so proposal.css (dark, margin resets on .pp) never wins. */
 
 html:has(.rp),
-html:has(.rp) body {
+html:has(.rp) body,
+html:has(.rp-gate),
+html:has(.rp-gate) body {
   background: #ffffff;
   scroll-behavior: smooth;
 }
@@ -20,10 +22,17 @@ html:has(.rp) body {
   --line: rgba(0, 0, 0, 0.08);
   --line-2: rgba(0, 0, 0, 0.14);
   --track: rgba(118, 118, 128, 0.14);
-  --ok: #248a3d;
-  --ok-bar: #34c759;
-  --low: #b25000;
-  --low-bar: #ff9f0a;
+  /* every chart colour is a shade of the Rexona tosca */
+  --t1: #0b5d61;
+  --t2: #00848b;
+  --t3: #19b3b9;
+  --t4: #7fd6d9;
+  --t5: #c4ecee;
+  --ok: #00737a;
+  --ok-bar: var(--t2);
+  --low: #6e6e73;
+  --low-bar: var(--t4);
+  --kpi-col: #d5d5db;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --col: 760px;
   --sans: var(--rp-sans), Inter, "Helvetica Neue", Arial, sans-serif;
@@ -784,24 +793,29 @@ html:has(.rp) body {
     text-align: left;
   }
 }
-.rp .rp-notes {
-  margin: 64px 0 0;
-  padding-top: 24px;
-  border-top: 1px solid var(--line);
-  color: var(--mute);
-  font-size: 13px;
+/* reference links */
+.rp .rp-refs {
+  display: grid;
+  gap: 36px;
 }
-.rp .rp-notes h3 {
-  font-size: 13px;
+.rp .rp-refs h3 {
+  margin: 0 0 10px;
+  font-family: var(--display);
+  font-size: 19px;
   font-weight: 600;
-  margin: 0 0 8px;
-  color: var(--soft);
+  letter-spacing: -0.02em;
 }
-.rp .rp-notes ul {
+.rp .rp-refs ol {
   margin: 0;
-  padding-left: 18px;
+  padding-left: 22px;
   display: grid;
   gap: 6px;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--mute);
+}
+.rp .rp-refs ol a {
+  color: var(--text);
 }
 
 /* ---------- charts ---------- */
@@ -829,8 +843,8 @@ html:has(.rp) body {
 }
 .rp .ch-kpi {
   stroke: var(--text);
-  stroke-width: 1.5;
-  stroke-dasharray: 4 4;
+  stroke-width: 2.2;
+  stroke-dasharray: 5 4;
 }
 .rp .ch-val {
   fill: var(--text);
@@ -872,8 +886,8 @@ html:has(.rp) body {
 }
 .rp .ch-key-line {
   display: inline-block;
-  width: 18px;
-  border-top: 1.5px dashed var(--text);
+  width: 20px;
+  border-top: 2px dashed var(--text);
 }
 
 /* donut */
@@ -1022,23 +1036,56 @@ html:has(.rp) body {
   margin: 0;
   padding: 0;
 }
+/* target as a grey bar a little taller than the value bar, so its end shows either way */
 .rp .ch-tbars-track {
   position: relative;
-  height: 18px;
-  border-radius: 5px;
-  background: var(--track);
+  height: 24px;
+}
+.rp .ch-tbars-track span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 6px;
+  background: var(--kpi-col);
 }
 .rp .ch-tbars-track i {
+  position: absolute;
+  left: 0;
+  top: 5px;
+  bottom: 5px;
   display: block;
-  height: 100%;
-  border-radius: 5px;
+  border-radius: 4px;
   background: var(--c);
 }
-.rp .ch-tbars-track em {
-  position: absolute;
-  top: -4px;
-  bottom: -4px;
-  border-left: 1.5px dashed var(--text);
+.rp .ch-kpi-col {
+  fill: var(--kpi-col);
+}
+.rp .ch-key-kpi {
+  background: var(--kpi-col);
+}
+.rp .ch-pair {
+  display: grid;
+  gap: 18px;
+}
+.rp .ch-pair .ch-key {
+  margin: 0;
+}
+.rp .ch-pair-row {
+  display: grid;
+  grid-template-columns: minmax(0, 180px) minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+}
+.rp .ch-pair-bars {
+  display: grid;
+  gap: 5px;
+}
+@media (max-width: 560px) {
+  .rp .ch-pair-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
 }
 @media (max-width: 560px) {
   .rp .ch-stack-row,
@@ -1123,6 +1170,84 @@ html:has(.rp) body {
   .rp .rp-bk {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+}
+
+/* access-code gate in the report's light theme */
+.gate.rp-gate {
+  --sans: var(--rp-sans), Inter, "Helvetica Neue", Arial, sans-serif;
+  --display: var(--rp-display), "Inter Tight", var(--sans);
+  background: #ffffff;
+  color: #1d1d1f;
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+.rp-gate .gate-logo {
+  background: #f5f5f7;
+}
+.rp-gate .gate-co {
+  color: #1d1d1f;
+  font-family: var(--display);
+  font-size: 15px;
+}
+.rp-gate .gate-co {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.rp-gate .gate-client-logo {
+  height: 72px;
+  width: auto;
+  display: block;
+}
+.rp-gate .gate-co span {
+  color: #6e6e73;
+  font-weight: 400;
+}
+.rp-gate .gate-co b {
+  color: inherit;
+  font-weight: 600;
+  background-image: linear-gradient(transparent 62%, color-mix(in srgb, var(--rx-bar) 42%, transparent) 62%, color-mix(in srgb, var(--rx-bar) 42%, transparent) 92%, transparent 92%);
+  padding: 0 0.06em;
+}
+.rp-gate h1 {
+  font-family: var(--display);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  color: #1d1d1f;
+}
+.rp-gate .gate-form label {
+  color: #6e6e73;
+  font-weight: 500;
+}
+.rp-gate .gate-form input {
+  background: #f5f5f7;
+  border: 1px solid transparent;
+  color: #1d1d1f;
+  font-family: var(--sans);
+}
+.rp-gate .gate-form input::placeholder {
+  color: #aeaeb2;
+}
+.rp-gate .gate-form input:focus {
+  background: #ffffff;
+  border-color: var(--rx-bar);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--rx-bar) 20%, transparent);
+}
+.rp-gate .btn-light {
+  background: var(--rx);
+  color: #ffffff;
+  font-family: var(--sans);
+  font-weight: 600;
+}
+.rp-gate .btn-light:hover {
+  background: #006f75;
+}
+.rp-gate .gate-err {
+  color: #c4372c;
+}
+.rp-gate .gate-hint {
+  color: #6e6e73;
 }
 
 @media (prefers-reduced-motion: reduce) {

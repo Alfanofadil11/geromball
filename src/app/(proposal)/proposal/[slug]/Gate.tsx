@@ -1,19 +1,44 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, type CSSProperties } from "react";
 
 type Unlock = (prev: string | null, form: FormData) => Promise<string | null>;
 
 // Shared by proposals (/proposal/[slug]) and decks (/deck/[slug]); the page passes its bound unlock action.
-export default function Gate({ client, agency, title, button = "Buka proposal", unlock }: { client: string; agency: string; title?: string; button?: string; unlock: Unlock }) {
+// className/style let a page restyle the gate (the report uses its own light theme).
+export default function Gate({
+  client,
+  agency,
+  title,
+  button = "Buka proposal",
+  unlock,
+  className = "",
+  style,
+  clientLogo,
+}: {
+  client: string;
+  agency: string;
+  title?: string;
+  button?: string;
+  unlock: Unlock;
+  className?: string;
+  style?: CSSProperties;
+  clientLogo?: string; // shown instead of the client's name when given
+}) {
   const [error, action, pending] = useActionState(unlock, null);
   return (
-    <main className="gate">
+    <main className={`gate ${className}`} style={style}>
       <div className="gate-card">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/icon.png" alt={agency} className="gate-logo" />
         <p className="gate-co">
-          {agency} <span>×</span> <b className="rx-text-dark">{client}</b>
+          {agency} <span>×</span>{" "}
+          {clientLogo ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={clientLogo} alt={client} className="gate-client-logo" />
+          ) : (
+            <b className="rx-text-dark">{client}</b>
+          )}
         </p>
         <h1 className="display">{title ?? `Proposal untuk ${client}`}</h1>
         <form action={action} className="gate-form">

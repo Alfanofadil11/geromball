@@ -91,10 +91,10 @@ export function KpiColumns({ rows }: { rows: { label: string; views: number; kpi
           return (
             <a key={r.label} href={r.href} target="_blank" rel="noopener noreferrer" className="ch-svg-link">
             <g>
-              <rect x={cx - bw / 2} y={y(r.views)} width={bw} height={H - bottom - y(r.views)} rx="6" fill={ok ? "var(--ok-bar)" : "var(--low-bar)"} />
-              <line x1={cx - bw / 2 - 8} x2={cx + bw / 2 + 8} y1={y(r.kpi)} y2={y(r.kpi)} className="ch-kpi" />
-              {/* keep the value label off the KPI line: above the bar, or above the line when they meet */}
-              <text x={cx} y={Math.abs(y(r.views) - 8 - y(r.kpi)) < 16 ? Math.min(y(r.views), y(r.kpi)) - 10 : y(r.views) - 8} textAnchor="middle" className="ch-val">
+              {/* KPI as a grey column a little wider than the views bar, so its top shows either way */}
+              <rect x={cx - bw / 2 - 7} y={y(r.kpi)} width={bw + 14} height={H - bottom - y(r.kpi)} rx="7" className="ch-kpi-col" />
+              <rect x={cx - bw / 2} y={y(r.views)} width={bw} height={H - bottom - y(r.views)} rx="5" fill={ok ? "var(--ok-bar)" : "var(--low-bar)"} />
+              <text x={cx} y={Math.min(y(r.views), y(r.kpi)) - 8} textAnchor="middle" className="ch-val">
                 {short(r.views)}
               </text>
               {r.label.split("\n").map((l, k) => (
@@ -108,7 +108,7 @@ export function KpiColumns({ rows }: { rows: { label: string; views: number; kpi
         })}
       </svg>
       <p className="ch-key">
-        <i className="ch-key-bar" style={{ background: "var(--ok-bar)" }} /> di atas KPI <i className="ch-key-bar" style={{ background: "var(--low-bar)" }} /> di bawah KPI <i className="ch-key-line" /> garis KPI
+        <i className="ch-key-bar" style={{ background: "var(--ok-bar)" }} /> views di atas KPI <i className="ch-key-bar" style={{ background: "var(--low-bar)" }} /> views di bawah KPI <i className="ch-key-bar ch-key-kpi" /> KPI
       </p>
     </div>
   );
@@ -206,8 +206,8 @@ export function TargetBars({ rows, target, unit }: { rows: { label: string; valu
             {r.label}
           </Ext>
           <div className="ch-tbars-track">
+            <span style={{ width: `${(target / max) * 100}%` }} aria-hidden />
             <i className={r.value >= target ? "is-ok" : "is-low"} style={{ width: `${(r.value / max) * 100}%` }} />
-            <em style={{ left: `${(target / max) * 100}%` }} aria-hidden />
           </div>
           <b>
             {r.value} {unit}
@@ -215,29 +215,63 @@ export function TargetBars({ rows, target, unit }: { rows: { label: string; valu
         </div>
       ))}
       <p className="ch-key">
-        <i className="ch-key-line" /> target {target} {unit} per episode
+        <i className="ch-key-bar ch-key-kpi" /> target {target} {unit} per episode
       </p>
     </div>
   );
 }
 
 /** Simple ranked horizontal bars. */
-export function RankBars({ rows }: { rows: { label: string; value: number; sub?: string; href?: string }[] }) {
+export function RankBars({ rows, unit }: { rows: { label: string; value: number; sub?: string; href?: string }[]; unit?: string }) {
   const max = Math.max(...rows.map((r) => r.value));
   return (
     <ol className="ch-rank">
       {rows.map((r) => (
-        <li key={r.label}>
+        <li key={r.href ?? r.label}>
           <span className="ch-stack-lab">
             <Ext href={r.href}>{r.label}</Ext>
             {r.sub && <small>{r.sub}</small>}
           </span>
           <div className="ch-rank-bar">
             <i style={{ width: `${(r.value / max) * 100}%` }} />
-            <b>{short(r.value)}</b>
+            <b>{unit ? `${id(r.value)} ${unit}` : short(r.value)}</b>
           </div>
         </li>
       ))}
     </ol>
+  );
+}
+
+/** Two bars per row (e.g. peak and average CCU of each live reaction). */
+export function PairBars({ rows, parts, unit }: { rows: { label: string; sub?: string; href?: string; values: [number, number] }[]; parts: [{ label: string; color: string }, { label: string; color: string }]; unit: string }) {
+  const max = Math.max(...rows.flatMap((r) => r.values));
+  return (
+    <div className="ch-pair">
+      <p className="ch-key">
+        {parts.map((p) => (
+          <span key={p.label}>
+            <i className="ch-key-bar" style={{ background: p.color }} /> {p.label}
+          </span>
+        ))}
+      </p>
+      {rows.map((r) => (
+        <div key={r.label} className="ch-pair-row">
+          <span className="ch-stack-lab">
+            <Ext href={r.href}>{r.label}</Ext>
+            {r.sub && <small>{r.sub}</small>}
+          </span>
+          <div className="ch-pair-bars">
+            {r.values.map((v, i) => (
+              <div key={parts[i].label} className="ch-rank-bar">
+                <i style={{ width: `${(v / max) * 100}%`, background: parts[i].color }} />
+                <b>
+                  {id(v)} {i === 0 ? unit : ""}
+                </b>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
   );
 }

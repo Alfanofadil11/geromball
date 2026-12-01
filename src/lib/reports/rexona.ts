@@ -10,6 +10,7 @@ export const rexonaReport: Report = {
     "fill": "#00848b",
     "onDark": "#19b3b9"
   },
+  "clientLogo": "/report/rexona/rexona-men.svg",
   "title": "Report campaign Rexona Men × Geromball",
   "period": "25 Oktober – 1 Desember 2026",
   "updated": "1 Desember 2026",
@@ -17,7 +18,7 @@ export const rexonaReport: Report = {
     {
       "value": "23,18 jt",
       "label": "total views semua konten",
-      "note": "long form, short form, dan clippers"
+      "note": "long form, short form, clippers, dan UGC"
     },
     {
       "value": "151%",
@@ -30,9 +31,9 @@ export const rexonaReport: Report = {
       "note": "7 konten di 3 platform"
     },
     {
-      "value": "19,07 jt",
+      "value": "18,33 jt",
       "label": "views clip TikTok",
-      "note": "314 clip dari 43 akun"
+      "note": "306 clip dari 38 akun"
     }
   ],
   "longForm": [
@@ -44,7 +45,11 @@ export const rexonaReport: Report = {
       "kpi": 50000,
       "views": 94244,
       "likes": 918,
-      "comments": "58"
+      "comments": "58",
+      "ccu": {
+        "peak": 3000,
+        "avg": 1900
+      }
     },
     {
       "title": "Dream Team: Bangun Best-XI Anelka",
@@ -64,7 +69,11 @@ export const rexonaReport: Report = {
       "kpi": 50000,
       "views": 52335,
       "likes": 578,
-      "comments": "13"
+      "comments": "13",
+      "ccu": {
+        "peak": 1900,
+        "avg": 1500
+      }
     },
     {
       "title": "1v6: 2 Fans City vs 6 Fans Premier League",
@@ -84,7 +93,11 @@ export const rexonaReport: Report = {
       "kpi": 50000,
       "views": 57545,
       "likes": 575,
-      "comments": "30"
+      "comments": "30",
+      "ccu": {
+        "peak": 2000,
+        "avg": 1400
+      }
     },
     {
       "title": "Pojok Debat Review #1",
@@ -281,13 +294,17 @@ export const rexonaReport: Report = {
     },
     {
       "name": "Community clippers",
-      "views": 19067293
+      "views": 18325126
+    },
+    {
+      "name": "Konten UGC",
+      "views": 742167
     }
   ],
   "clippers": {
-    "clips": 314,
-    "views": 19067293,
-    "accounts": 43,
+    "clips": 306,
+    "views": 18325126,
+    "accounts": 38,
     "basket": 29,
     "target": 120,
     "perEpisode": 10,
@@ -323,22 +340,22 @@ export const rexonaReport: Report = {
       {
         "name": "LR Liverpool vs MU",
         "ytId": "8eSFdXVGtRE",
-        "clips": 32,
-        "views": 1352695,
+        "clips": 31,
+        "views": 1166895,
         "basket": 1
       },
       {
         "name": "Pojok Debat Review #1",
         "ytId": "eSlbnvTb1Rs",
-        "clips": 52,
-        "views": 506377,
+        "clips": 51,
+        "views": 505476,
         "basket": 14
       },
       {
         "name": "1v6 Ronaldo vs Messi",
         "ytId": "oEodSYNc3mg",
-        "clips": 132,
-        "views": 14063485,
+        "clips": 126,
+        "views": 13508019,
         "basket": 14
       }
     ],
@@ -527,8 +544,8 @@ export const rexonaReport: Report = {
       },
       {
         "date": "15 Nov",
-        "clips": 1,
-        "views": 901
+        "clips": 0,
+        "views": 0
       },
       {
         "date": "16 Nov",
@@ -567,23 +584,23 @@ export const rexonaReport: Report = {
       },
       {
         "date": "23 Nov",
-        "clips": 58,
-        "views": 1625360
+        "clips": 57,
+        "views": 1439560
       },
       {
         "date": "24 Nov",
-        "clips": 41,
-        "views": 4161569
+        "clips": 38,
+        "views": 3882701
       },
       {
         "date": "25 Nov",
-        "clips": 75,
-        "views": 7403629
+        "clips": 73,
+        "views": 7166165
       },
       {
         "date": "26 Nov",
-        "clips": 35,
-        "views": 2667223
+        "clips": 34,
+        "views": 2628089
       }
     ],
     "groups": [
@@ -599,8 +616,8 @@ export const rexonaReport: Report = {
       },
       {
         "name": "Akun organik",
-        "clips": 39,
-        "views": 2679277
+        "clips": 31,
+        "views": 1937110
       }
     ],
     "accountsTop": [
@@ -936,6 +953,95 @@ export const rexonaReport: Report = {
       }
     ]
   },
+  "ugc": {
+    "clips": 8,
+    "views": 742167,
+    "accounts": [
+      {
+        "account": "fian_azissa",
+        "clips": 4,
+        "views": 279769
+      },
+      {
+        "account": "kdogg_arabian",
+        "clips": 1,
+        "views": 185800
+      },
+      {
+        "account": "yantox273",
+        "clips": 1,
+        "views": 176700
+      },
+      {
+        "account": "venansoda",
+        "clips": 1,
+        "views": 60764
+      },
+      {
+        "account": "ferdius_",
+        "clips": 1,
+        "views": 39134
+      }
+    ],
+    "list": [
+      {
+        "account": "fian_azissa",
+        "episode": "1v6 Ronaldo vs Messi",
+        "ytId": "oEodSYNc3mg",
+        "views": 238600,
+        "url": "https://www.tiktok.com/@fian_azissa/video/7711740602458656008"
+      },
+      {
+        "account": "kdogg_arabian",
+        "episode": "LR Liverpool vs MU",
+        "ytId": "8eSFdXVGtRE",
+        "views": 185800,
+        "url": "https://www.tiktok.com/@kdogg_arabian/video/7711067387277135125"
+      },
+      {
+        "account": "yantox273",
+        "episode": "1v6 Ronaldo vs Messi",
+        "ytId": "oEodSYNc3mg",
+        "views": 176700,
+        "url": "https://www.tiktok.com/@yantox273/video/7712053239427976466"
+      },
+      {
+        "account": "venansoda",
+        "episode": "1v6 Ronaldo vs Messi",
+        "ytId": "oEodSYNc3mg",
+        "views": 60764,
+        "url": "https://www.tiktok.com/@venansoda/video/7711909299806653704"
+      },
+      {
+        "account": "ferdius_",
+        "episode": "1v6 Ronaldo vs Messi",
+        "ytId": "oEodSYNc3mg",
+        "views": 39134,
+        "url": "https://www.tiktok.com/@ferdius_/video/7712275846664342802"
+      },
+      {
+        "account": "fian_azissa",
+        "episode": "1v6 Ronaldo vs Messi",
+        "ytId": "oEodSYNc3mg",
+        "views": 38200,
+        "url": "https://www.tiktok.com/@fian_azissa/video/7711731269041704199"
+      },
+      {
+        "account": "fian_azissa",
+        "episode": "1v6 Ronaldo vs Messi",
+        "ytId": "oEodSYNc3mg",
+        "views": 2068,
+        "url": "https://www.tiktok.com/@fian_azissa/video/7711722910368517394"
+      },
+      {
+        "account": "fian_azissa",
+        "episode": "Pojok Debat Review #1",
+        "ytId": "eSlbnvTb1Rs",
+        "views": 901,
+        "url": "https://www.tiktok.com/@fian_azissa/video/7708148487719849224"
+      }
+    ]
+  },
   "sow": [
     {
       "name": "SOW1 · Long form creative",
@@ -969,7 +1075,7 @@ export const rexonaReport: Report = {
     },
     {
       "name": "SOW7 · Community clippers",
-      "done": 314,
+      "done": 306,
       "target": 120,
       "note": "6 dari 7 episode sudah mencapai 10 clip."
     }
@@ -1006,10 +1112,292 @@ export const rexonaReport: Report = {
       "status": "Jadwal menyusul"
     }
   ],
-  "notes": [
-    "Views long form, short form, dan clip diambil dari halaman publik YouTube, TikTok, dan Instagram per 1 Desember 2026.",
-    "Clip dihitung dari 18 akun clipper yang dipantau penuh ditambah akun organik dari pencarian TikTok. Episode tiap clip dicocokkan dari subtitle clip ke transkrip YouTube.",
-    "2 clip kecil tidak bisa diperbarui (kemungkinan sudah dihapus) dan memakai angka 26 November.",
-    "KPI views per episode: Live Reaction dan Pojok Debat 50.000, Creative 100.000."
+  "weekly": [
+    {
+      "label": "Minggu 1",
+      "range": "19 Okt – 25 Okt",
+      "live": [
+        {
+          "title": "Live Reaction Barcelona vs Real Madrid",
+          "kind": "Long form",
+          "url": "https://youtu.be/_NKXlLkZjjE"
+        }
+      ],
+      "clips": 0,
+      "clipViews": 0
+    },
+    {
+      "label": "Minggu 2",
+      "range": "26 Okt – 1 Nov",
+      "live": [
+        {
+          "title": "Dream Team: Bangun Best-XI Anelka",
+          "kind": "Long form",
+          "url": "https://youtu.be/trxuKmIznP8"
+        },
+        {
+          "title": "Live Reaction Liverpool vs Arsenal",
+          "kind": "Long form",
+          "url": "https://youtu.be/PyVE3spKXf8"
+        }
+      ],
+      "clips": 24,
+      "clipViews": 1539218
+    },
+    {
+      "label": "Minggu 3",
+      "range": "2 Nov – 8 Nov",
+      "live": [],
+      "clips": 14,
+      "clipViews": 230071
+    },
+    {
+      "label": "Minggu 4",
+      "range": "9 Nov – 15 Nov",
+      "live": [
+        {
+          "title": "1v6: 2 Fans City vs 6 Fans Premier League",
+          "kind": "Long form",
+          "url": "https://youtu.be/DuQOsHkE8nA"
+        }
+      ],
+      "clips": 42,
+      "clipViews": 1216651
+    },
+    {
+      "label": "Minggu 5",
+      "range": "16 Nov – 22 Nov",
+      "live": [
+        {
+          "title": "Live Reaction Liverpool vs Manchester United",
+          "kind": "Long form",
+          "url": "https://youtu.be/8eSFdXVGtRE"
+        },
+        {
+          "title": "Mending jadi fans Man City atau Vice City?",
+          "kind": "Short form",
+          "url": "https://www.tiktok.com/@geromball/video/7710263367365086471"
+        }
+      ],
+      "clips": 24,
+      "clipViews": 222671
+    },
+    {
+      "label": "Minggu 6",
+      "range": "23 Nov – 29 Nov",
+      "live": [
+        {
+          "title": "Pojok Debat Review #1",
+          "kind": "Long form",
+          "url": "https://youtu.be/eSlbnvTb1Rs"
+        },
+        {
+          "title": "1v6: 2 Fans Ronaldo vs 6 Fans Messi",
+          "kind": "Long form",
+          "url": "https://youtu.be/oEodSYNc3mg"
+        },
+        {
+          "title": "Kalo kangen mending samperin aja Li",
+          "kind": "Short form",
+          "url": "https://www.tiktok.com/@geromball/video/7711278869570948360"
+        },
+        {
+          "title": "City vs Everyone: Kena ulti dari Lika",
+          "kind": "Short form",
+          "url": "https://www.tiktok.com/@geromball/video/7711357975050325255"
+        },
+        {
+          "title": "Ronaldo vs Messi: SIKAT BALIK CR vs Messi",
+          "kind": "Short form",
+          "url": "https://www.tiktok.com/@geromball/video/7712431934223289618"
+        },
+        {
+          "title": "Masa Lukaku dilupain le",
+          "kind": "Short form",
+          "url": "https://www.tiktok.com/@geromball/video/7712536437857553672"
+        },
+        {
+          "title": "Ali: MU makanannya Gerrard & Salah",
+          "kind": "Short form",
+          "url": "https://www.tiktok.com/@geromball/video/7712803497481080072"
+        }
+      ],
+      "clips": 202,
+      "clipViews": 15116515
+    },
+    {
+      "label": "Minggu 7",
+      "range": "30 Nov – 6 Des",
+      "live": [
+        {
+          "title": "Hampir sempurna pak Ole",
+          "kind": "Short form",
+          "url": "https://www.tiktok.com/@geromball/video/7713919123842977031"
+        }
+      ],
+      "clips": 0,
+      "clipViews": 0
+    }
+  ],
+  "refs": [
+    {
+      "title": "Long form YouTube",
+      "links": [
+        {
+          "label": "Live Reaction Barcelona vs Real Madrid",
+          "url": "https://youtu.be/_NKXlLkZjjE"
+        },
+        {
+          "label": "Dream Team: Bangun Best-XI Anelka",
+          "url": "https://youtu.be/trxuKmIznP8"
+        },
+        {
+          "label": "Live Reaction Liverpool vs Arsenal",
+          "url": "https://youtu.be/PyVE3spKXf8"
+        },
+        {
+          "label": "1v6: 2 Fans City vs 6 Fans Premier League",
+          "url": "https://youtu.be/DuQOsHkE8nA"
+        },
+        {
+          "label": "Live Reaction Liverpool vs Manchester United",
+          "url": "https://youtu.be/8eSFdXVGtRE"
+        },
+        {
+          "label": "Pojok Debat Review #1",
+          "url": "https://youtu.be/eSlbnvTb1Rs"
+        },
+        {
+          "label": "1v6: 2 Fans Ronaldo vs 6 Fans Messi",
+          "url": "https://youtu.be/oEodSYNc3mg"
+        }
+      ]
+    },
+    {
+      "title": "Short form",
+      "links": [
+        {
+          "label": "Mending jadi fans Man City atau Vice City? · TikTok",
+          "url": "https://www.tiktok.com/@geromball/video/7710263367365086471"
+        },
+        {
+          "label": "Mending jadi fans Man City atau Vice City? · IG Reels",
+          "url": "https://www.instagram.com/reel/Df94XWkzFHL/"
+        },
+        {
+          "label": "Mending jadi fans Man City atau Vice City? · YT Shorts",
+          "url": "https://youtube.com/shorts/JQ113Q_bDSE"
+        },
+        {
+          "label": "Kalo kangen mending samperin aja Li · TikTok",
+          "url": "https://www.tiktok.com/@geromball/video/7711278869570948360"
+        },
+        {
+          "label": "Kalo kangen mending samperin aja Li · IG Reels",
+          "url": "https://www.instagram.com/reel/DgE0c0xzSum/"
+        },
+        {
+          "label": "Kalo kangen mending samperin aja Li · YT Shorts",
+          "url": "https://youtube.com/shorts/IX4qCAGMbMA"
+        },
+        {
+          "label": "City vs Everyone: Kena ulti dari Lika · TikTok",
+          "url": "https://www.tiktok.com/@geromball/video/7711357975050325255"
+        },
+        {
+          "label": "City vs Everyone: Kena ulti dari Lika · IG Reels",
+          "url": "https://www.instagram.com/reel/DgFOS14zNXv/"
+        },
+        {
+          "label": "City vs Everyone: Kena ulti dari Lika · YT Shorts",
+          "url": "https://youtube.com/shorts/2sFj4C3gZJI"
+        },
+        {
+          "label": "Ronaldo vs Messi: SIKAT BALIK CR vs Messi · TikTok",
+          "url": "https://www.tiktok.com/@geromball/video/7712431934223289618"
+        },
+        {
+          "label": "Ronaldo vs Messi: SIKAT BALIK CR vs Messi · IG Reels",
+          "url": "https://www.instagram.com/reel/DgH59wMhN-X/"
+        },
+        {
+          "label": "Ronaldo vs Messi: SIKAT BALIK CR vs Messi · YT Shorts",
+          "url": "https://youtube.com/shorts/wEpWOymeMdA"
+        },
+        {
+          "label": "Masa Lukaku dilupain le · TikTok",
+          "url": "https://www.tiktok.com/@geromball/video/7712536437857553672"
+        },
+        {
+          "label": "Masa Lukaku dilupain le · IG Reels",
+          "url": "https://www.instagram.com/reel/DgM_wIOze49/"
+        },
+        {
+          "label": "Masa Lukaku dilupain le · YT Shorts",
+          "url": "https://youtube.com/shorts/uIMYJuYQHRA"
+        },
+        {
+          "label": "Ali: MU makanannya Gerrard & Salah · TikTok",
+          "url": "https://www.tiktok.com/@geromball/video/7712803497481080072"
+        },
+        {
+          "label": "Ali: MU makanannya Gerrard & Salah · IG Reels",
+          "url": "https://www.instagram.com/reel/DgPgk3LzSJj/"
+        },
+        {
+          "label": "Ali: MU makanannya Gerrard & Salah · YT Shorts",
+          "url": "https://youtube.com/shorts/a2-OrhDvF98"
+        },
+        {
+          "label": "Hampir sempurna pak Ole · TikTok",
+          "url": "https://www.tiktok.com/@geromball/video/7713919123842977031"
+        },
+        {
+          "label": "Hampir sempurna pak Ole · IG Reels",
+          "url": "https://www.instagram.com/reel/DgXP0pQR7Jo/"
+        },
+        {
+          "label": "Hampir sempurna pak Ole · YT Shorts",
+          "url": "https://youtube.com/shorts/Sva5WPJV99I"
+        }
+      ]
+    },
+    {
+      "title": "Konten UGC",
+      "links": [
+        {
+          "label": "@fian_azissa · 1v6 Ronaldo vs Messi",
+          "url": "https://www.tiktok.com/@fian_azissa/video/7711740602458656008"
+        },
+        {
+          "label": "@kdogg_arabian · LR Liverpool vs MU",
+          "url": "https://www.tiktok.com/@kdogg_arabian/video/7711067387277135125"
+        },
+        {
+          "label": "@yantox273 · 1v6 Ronaldo vs Messi",
+          "url": "https://www.tiktok.com/@yantox273/video/7712053239427976466"
+        },
+        {
+          "label": "@venansoda · 1v6 Ronaldo vs Messi",
+          "url": "https://www.tiktok.com/@venansoda/video/7711909299806653704"
+        },
+        {
+          "label": "@ferdius_ · 1v6 Ronaldo vs Messi",
+          "url": "https://www.tiktok.com/@ferdius_/video/7712275846664342802"
+        },
+        {
+          "label": "@fian_azissa · 1v6 Ronaldo vs Messi",
+          "url": "https://www.tiktok.com/@fian_azissa/video/7711731269041704199"
+        },
+        {
+          "label": "@fian_azissa · 1v6 Ronaldo vs Messi",
+          "url": "https://www.tiktok.com/@fian_azissa/video/7711722910368517394"
+        },
+        {
+          "label": "@fian_azissa · Pojok Debat Review #1",
+          "url": "https://www.tiktok.com/@fian_azissa/video/7708148487719849224"
+        }
+      ]
+    }
   ]
 };

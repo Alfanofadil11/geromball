@@ -9,6 +9,7 @@ export type Report = {
   agency: string;
   codeSha256: string; // sha256 of the access code (dashed form XXXX-XXXX-XXXX)
   clientColor: { fill: string; onDark: string };
+  clientLogo?: string; // shown on the access-code page instead of the client's name
   title: string;
   period: string;
   updated: string;
@@ -22,6 +23,7 @@ export type Report = {
     views: number;
     likes: number;
     comments: string;
+    ccu?: { peak: number; avg: number }; // concurrent viewers during the live, live reactions only
   }[];
   shortForm: {
     sow: string;
@@ -55,7 +57,16 @@ export type Report = {
     episodes: { name: string; ytId: string; clips: number; views: number }[];
     list: { account: string; episode: string; ytId: string; views: number; url: string; thumb: string }[];
   };
+  // UGC creators: counted as their own channel, not as clippers
+  ugc: {
+    clips: number;
+    views: number;
+    accounts: { account: string; clips: number; views: number }[];
+    list: { account: string; episode: string; ytId: string; views: number; url: string }[];
+  };
   sow: { name: string; done: number; target: number; note?: string }[];
   next: { date: string; what: string; status: string }[];
-  notes: string[];
+  // Monday-to-Sunday weeks: what went live, and the clips posted that week with their views now
+  weekly: { label: string; range: string; live: { title: string; kind: string; url: string }[]; clips: number; clipViews: number }[];
+  refs: { title: string; links: { label: string; url: string }[] }[];
 };
