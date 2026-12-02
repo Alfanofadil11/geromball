@@ -275,3 +275,32 @@ export function PairBars({ rows, parts, unit }: { rows: { label: string; sub?: s
     </div>
   );
 }
+
+/** Inverted funnel drawn as one upside-down triangle cut into bands: the source at the wide top,
+ *  each band below made from the one above. Labels sit to the right of each band.
+ *  Band widths show the order of the flow, not the size of each stage. */
+export function Funnel({ stages, total }: { stages: { label: string; role: string; value: number; sub: string; color: string }[]; total: string }) {
+  const n = stages.length;
+  return (
+    <div className="ch-funnel" role="img" aria-label={stages.map((s) => `${s.label}: ${s.role}, ${short(s.value)} views`).join(". ")}>
+      {stages.map((s, i) => {
+        // inset on each side, in % of the band width: 0 at the top, 50% (a point) at the bottom
+        const a = (50 * i) / n;
+        const b = (50 * (i + 1)) / n;
+        return (
+          <div key={s.label} className="ch-funnel-row">
+            <div className="ch-funnel-band" style={{ background: s.color, clipPath: `polygon(${a}% 0, ${100 - a}% 0, ${100 - b}% 100%, ${b}% 100%)` }} aria-hidden />
+            <div className="ch-funnel-lab">
+              <small>{s.role}</small>
+              <b>{s.label}</b>
+              <span>
+                {short(s.value)} views · {s.sub}
+              </span>
+            </div>
+          </div>
+        );
+      })}
+      <p className="ch-funnel-total">{total}</p>
+    </div>
+  );
+}

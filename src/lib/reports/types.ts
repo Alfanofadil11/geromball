@@ -57,13 +57,6 @@ export type Report = {
     episodes: { name: string; ytId: string; clips: number; views: number }[];
     list: { account: string; episode: string; ytId: string; views: number; url: string; thumb: string }[];
   };
-  // UGC creators: counted as their own channel, not as clippers
-  ugc: {
-    clips: number;
-    views: number;
-    accounts: { account: string; clips: number; views: number }[];
-    list: { account: string; episode: string; ytId: string; views: number; url: string }[];
-  };
   sow: { name: string; done: number; target: number; note?: string }[];
   next: { date: string; what: string; status: string }[];
   // Monday-to-Sunday weeks: what went live, and the clips posted that week with their views now

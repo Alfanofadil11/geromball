@@ -16,9 +16,9 @@ export const rexonaReport: Report = {
   "updated": "1 Desember 2026",
   "summary": [
     {
-      "value": "23,18 jt",
+      "value": "22,43 jt",
       "label": "total views semua konten",
-      "note": "long form, short form, clippers, dan UGC"
+      "note": "long form, short form, dan clippers"
     },
     {
       "value": "151%",
@@ -295,10 +295,6 @@ export const rexonaReport: Report = {
     {
       "name": "Community clippers",
       "views": 18325126
-    },
-    {
-      "name": "Konten UGC",
-      "views": 742167
     }
   ],
   "clippers": {
@@ -953,95 +949,6 @@ export const rexonaReport: Report = {
       }
     ]
   },
-  "ugc": {
-    "clips": 8,
-    "views": 742167,
-    "accounts": [
-      {
-        "account": "fian_azissa",
-        "clips": 4,
-        "views": 279769
-      },
-      {
-        "account": "kdogg_arabian",
-        "clips": 1,
-        "views": 185800
-      },
-      {
-        "account": "yantox273",
-        "clips": 1,
-        "views": 176700
-      },
-      {
-        "account": "venansoda",
-        "clips": 1,
-        "views": 60764
-      },
-      {
-        "account": "ferdius_",
-        "clips": 1,
-        "views": 39134
-      }
-    ],
-    "list": [
-      {
-        "account": "fian_azissa",
-        "episode": "1v6 Ronaldo vs Messi",
-        "ytId": "oEodSYNc3mg",
-        "views": 238600,
-        "url": "https://www.tiktok.com/@fian_azissa/video/7711740602458656008"
-      },
-      {
-        "account": "kdogg_arabian",
-        "episode": "LR Liverpool vs MU",
-        "ytId": "8eSFdXVGtRE",
-        "views": 185800,
-        "url": "https://www.tiktok.com/@kdogg_arabian/video/7711067387277135125"
-      },
-      {
-        "account": "yantox273",
-        "episode": "1v6 Ronaldo vs Messi",
-        "ytId": "oEodSYNc3mg",
-        "views": 176700,
-        "url": "https://www.tiktok.com/@yantox273/video/7712053239427976466"
-      },
-      {
-        "account": "venansoda",
-        "episode": "1v6 Ronaldo vs Messi",
-        "ytId": "oEodSYNc3mg",
-        "views": 60764,
-        "url": "https://www.tiktok.com/@venansoda/video/7711909299806653704"
-      },
-      {
-        "account": "ferdius_",
-        "episode": "1v6 Ronaldo vs Messi",
-        "ytId": "oEodSYNc3mg",
-        "views": 39134,
-        "url": "https://www.tiktok.com/@ferdius_/video/7712275846664342802"
-      },
-      {
-        "account": "fian_azissa",
-        "episode": "1v6 Ronaldo vs Messi",
-        "ytId": "oEodSYNc3mg",
-        "views": 38200,
-        "url": "https://www.tiktok.com/@fian_azissa/video/7711731269041704199"
-      },
-      {
-        "account": "fian_azissa",
-        "episode": "1v6 Ronaldo vs Messi",
-        "ytId": "oEodSYNc3mg",
-        "views": 2068,
-        "url": "https://www.tiktok.com/@fian_azissa/video/7711722910368517394"
-      },
-      {
-        "account": "fian_azissa",
-        "episode": "Pojok Debat Review #1",
-        "ytId": "eSlbnvTb1Rs",
-        "views": 901,
-        "url": "https://www.tiktok.com/@fian_azissa/video/7708148487719849224"
-      }
-    ]
-  },
   "sow": [
     {
       "name": "SOW1 · Long form creative",
@@ -1359,43 +1266,6 @@ export const rexonaReport: Report = {
         {
           "label": "Hampir sempurna pak Ole · YT Shorts",
           "url": "https://youtube.com/shorts/Sva5WPJV99I"
-        }
-      ]
-    },
-    {
-      "title": "Konten UGC",
-      "links": [
-        {
-          "label": "@fian_azissa · 1v6 Ronaldo vs Messi",
-          "url": "https://www.tiktok.com/@fian_azissa/video/7711740602458656008"
-        },
-        {
-          "label": "@kdogg_arabian · LR Liverpool vs MU",
-          "url": "https://www.tiktok.com/@kdogg_arabian/video/7711067387277135125"
-        },
-        {
-          "label": "@yantox273 · 1v6 Ronaldo vs Messi",
-          "url": "https://www.tiktok.com/@yantox273/video/7712053239427976466"
-        },
-        {
-          "label": "@venansoda · 1v6 Ronaldo vs Messi",
-          "url": "https://www.tiktok.com/@venansoda/video/7711909299806653704"
-        },
-        {
-          "label": "@ferdius_ · 1v6 Ronaldo vs Messi",
-          "url": "https://www.tiktok.com/@ferdius_/video/7712275846664342802"
-        },
-        {
-          "label": "@fian_azissa · 1v6 Ronaldo vs Messi",
-          "url": "https://www.tiktok.com/@fian_azissa/video/7711731269041704199"
-        },
-        {
-          "label": "@fian_azissa · 1v6 Ronaldo vs Messi",
-          "url": "https://www.tiktok.com/@fian_azissa/video/7711722910368517394"
-        },
-        {
-          "label": "@fian_azissa · Pojok Debat Review #1",
-          "url": "https://www.tiktok.com/@fian_azissa/video/7708148487719849224"
         }
       ]
     }

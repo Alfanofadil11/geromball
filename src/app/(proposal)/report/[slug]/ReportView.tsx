@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { Platform, Report } from "@/lib/reports/types";
-import { DailyColumns, Donut, Ext, KpiColumns, PairBars, RankBars, StackedBars, TargetBars, short } from "./charts";
+import { DailyColumns, Donut, Ext, Funnel, KpiColumns, PairBars, RankBars, StackedBars, TargetBars, short } from "./charts";
 import { inter, interTight } from "./fonts";
 import ReportNav from "./ReportNav";
 import "./report.css";
@@ -13,7 +13,8 @@ const pct = (a: number, b: number) => Math.round((a / b) * 100);
 const PLATFORMS: Platform[] = ["TikTok", "IG Reels", "YT Shorts"];
 // all chart colours are shades of the Rexona tosca (tokens --t1 darkest … --t5 lightest)
 const PLATFORM_COLOR: Record<Platform, string> = { TikTok: "var(--t1)", "IG Reels": "var(--t3)", "YT Shorts": "var(--t5)" };
-const CHANNEL_COLOR = ["var(--t5)", "var(--t4)", "var(--t2)", "var(--t1)"];
+// long form at the top of the funnel in the darkest tosca, each stage below a shade lighter
+const FUNNEL_COLOR = ["var(--t1)", "var(--t2)", "var(--t3)"];
 const GROUP_COLOR = ["var(--t2)", "var(--t4)", "var(--t5)"];
 
 const SECTIONS = [
@@ -22,7 +23,6 @@ const SECTIONS = [
   { id: "short-form", label: "Short form" },
   { id: "clippers", label: "Community clippers" },
   { id: "keranjang", label: "Keranjang kuning" },
-  { id: "ugc", label: "Konten UGC" },
   { id: "sow", label: "Progress SOW" },
   { id: "jadwal", label: "Jadwal berikutnya" },
   { id: "referensi", label: "Referensi link" },
@@ -93,11 +93,18 @@ export default function ReportView({ r }: { r: Report }) {
 
       <Sec
         id="ringkasan"
-        title={`${short(allViews)} views dari semua kanal.`}
-        lead={`Community clippers menyumbang ${pct(r.channels[2].views, allViews)}% views. Episode ${topEp.name} saja menghasilkan ${short(topEp.views)} views clip.`}
+        title={`${short(allViews)} views dari long form dan turunannya.`}
+        lead={`Highlight short form dan clip community clippers dibuat dari ${r.longForm.length} episode long form YouTube, ditambah short form creative yang dibuat terpisah. Clip dari episode ${topEp.name} mendapat ${short(topEp.views)} views.`}
       >
-        <Fig title="Asal views" desc="Pembagian total views antara long form YouTube, short form, clip dari community clippers, dan video UGC.">
-          <Donut data={r.channels.map((c, i) => ({ label: c.name, value: c.views, color: CHANNEL_COLOR[i] }))} center={short(allViews)} caption="total views" />
+        <Fig title="Alur views dari long form" desc="Highlight short form dan clip community clippers dibuat dari episode long form YouTube. Short form creative dibuat terpisah, bukan potongan long form. Lebar lapisan menunjukkan urutan, bukan besar views.">
+          <Funnel
+            total={`Total ${short(allViews)} views dari semua kanal`}
+            stages={[
+              { label: r.channels[0].name, role: "Sumber video", value: r.channels[0].views, sub: `${r.longForm.length} episode`, color: FUNNEL_COLOR[0] },
+              { label: r.channels[1].name, role: "Highlight dari long form dan konten creative", value: r.channels[1].views, sub: `${r.shortForm.length} konten`, color: FUNNEL_COLOR[1] },
+              { label: r.channels[2].name, role: "Clip dari episode long form", value: r.channels[2].views, sub: `${id(r.clippers.clips)} clip`, color: FUNNEL_COLOR[2] },
+            ]}
+          />
         </Fig>
       </Sec>
 
@@ -297,26 +304,6 @@ export default function ReportView({ r }: { r: Report }) {
         </Fig>
       </Sec>
 
-      <Sec id="ugc" title={`Konten UGC: ${r.ugc.clips} video, ${short(r.ugc.views)} views.`}>
-        <ul className="rp-stats rp-stats-sm">
-          <li>
-            <b>{r.ugc.clips}</b>
-            <span>video UGC</span>
-          </li>
-          <li>
-            <b>{short(r.ugc.views)}</b>
-            <span>views video UGC</span>
-          </li>
-          <li>
-            <b>{r.ugc.accounts.length}</b>
-            <span>akun UGC</span>
-            <small>{r.ugc.accounts.map((a) => `@${a.account}`).join(", ")}</small>
-          </li>
-        </ul>
-        <Fig title="Video UGC" desc="Dihitung terpisah dari clip community clippers. Klik untuk membuka videonya.">
-          <RankBars rows={r.ugc.list.map((c) => ({ label: `@${c.account}`, value: c.views, sub: c.episode, href: c.url }))} />
-        </Fig>
-      </Sec>
 
       <Sec id="sow" title="Progress SOW.">
         <ul className="rp-sow">
