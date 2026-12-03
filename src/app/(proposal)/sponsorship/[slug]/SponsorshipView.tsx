@@ -1,0 +1,160 @@
+import type { CSSProperties, ReactNode } from "react";
+import type { Sponsorship } from "@/lib/sponsorships/types";
+import { inter, interTight } from "../../report/[slug]/fonts";
+import ReportNav from "../../report/[slug]/ReportNav";
+
+// Compact version of the report's Growgami article layout: guarantees first, then the one
+// bundled match item, its creative video concepts, proof from Geromball's own content, and packages.
+
+const views = (n: number) => (n >= 1e6 ? `${(n / 1e6).toLocaleString("id-ID", { maximumFractionDigits: 2 })} jt` : `${(n / 1e3).toLocaleString("id-ID", { maximumFractionDigits: 1 })} rb`);
+const rp = (n: number) => (n >= 1e9 ? `Rp ${(n / 1e9).toLocaleString("id-ID", { maximumFractionDigits: 2 })} M` : `Rp ${(n / 1e6).toLocaleString("id-ID")} jt`);
+
+const SECTIONS = [
+  { id: "jaminan", label: "Jaminan dan target" },
+  { id: "match", label: "Satu match" },
+  { id: "creative", label: "Creative Video" },
+  { id: "bukti", label: "Konten mini soccer kami" },
+  { id: "paket", label: "Paket" },
+];
+
+function Sec({ id, title, lead, children }: { id: string; title: string; lead?: ReactNode; children: ReactNode }) {
+  return (
+    <section id={id} className="rp-sec" aria-labelledby={`${id}-t`}>
+      <h2 id={`${id}-t`} className="rp-h2">
+        {title}
+      </h2>
+      {lead && <p className="rp-lead">{lead}</p>}
+      {children}
+    </section>
+  );
+}
+
+export default function SponsorshipView({ s }: { s: Sponsorship }) {
+  const vars = { "--rx": s.clientColor.fill, "--rx-bar": s.clientColor.onDark } as CSSProperties;
+
+  return (
+    <main className={`rp sp ${inter.variable} ${interTight.variable}`} style={vars} id="top">
+      <ReportNav agency={s.agency} client={s.client} sections={SECTIONS} />
+
+      <header className="rp-hero">
+        <p className="rp-lockup-line">
+          {s.agency} × <span className="rp-hl">{s.client} Men</span>
+        </p>
+        <h1 className="rp-h1">
+          <span className="rp-hl">{s.client} Men</span> × Geromboys: mini soccer, live di YouTube
+        </h1>
+        <p className="rp-lead">{s.lede}</p>
+        <p className="rp-byline">
+          Oleh {s.agency} · {s.dated}
+        </p>
+        <div className="sp-strip">
+          {s.photos.map((p) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img key={p.src} src={p.src} alt={p.label} />
+          ))}
+        </div>
+      </header>
+
+      <Sec id="jaminan" title="Yang Rexona dapat dari setiap match.">
+        <ul className="sp-promises">
+          {s.promises.map((p) => (
+            <li key={p.label} className={p.kind === "Target" ? "is-target" : ""}>
+              <small>{p.kind}</small>
+              <b>{p.value}</b>
+              <span>{p.label}</span>
+              <em>{p.note}</em>
+            </li>
+          ))}
+        </ul>
+        <p className="sp-callout">
+          <b>Make-good.</b> {s.makeGood}
+        </p>
+      </Sec>
+
+      <Sec id="match" title={`${s.match.name}.`}>
+        <div className="sp-match">
+          <div className="sp-match-head">
+            <span>Harga per {s.match.unit}</span>
+            <b>{rp(s.match.price)}</b>
+          </div>
+          <div className="sp-blocks">
+            {s.match.blocks.map((b) => (
+              <div key={b.title}>
+                <h3>{b.title}</h3>
+                <ul>
+                  {b.items.map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </Sec>
+
+      <Sec id="creative" title="Creative Video di setiap match." lead={s.creative.lead}>
+        <div className="sp-ideas">
+          {s.creative.ideas.map((i) => (
+            <div key={i.name}>
+              <b>{i.name}</b>
+              <span>{i.detail}</span>
+            </div>
+          ))}
+        </div>
+      </Sec>
+
+      <Sec id="bukti" title="Konten mini soccer Geromball." lead="Geromball sudah pernah menyiarkan fun football live di YouTube dengan sponsor brand.">
+        <div className="sp-refs">
+          {s.references.map((r) => (
+            <a key={r.url} className={`sp-ref ${r.wide ? "is-wide" : ""}`} href={r.url} target="_blank" rel="noopener noreferrer">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={r.cover} alt={`Cover: ${r.title}`} loading="lazy" />
+              <div>
+                <small>
+                  {r.platform} · {r.date}
+                </small>
+                <b>{r.title}</b>
+                {r.views && <strong>{views(r.views)} views</strong>}
+                <span>{r.note}</span>
+                <em>Tonton →</em>
+              </div>
+            </a>
+          ))}
+        </div>
+      </Sec>
+
+      <Sec id="paket" title="Paket.">
+        <div className="sp-pkgs">
+          {s.packages.map((p) => (
+            <article key={p.name} className={`sp-pkg ${p.recommended ? "is-rec" : ""}`}>
+              {p.recommended && <p className="sp-tag">Paling hemat</p>}
+              <h3>{p.name}</h3>
+              <ul>
+                {p.lines.map((l) => (
+                  <li key={l}>{l}</li>
+                ))}
+              </ul>
+              <div className="sp-pkg-total">
+                <span>
+                  Normal <s>{rp(p.normal)}</s>
+                </span>
+                <b>{rp(p.price)}</b>
+                <small>Hemat {rp(p.normal - p.price)}</small>
+              </div>
+            </article>
+          ))}
+        </div>
+        <p className="sp-note">Masih kita sepakati bersama: {s.tbc.join(", ").toLowerCase()}.</p>
+        <div className="sp-contact">
+          {s.contacts.map((c) => (
+            <p key={c.name}>
+              <b>{c.name}</b>
+              {c.role && <span>{c.role}</span>}
+              {c.email && <a href={`mailto:${c.email}`}>{c.email}</a>}
+            </p>
+          ))}
+        </div>
+      </Sec>
+    </main>
+  );
+}

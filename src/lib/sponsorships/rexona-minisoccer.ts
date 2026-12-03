@@ -1,0 +1,130 @@
+import type { Sponsorship } from "./types";
+
+// Rexona asked (Tazkia, 1 Dec 2026) for a football community to sponsor and wants to see packages.
+// Item, SOW, prices and packages follow the WA version agreed with Fadil on 3 Dec 2026:
+// Match Minisoccer Live YouTube Rp 100 jt per match, 1 Creative Video included per match (3 Dec 2026).
+// TikTok views from treg (scrapecreators), 3 Dec 2026.
+// Photos: Cabelshoot session of the Geromball community, Feb 2026.
+const P = "/sponsorship/rexona-minisoccer";
+
+export const rexonaMinisoccer: Sponsorship = {
+  slug: "rexona-minisoccer",
+  client: "Rexona",
+  agency: "Geromball",
+  codeSha256: "8958fba33908c922ff8366eb480887c9336eaff565e5b38de3dfcb7de2df7346",
+  clientColor: { fill: "#00848b", onDark: "#19b3b9" },
+  clientLogo: "/report/rexona/rexona-men.svg",
+  title: "Proposal sponsorship komunitas mini soccer",
+  dated: "Desember 2026",
+  lede: "Geromboys, komunitas mini soccer Geromball, main dengan branding Rexona Men. Setiap match disiarkan live di YouTube Geromball, lalu dipotong jadi konten short form.",
+  promises: [
+    { value: "30+", label: "Geromboys hadir per match", kind: "Jaminan", note: "Bukti: data check-in dan foto bersama" },
+    { value: "30", label: "produk Rexona dibagikan per match", kind: "Jaminan", note: "Bukti: rekap sampling di booth" },
+    { value: "100", label: "produk terjual per live", kind: "Target", note: "Dihitung dari link dan kode voucher Rexona" },
+    { value: "6+", label: "konten digital per match", kind: "Jaminan", note: "1 Creative Video, 3 Shorts, 1 Reels, 1 carousel, plus story" },
+  ],
+  makeGood: "Kalau satu match kurang dari 30 Geromboys atau 30 sampling, Geromball menambah match atau konten tanpa biaya. Laporan dikirim setiap Senin.",
+  match: {
+    name: "Match Minisoccer Live YouTube",
+    price: 100_000_000,
+    unit: "match",
+    blocks: [
+      {
+        title: "Di lapangan",
+        items: [
+          "1 match mini soccer, ±2 jam",
+          "Booth check-in Rexona dan sampling",
+          "Rexona Challenge dan Man of the Match",
+          "Branding di rompi, bola, banner, dan backdrop",
+        ],
+      },
+      {
+        title: "Live YouTube",
+        items: [
+          "Match disiarkan live di YouTube Geromball",
+          "Live komentator dengan CTA Rexona",
+          "Squeeze frame, lower third, dan scoreboard Rexona",
+          "Link produk dan kode voucher di layar",
+          "Giveaway untuk top spender",
+        ],
+      },
+      {
+        title: "Konten digital",
+        items: [
+          "1 Creative Video: Crossbar Challenge atau tes skill",
+          "3 Highlight Shorts dengan keranjang kuning",
+          "1 Aftermovie Reels",
+          "1 IG Carousel collab dengan Rexona",
+          "IG Story Geromball sebelum dan sesudah match",
+          "Story dari akun Geromboys",
+        ],
+      },
+    ],
+  },
+  creative: {
+    name: "Creative Video",
+    lead: "Setiap match menghasilkan satu Creative Video: challenge di lapangan mini soccer dengan Rexona di dalam konsepnya.",
+    ideas: [
+      { name: "Crossbar Challenge", detail: "Geromboys bergiliran menembak ke mistar. Yang paling sering kena menang hadiah dari Rexona. Format ini sudah tayang di TikTok Geromball." },
+      { name: "Tes skill terbaik", detail: "One touch, juggling, dan akurasi tendangan. Skor tertinggi jadi Rexona Man of Skill." },
+    ],
+  },
+  references: [
+    {
+      title: "Live Fun Football bareng Legenda Timnas, presented by AQUA",
+      platform: "YouTube Live · 3,5 jam",
+      url: "https://www.youtube.com/watch?v=-raLfniyYYY",
+      date: "7 Agu 2026",
+      note: "Format yang sama dengan proposal ini: live reaction timnas, lalu fun football disiarkan live di YouTube Geromball dengan brand sebagai sponsor.",
+      cover: `${P}/ref-live-fun-football.webp`,
+      wide: true,
+    },
+    {
+      title: "Crossbar Challenge Geromball",
+      platform: "TikTok",
+      url: "https://www.tiktok.com/@geromball/video/7446009085712960775",
+      views: 3_080_489,
+      date: "Des 2024",
+      note: "Talent Geromball adu tembak ke mistar di lapangan mini soccer. Format ini yang dipakai untuk Creative Video Rexona.",
+      cover: `${P}/ref-crossbar-challenge.webp`,
+    },
+    {
+      title: "One Touch Challenge Geromball",
+      platform: "TikTok",
+      url: "https://www.tiktok.com/@geromball/video/7443782542123142418",
+      views: 297_220,
+      date: "Des 2024",
+      note: "Tes skill satu sentuhan di lapangan mini soccer.",
+      cover: `${P}/ref-one-touch-challenge.webp`,
+    },
+    {
+      title: "Main di lapangan Revo Mini Soccer",
+      platform: "TikTok",
+      url: "https://www.tiktok.com/@geromball/video/7289061182114204933",
+      views: 126_813,
+      date: "Okt 2023",
+      note: "Konten mini soccer Geromball langsung dari lapangan.",
+      cover: `${P}/ref-revo-minisoccer.webp`,
+    },
+    {
+      title: "Fun match bareng legenda Indonesia",
+      platform: "Instagram Reels",
+      url: "https://www.instagram.com/reel/Db7eSRHzLLU/",
+      date: "Agu 2026",
+      note: "Fun match dengan integrasi brand minuman di dalam konten.",
+      cover: `${P}/ref-fun-match-legenda.webp`,
+    },
+  ],
+  photos: [
+    { src: `${P}/tendangan-mural.webp`, label: "Tendangan di lapangan" },
+    { src: `${P}/volley.webp`, label: "Volley di sesi malam" },
+    { src: `${P}/kiper.webp`, label: "Kiper bersiap" },
+  ],
+  packages: [
+    { name: "Trial 1 bulan", lines: ["4 match live", "4 Creative Video"], normal: 400_000_000, price: 375_000_000 },
+    { name: "3 bulan", lines: ["6 match live", "6 Creative Video"], normal: 600_000_000, price: 550_000_000 },
+    { name: "Setahun", lines: ["24 match live", "24 Creative Video"], normal: 2_400_000_000, price: 2_100_000_000, recommended: true },
+  ],
+  tbc: ["Jadwal dan lapangan mini soccer", "Jenis produk untuk sampling dan giveaway", "Platform link dan kode voucher", "Penempatan detail branding"],
+  contacts: [{ name: "Alfano Fadil", role: "Senior Business Development", email: "alfanofadil@geromball.com" }],
+};

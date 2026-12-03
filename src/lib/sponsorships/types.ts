@@ -1,0 +1,26 @@
+// A compact community sponsorship proposal: one bundled match item (offline + live + digital),
+// the creative video concepts inside it, reference content, and packages.
+
+export type Photo = { src: string; label: string };
+
+export type Sponsorship = {
+  slug: string;
+  client: string;
+  agency: string;
+  codeSha256: string; // sha256 of the access code (dashed form XXXX-XXXX-XXXX)
+  clientColor: { fill: string; onDark: string };
+  clientLogo?: string;
+  title: string;
+  dated: string;
+  lede: string;
+  // big numbers: what is guaranteed and what is targeted
+  promises: { value: string; label: string; kind: "Jaminan" | "Target"; note: string }[];
+  makeGood: string;
+  match: { name: string; price: number; unit: string; blocks: { title: string; items: string[] }[] };
+  creative: { name: string; lead: string; ideas: { name: string; detail: string }[] };
+  references: { title: string; platform: string; url: string; views?: number; date: string; note: string; cover: string; wide?: boolean }[];
+  photos: Photo[];
+  packages: { name: string; lines: string[]; normal: number; price: number; recommended?: boolean }[];
+  tbc: string[];
+  contacts: { name: string; role?: string; email?: string }[];
+};
