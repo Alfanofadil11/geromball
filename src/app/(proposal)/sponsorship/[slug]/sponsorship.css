@@ -148,6 +148,116 @@
   color: var(--t1);
 }
 
+/* SOW lines with quantities */
+.rp .sp-blocks ul.sp-sow {
+  list-style: none;
+  padding: 0;
+  gap: 10px;
+}
+.rp .sp-sow li {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+}
+.rp .sp-sow i {
+  font-style: normal;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 14px;
+  text-align: center;
+  padding: 1px 0;
+  border-radius: 8px;
+  background: var(--t5);
+  color: var(--t1);
+}
+.rp .sp-sow span {
+  display: grid;
+  gap: 1px;
+  color: var(--text);
+  font-weight: 500;
+}
+.rp .sp-sow small {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--mute);
+}
+
+/* single-match option */
+.rp .sp-single {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin: 0 0 28px;
+  padding: 22px 24px;
+  border: 2px solid var(--t1);
+  border-radius: 18px;
+}
+.rp .sp-single h3 {
+  margin: 0 0 4px;
+}
+.rp .sp-single p:not(.sp-tag) {
+  margin: 0;
+  font-size: 15px;
+  color: var(--soft);
+}
+.rp .sp-single > b {
+  flex: none;
+  font-family: var(--display);
+  font-size: clamp(30px, 4.6vw, 40px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  color: var(--t1);
+}
+
+/* placement illustrations */
+.rp .sp-place-group + .sp-place-group {
+  margin-top: 28px;
+}
+.rp .sp-place {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.rp .sp-place > figure:first-child,
+.rp .sp-place.is-one > figure {
+  grid-column: 1 / -1;
+}
+.rp .sp-place.is-tall {
+  grid-template-columns: repeat(2, minmax(0, 280px));
+}
+.rp .sp-place.is-tall > figure:first-child {
+  grid-column: auto;
+}
+.rp .sp-place figure {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+.rp .sp-place img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  background: var(--panel);
+}
+.rp .sp-place figcaption {
+  display: grid;
+  gap: 2px;
+}
+.rp .sp-place figcaption b {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--t1);
+}
+.rp .sp-place figcaption span {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--soft);
+}
+
 /* creative challenge ideas */
 .rp .sp-ideas {
   display: grid;
@@ -337,10 +447,15 @@
 }
 @media (max-width: 760px) {
   .rp .sp-blocks,
+  .rp .sp-place:not(.is-tall),
   .rp .sp-pkgs,
   .rp .sp-refs,
   .rp .sp-ideas {
     grid-template-columns: 1fr;
+  }
+  .rp .sp-single {
+    flex-direction: column;
+    align-items: flex-start;
   }
   .rp .sp-ref.is-wide {
     grid-template-columns: 1fr;
