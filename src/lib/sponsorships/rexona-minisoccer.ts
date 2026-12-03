@@ -21,7 +21,7 @@ export const rexonaMinisoccer: Sponsorship = {
     { value: "30+", label: "Geromboys hadir per match", kind: "Jaminan", note: "Bukti: data check-in dan foto bersama" },
     { value: "30", label: "produk Rexona dibagikan per match", kind: "Jaminan", note: "Bukti: rekap sampling di booth" },
     { value: "100", label: "produk terjual per live", kind: "Target", note: "Dihitung dari link dan kode voucher Rexona" },
-    { value: "6+", label: "konten digital per match", kind: "Jaminan", note: "1 Creative Video, 3 Shorts, 1 Reels, 1 carousel, plus story" },
+    { value: "6+", label: "konten digital per match", kind: "Jaminan", note: "1 Creative Video, 3 Shorts, 1 Reels, 1 carousel, plus IG Story" },
   ],
   makeGood: "Kalau satu match kurang dari 30 Geromboys atau 30 sampling, Geromball menambah match atau konten tanpa biaya. Laporan dikirim setiap Senin.",
   match: {
@@ -56,14 +56,13 @@ export const rexonaMinisoccer: Sponsorship = {
           "1 Aftermovie Reels",
           "1 IG Carousel collab dengan Rexona",
           "IG Story Geromball sebelum dan sesudah match",
-          "Story dari akun Geromboys",
         ],
       },
     ],
   },
   creative: {
     name: "Creative Video",
-    lead: "Setiap match menghasilkan satu Creative Video: challenge di lapangan mini soccer dengan Rexona di dalam konsepnya.",
+    lead: "Setiap match menghasilkan satu Creative Video: challenge di lapangan mini soccer dengan Rexona di dalam konsepnya. Konsepnya tidak terbatas pada contoh di bawah. Setiap bulan bisa ganti challenge baru, menyesuaikan tren dan brief Rexona.",
     ideas: [
       { name: "Crossbar Challenge", detail: "Geromboys bergiliran menembak ke mistar. Yang paling sering kena menang hadiah dari Rexona. Format ini sudah tayang di TikTok Geromball." },
       { name: "Dizzy Penalty Challenge", detail: "Putar badan beberapa kali, lalu ambil penalti. Yang paling banyak gol menang hadiah dari Rexona. Format ini juga sudah tayang di TikTok Geromball." },
@@ -134,6 +133,7 @@ export const rexonaMinisoccer: Sponsorship = {
   packages: [
     { name: "Trial 1 bulan", lines: ["4 match live", "4 Creative Video"], normal: 400_000_000, price: 375_000_000 },
     { name: "3 bulan", lines: ["6 match live", "6 Creative Video"], normal: 600_000_000, price: 550_000_000 },
+    { name: "6 bulan", lines: ["12 match live", "12 Creative Video"], normal: 1_200_000_000, price: 1_080_000_000 },
     { name: "Setahun", lines: ["24 match live", "24 Creative Video"], normal: 2_400_000_000, price: 2_100_000_000, recommended: true },
   ],
   tbc: ["Jadwal dan lapangan mini soccer", "Jenis produk untuk sampling dan giveaway", "Platform link dan kode voucher", "Penempatan detail branding"],
