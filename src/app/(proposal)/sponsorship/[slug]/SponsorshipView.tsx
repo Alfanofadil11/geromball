@@ -84,7 +84,7 @@ export default function SponsorshipView({ s }: { s: Sponsorship }) {
                 <h3>{b.title}</h3>
                 <ul className="sp-sow">
                   {b.items.map((x) => (
-                    <li key={x.text}>
+                    <li key={x.text} className={x.highlight ? "is-hl" : undefined}>
                       {x.qty && <i>{x.qty}</i>}
                       <span>
                         {x.text}
@@ -172,7 +172,7 @@ export default function SponsorshipView({ s }: { s: Sponsorship }) {
               </p>
               <ul>
                 {s.packageSow.map((x) => (
-                  <li key={x.text}>
+                  <li key={x.text} className={x.highlight ? "is-hl" : undefined}>
                     <i>{x.times ? `${x.per * p.matches}x` : (x.per * p.matches).toLocaleString("id-ID")}</i>
                     <span>{x.text}</span>
                   </li>

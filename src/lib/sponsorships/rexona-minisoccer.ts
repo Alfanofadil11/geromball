@@ -45,7 +45,7 @@ export const rexonaMinisoccer: Sponsorship = {
           { qty: "1x", text: "Live komentator dengan CTA Rexona" },
           { qty: "3", text: "Overlay Rexona di layar", where: "Squeeze frame, lower third, scoreboard" },
           { qty: "1x", text: "Link produk dan kode voucher", where: "Di layar dan deskripsi video" },
-          { qty: "1x", text: "Hadiah top spender link affiliate", where: "Pembeli terbanyak lewat link affiliate di YouTube Live reaction" },
+          { qty: "1x", text: "Hadiah bagi top spender untuk konversi sales Rexona Men", where: "Pembeli terbanyak lewat link affiliate di YouTube Live reaction", highlight: true },
         ],
       },
       {
@@ -84,7 +84,7 @@ export const rexonaMinisoccer: Sponsorship = {
     {
       title: "Live YouTube",
       items: [
-        { src: `${P}/placement-youtube-live.webp`, label: "Squeeze frame, scoreboard, lower third", detail: "Scoreboard Rexona, panel promo dengan kode voucher dan link produk, hadiah top spender link affiliate, dan lower third selama live." },
+        { src: `${P}/placement-youtube-live.webp`, label: "Squeeze frame, scoreboard, lower third", detail: "Scoreboard Rexona, panel promo dengan kode voucher dan link produk, hadiah bagi top spender untuk konversi sales, dan lower third selama live." },
       ],
     },
     {
@@ -161,7 +161,7 @@ export const rexonaMinisoccer: Sponsorship = {
     { per: 1, text: "Match mini soccer Geromboys (min. 30 Geromboys per match)", times: true },
     { per: 30, text: "produk Rexona dibagikan di booth sampling" },
     { per: 1, text: "YouTube Live match di channel Geromball", times: true },
-    { per: 1, text: "Hadiah top spender link affiliate di YouTube Live reaction", times: true },
+    { per: 1, text: "Hadiah bagi top spender untuk konversi sales Rexona Men (link affiliate di YouTube Live reaction)", times: true, highlight: true },
     { per: 1, text: "Creative Video (TikTok, IG Reels, YouTube Shorts)", times: true },
     { per: 3, text: "Highlight video (TikTok dengan keranjang kuning dan YouTube Shorts)", times: true },
     { per: 1, text: "Aftermovie (IG Reels)", times: true },
