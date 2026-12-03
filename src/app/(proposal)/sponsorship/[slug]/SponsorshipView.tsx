@@ -157,7 +157,7 @@ export default function SponsorshipView({ s }: { s: Sponsorship }) {
           <div>
             <p className="sp-tag">Satuan</p>
             <h3>{s.singleName}</h3>
-            <p>Satu match lengkap dengan semua SOW di atas. Tanpa kontrak.</p>
+            <p>Satu match lengkap dengan semua SOW di atas.</p>
           </div>
           <b>{rp(s.match.price)}</b>
         </div>
