@@ -15,7 +15,7 @@ const SECTIONS = [
   { id: "placement", label: "Placement Rexona" },
   { id: "creative", label: "Creative Video" },
   { id: "bukti", label: "Konten mini soccer kami" },
-  { id: "paket", label: "Satuan dan paket" },
+  { id: "paket", label: "Price" },
 ];
 
 function Sec({ id, title, lead, children }: { id: string; title: string; lead?: ReactNode; children: ReactNode }) {
@@ -152,7 +152,7 @@ export default function SponsorshipView({ s }: { s: Sponsorship }) {
         </div>
       </Sec>
 
-      <Sec id="paket" title="Satuan atau paket." lead="Rexona bisa mulai dari satu match dulu. Kalau cocok, lanjut ke paket: trial berisi 4 match dalam sebulan, paket 3 bulan ke atas 2 match per bulan.">
+      <Sec id="paket" title="Price.">
         <div className="sp-single">
           <div>
             <p className="sp-tag">Satuan</p>
