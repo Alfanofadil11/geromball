@@ -501,3 +501,23 @@
     border-radius: 10px;
   }
 }
+
+/* highlighted SOW line (top spender) */
+.rp .sp-sow li.is-hl,
+.rp .sp-pkg li.is-hl {
+  margin: 0 -10px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--t5);
+  color: var(--t1);
+  font-weight: 600;
+}
+.rp .sp-sow li.is-hl i,
+.rp .sp-pkg li.is-hl i {
+  background: var(--t2);
+  color: #fff;
+}
+.rp .sp-sow li.is-hl small {
+  color: var(--t1);
+  font-weight: 400;
+}
