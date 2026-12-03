@@ -156,7 +156,7 @@ export default function SponsorshipView({ s }: { s: Sponsorship }) {
         <div className="sp-single">
           <div>
             <p className="sp-tag">Satuan</p>
-            <h3>1 {s.match.name}</h3>
+            <h3>{s.singleName}</h3>
             <p>Satu match lengkap dengan semua SOW di atas. Tanpa kontrak.</p>
           </div>
           <b>{rp(s.match.price)}</b>
@@ -167,10 +167,20 @@ export default function SponsorshipView({ s }: { s: Sponsorship }) {
             <article key={p.name} className={`sp-pkg ${p.recommended ? "is-rec" : ""}`}>
               {p.recommended && <p className="sp-tag">Paling hemat</p>}
               <h3>{p.name}</h3>
+              <p className="sp-pkg-sched">
+                {p.matches} match {p.schedule}
+              </p>
               <ul>
-                {p.lines.map((l) => (
-                  <li key={l}>{l}</li>
+                {s.packageSow.map((x) => (
+                  <li key={x.text}>
+                    <i>{x.times ? `${x.per * p.matches}x` : (x.per * p.matches).toLocaleString("id-ID")}</i>
+                    <span>{x.text}</span>
+                  </li>
                 ))}
+                <li>
+                  <i>✓</i>
+                  <span>Branding Rexona di semua match dan live (jersey, bola, banner, backdrop, overlay)</span>
+                </li>
               </ul>
               <div className="sp-pkg-total">
                 <span>

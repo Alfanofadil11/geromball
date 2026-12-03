@@ -21,7 +21,10 @@ export type Sponsorship = {
   placements: { title: string; items: { src: string; label: string; detail: string; tall?: boolean }[] }[];
   references: { title: string; platform: string; url: string; views?: number; date: string; note: string; cover: string; wide?: boolean }[];
   photos: Photo[];
-  packages: { name: string; lines: string[]; normal: number; price: number; recommended?: boolean }[];
+  singleName: string;
+  /** Per-match SOW totals shown in each package: qty per match, multiplied by the package's match count. */
+  packageSow: { per: number; text: string; times?: boolean }[];
+  packages: { name: string; matches: number; schedule: string; normal: number; price: number; recommended?: boolean }[];
   tbc: string[];
   contacts: { name: string; role?: string; email?: string }[];
 };

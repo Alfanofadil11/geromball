@@ -361,7 +361,7 @@
 /* packages */
 .rp .sp-pkgs {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   align-items: stretch;
 }
@@ -375,13 +375,36 @@
 .rp .sp-pkg.is-rec {
   border: 2px solid var(--t2);
 }
+.rp .sp-pkg-sched {
+  margin: 2px 0 14px;
+  font-size: 14px;
+  color: var(--mute);
+}
 .rp .sp-pkg ul {
-  margin: 0 0 16px;
-  padding-left: 18px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
   display: grid;
-  gap: 4px;
-  font-size: 15px;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.4;
   color: var(--soft);
+}
+.rp .sp-pkg li {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+.rp .sp-pkg li i {
+  font-style: normal;
+  font-weight: 700;
+  font-size: 13px;
+  text-align: center;
+  padding: 2px 0;
+  border-radius: 99px;
+  background: var(--t5);
+  color: var(--t1);
 }
 .rp .sp-pkg-total {
   display: grid;
@@ -440,11 +463,6 @@
   font-size: 15px;
 }
 
-@media (max-width: 900px) {
-  .rp .sp-pkgs {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
 @media (max-width: 760px) {
   .rp .sp-blocks,
   .rp .sp-place:not(.is-tall),
