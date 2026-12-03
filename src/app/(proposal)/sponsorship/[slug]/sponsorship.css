@@ -141,7 +141,7 @@
 /* creative add-on ideas */
 .rp .sp-ideas {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
 }
 .rp .sp-ideas > div {

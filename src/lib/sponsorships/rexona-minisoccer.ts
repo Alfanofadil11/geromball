@@ -3,7 +3,7 @@ import type { Sponsorship } from "./types";
 // Rexona asked (Tazkia, 1 Dec 2026) for a football community to sponsor and wants to see packages.
 // Item, SOW, prices and packages follow the WA version agreed with Fadil on 3 Dec 2026:
 // Match Minisoccer Live YouTube Rp 100 jt per match, 1 Creative Video included per match (3 Dec 2026).
-// TikTok views from treg (scrapecreators), 3 Dec 2026.
+// TikTok and IG views from treg (scrapecreators), 3 Dec 2026.
 // Photos: Cabelshoot session of the Geromball community, Feb 2026.
 const P = "/sponsorship/rexona-minisoccer";
 
@@ -51,7 +51,7 @@ export const rexonaMinisoccer: Sponsorship = {
       {
         title: "Konten digital",
         items: [
-          "1 Creative Video: Crossbar Challenge atau tes skill",
+          "1 Creative Video: Crossbar, Dizzy Penalty, atau tes skill",
           "3 Highlight Shorts dengan keranjang kuning",
           "1 Aftermovie Reels",
           "1 IG Carousel collab dengan Rexona",
@@ -66,6 +66,7 @@ export const rexonaMinisoccer: Sponsorship = {
     lead: "Setiap match menghasilkan satu Creative Video: challenge di lapangan mini soccer dengan Rexona di dalam konsepnya.",
     ideas: [
       { name: "Crossbar Challenge", detail: "Geromboys bergiliran menembak ke mistar. Yang paling sering kena menang hadiah dari Rexona. Format ini sudah tayang di TikTok Geromball." },
+      { name: "Dizzy Penalty Challenge", detail: "Putar badan beberapa kali, lalu ambil penalti. Yang paling banyak gol menang hadiah dari Rexona. Format ini juga sudah tayang di TikTok Geromball." },
       { name: "Tes skill terbaik", detail: "One touch, juggling, dan akurasi tendangan. Skor tertinggi jadi Rexona Man of Skill." },
     ],
   },
@@ -98,6 +99,15 @@ export const rexonaMinisoccer: Sponsorship = {
       cover: `${P}/ref-one-touch-challenge.webp`,
     },
     {
+      title: "Dizzy Penalty Challenge Geromball",
+      platform: "TikTok",
+      url: "https://www.tiktok.com/@geromball/video/7436352373875821831",
+      views: 116_281,
+      date: "Nov 2024",
+      note: "Putar badan dulu, lalu ambil penalti di lapangan mini soccer.",
+      cover: `${P}/ref-dizzy-penalty.webp`,
+    },
+    {
       title: "Main di lapangan Revo Mini Soccer",
       platform: "TikTok",
       url: "https://www.tiktok.com/@geromball/video/7289061182114204933",
@@ -110,6 +120,7 @@ export const rexonaMinisoccer: Sponsorship = {
       title: "Fun match bareng legenda Indonesia",
       platform: "Instagram Reels",
       url: "https://www.instagram.com/reel/Db7eSRHzLLU/",
+      views: 17_133,
       date: "Agu 2026",
       note: "Fun match dengan integrasi brand minuman di dalam konten.",
       cover: `${P}/ref-fun-match-legenda.webp`,
