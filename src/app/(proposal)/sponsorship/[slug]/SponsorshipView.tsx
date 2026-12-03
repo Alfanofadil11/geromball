@@ -93,6 +93,7 @@ export default function SponsorshipView({ s }: { s: Sponsorship }) {
       </Sec>
 
       <Sec id="creative" title="Creative Video di setiap match." lead={s.creative.lead}>
+        <h3 className="sp-sub">Contoh challenge</h3>
         <div className="sp-ideas">
           {s.creative.ideas.map((i) => (
             <div key={i.name}>
@@ -101,6 +102,7 @@ export default function SponsorshipView({ s }: { s: Sponsorship }) {
             </div>
           ))}
         </div>
+        <p className="sp-more">Dan masih banyak konsep challenge lain yang bisa dibuat bersama Rexona.</p>
       </Sec>
 
       <Sec id="bukti" title="Konten mini soccer Geromball." lead="Geromball sudah pernah menyiarkan fun football live di YouTube dengan sponsor brand.">
@@ -123,7 +125,7 @@ export default function SponsorshipView({ s }: { s: Sponsorship }) {
         </div>
       </Sec>
 
-      <Sec id="paket" title="Paket.">
+      <Sec id="paket" title="Paket." lead="Trial berisi 4 match dalam sebulan. Paket 3 bulan ke atas berisi 2 match per bulan. Makin panjang kontraknya, makin murah per match.">
         <div className="sp-pkgs">
           {s.packages.map((p) => (
             <article key={p.name} className={`sp-pkg ${p.recommended ? "is-rec" : ""}`}>
