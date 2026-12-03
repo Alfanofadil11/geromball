@@ -1,0 +1,355 @@
+/* Compact sponsorship proposal on top of the report's Growgami article style (report.css). */
+
+.rp.sp .rp-sec {
+  padding-top: clamp(52px, 7vw, 80px);
+}
+.rp.sp .rp-sec:last-of-type {
+  padding-bottom: clamp(64px, 9vw, 104px);
+}
+.rp .sp h3,
+.rp.sp h3 {
+  margin: 0 0 10px;
+  font-family: var(--display);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* three play photos under the hero */
+.rp .sp-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: clamp(28px, 4vw, 40px);
+}
+.rp .sp-strip img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+/* guarantees and target */
+.rp .sp-promises {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.rp .sp-promises li {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 22px 22px 20px;
+  border-radius: 18px;
+  background: var(--t1);
+  color: #fff;
+}
+.rp .sp-promises li.is-target {
+  background: var(--t2);
+}
+.rp .sp-promises small {
+  justify-self: start;
+  padding: 2px 9px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.16);
+}
+.rp .sp-promises b {
+  margin-top: 8px;
+  font-family: var(--display);
+  font-size: clamp(48px, 7vw, 64px);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.rp .sp-promises span {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.rp .sp-promises em {
+  margin-top: 6px;
+  font-style: normal;
+  font-size: 14px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.78);
+}
+.rp .sp-callout {
+  margin: 14px 0 0;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: var(--t5);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* the one bundled match item */
+.rp .sp-match {
+  border: 2px solid var(--t2);
+  border-radius: 20px;
+  overflow: hidden;
+}
+.rp .sp-match-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 18px 22px;
+  background: var(--t2);
+  color: #fff;
+}
+.rp .sp-match-head span {
+  font-size: 15px;
+  font-weight: 600;
+}
+.rp .sp-match-head b {
+  font-family: var(--display);
+  font-size: clamp(30px, 4.6vw, 40px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.rp .sp-blocks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.rp .sp-blocks > div {
+  padding: 20px 22px 22px;
+}
+.rp .sp-blocks > div + div {
+  border-left: 1px solid var(--line-2);
+}
+.rp .sp-blocks ul {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--soft);
+}
+
+/* creative add-on ideas */
+.rp .sp-ideas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.rp .sp-ideas > div {
+  display: grid;
+  gap: 6px;
+  padding: 20px 22px;
+  border-radius: 18px;
+  background: var(--panel);
+}
+.rp .sp-ideas b {
+  font-family: var(--display);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--t1);
+}
+.rp .sp-ideas span {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--soft);
+}
+
+/* reference content cards */
+.rp .sp-refs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.rp .sp-ref {
+  display: grid;
+  grid-template-columns: 116px minmax(0, 1fr);
+  gap: 16px;
+  padding: 12px;
+  border: 1px solid var(--line-2);
+  border-radius: 18px;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.2s var(--ease);
+}
+.rp .sp-ref.is-wide {
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 20px;
+  border: 2px solid var(--t2);
+}
+.rp .sp-ref.is-wide img {
+  aspect-ratio: 16 / 9;
+}
+.rp .sp-ref:hover {
+  border-color: var(--t2);
+}
+.rp .sp-ref img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  border-radius: 10px;
+  background: var(--panel);
+}
+.rp .sp-ref > div {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding-top: 4px;
+}
+.rp .sp-ref small {
+  font-size: 13px;
+  color: var(--mute);
+}
+.rp .sp-ref b {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.rp .sp-ref strong {
+  margin: 6px 0 2px;
+  font-family: var(--display);
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--t2);
+}
+.rp .sp-ref span {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--soft);
+}
+.rp .sp-ref em {
+  margin-top: 6px;
+  font-style: normal;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--t2);
+}
+
+/* packages */
+.rp .sp-pkgs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+.rp .sp-pkg {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line-2);
+  border-radius: 18px;
+  padding: 20px;
+}
+.rp .sp-pkg.is-rec {
+  border: 2px solid var(--t2);
+}
+.rp .sp-pkg ul {
+  margin: 0 0 16px;
+  padding-left: 18px;
+  display: grid;
+  gap: 4px;
+  font-size: 15px;
+  color: var(--soft);
+}
+.rp .sp-pkg-total {
+  display: grid;
+  gap: 2px;
+  margin-top: auto;
+}
+.rp .sp-pkg-total span {
+  font-size: 13px;
+  color: var(--mute);
+}
+.rp .sp-pkg-total b {
+  font-family: var(--display);
+  font-size: clamp(28px, 3.6vw, 34px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  color: var(--t1);
+}
+.rp .sp-pkg-total small {
+  justify-self: start;
+  margin-top: 6px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--t1);
+  background: var(--t5);
+}
+.rp .sp-tag {
+  display: inline-block;
+  align-self: flex-start;
+  margin: 0 0 10px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--t2);
+}
+.rp .sp-note {
+  margin: 16px 0 28px;
+  font-size: 14px;
+  color: var(--mute);
+}
+.rp .sp-contact p {
+  margin: 0;
+  display: grid;
+  gap: 2px;
+}
+.rp .sp-contact span {
+  color: var(--mute);
+  font-size: 15px;
+}
+.rp .sp-contact a {
+  color: var(--t2);
+  font-size: 15px;
+}
+
+@media (max-width: 760px) {
+  .rp .sp-blocks,
+  .rp .sp-pkgs,
+  .rp .sp-refs,
+  .rp .sp-ideas {
+    grid-template-columns: 1fr;
+  }
+  .rp .sp-ref.is-wide {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .rp .sp-blocks > div + div {
+    border-left: 0;
+    border-top: 1px solid var(--line-2);
+  }
+}
+@media (max-width: 480px) {
+  .rp .sp-promises {
+    gap: 8px;
+  }
+  .rp .sp-promises li {
+    padding: 16px 14px;
+  }
+  .rp .sp-promises span {
+    font-size: 15px;
+  }
+  .rp .sp-strip {
+    gap: 6px;
+  }
+  .rp .sp-strip img {
+    border-radius: 10px;
+  }
+}
