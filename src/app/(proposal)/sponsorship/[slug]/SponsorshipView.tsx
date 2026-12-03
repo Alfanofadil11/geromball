@@ -12,9 +12,10 @@ const rp = (n: number) => (n >= 1e9 ? `Rp ${(n / 1e9).toLocaleString("id-ID", { 
 const SECTIONS = [
   { id: "jaminan", label: "Jaminan dan target" },
   { id: "match", label: "Satu match" },
+  { id: "placement", label: "Placement Rexona" },
   { id: "creative", label: "Creative Video" },
   { id: "bukti", label: "Konten mini soccer kami" },
-  { id: "paket", label: "Paket" },
+  { id: "paket", label: "Satuan dan paket" },
 ];
 
 function Sec({ id, title, lead, children }: { id: string; title: string; lead?: ReactNode; children: ReactNode }) {
@@ -81,15 +82,41 @@ export default function SponsorshipView({ s }: { s: Sponsorship }) {
             {s.match.blocks.map((b) => (
               <div key={b.title}>
                 <h3>{b.title}</h3>
-                <ul>
+                <ul className="sp-sow">
                   {b.items.map((x) => (
-                    <li key={x}>{x}</li>
+                    <li key={x.text}>
+                      {x.qty && <i>{x.qty}</i>}
+                      <span>
+                        {x.text}
+                        {x.where && <small>{x.where}</small>}
+                      </span>
+                    </li>
                   ))}
                 </ul>
               </div>
             ))}
           </div>
         </div>
+      </Sec>
+
+      <Sec id="placement" title="Di mana Rexona muncul." lead="Ilustrasi placement di foto mini soccer Geromball, dibuat dengan AI. Posisi detail disepakati bersama sebelum match.">
+        {s.placements.map((g) => (
+          <div key={g.title} className="sp-place-group">
+            <h3 className="sp-sub">{g.title}</h3>
+            <div className={`sp-place ${g.items.some((x) => x.tall) ? "is-tall" : ""} ${g.items.length === 1 ? "is-one" : ""}`}>
+              {g.items.map((x) => (
+                <figure key={x.src}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={x.src} alt={`Ilustrasi placement: ${x.label}`} loading="lazy" />
+                  <figcaption>
+                    <b>{x.label}</b>
+                    <span>{x.detail}</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        ))}
       </Sec>
 
       <Sec id="creative" title="Creative Video di setiap match." lead={s.creative.lead}>
@@ -125,7 +152,16 @@ export default function SponsorshipView({ s }: { s: Sponsorship }) {
         </div>
       </Sec>
 
-      <Sec id="paket" title="Paket." lead="Trial berisi 4 match dalam sebulan. Paket 3 bulan ke atas berisi 2 match per bulan. Makin panjang kontraknya, makin murah per match.">
+      <Sec id="paket" title="Satuan atau paket." lead="Rexona bisa mulai dari satu match dulu. Kalau cocok, lanjut ke paket: trial berisi 4 match dalam sebulan, paket 3 bulan ke atas 2 match per bulan.">
+        <div className="sp-single">
+          <div>
+            <p className="sp-tag">Satuan</p>
+            <h3>1 {s.match.name}</h3>
+            <p>Satu match lengkap dengan semua SOW di atas. Tanpa kontrak.</p>
+          </div>
+          <b>{rp(s.match.price)}</b>
+        </div>
+        <h3 className="sp-sub">Paket</h3>
         <div className="sp-pkgs">
           {s.packages.map((p) => (
             <article key={p.name} className={`sp-pkg ${p.recommended ? "is-rec" : ""}`}>
