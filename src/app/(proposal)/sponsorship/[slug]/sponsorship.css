@@ -220,8 +220,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
-.rp .sp-place > figure:first-child,
-.rp .sp-place.is-one > figure {
+.rp .sp-place.has-hero > figure:first-child {
   grid-column: 1 / -1;
 }
 .rp .sp-place.is-tall {
@@ -520,4 +519,77 @@
 .rp .sp-sow li.is-hl small {
   color: var(--t1);
   font-weight: 400;
+}
+
+/* rundown table */
+.rp .sp-rundown {
+  overflow-x: auto;
+  border: 1px solid var(--line-2);
+  border-radius: 18px;
+}
+.rp .sp-rundown table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.rp .sp-rundown th {
+  padding: 12px 14px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--t1);
+}
+.rp .sp-rundown td {
+  padding: 12px 14px;
+  vertical-align: top;
+  border-top: 1px solid var(--line-2);
+  color: var(--soft);
+}
+.rp .sp-rundown td:first-child,
+.rp .sp-rundown th:first-child {
+  width: 44px;
+  text-align: center;
+}
+.rp .sp-rundown .sp-rd-time {
+  white-space: nowrap;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--t1);
+}
+.rp .sp-rundown td b {
+  display: block;
+  font-weight: 600;
+  color: var(--ink, inherit);
+}
+.rp .sp-rundown td small {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--mute);
+}
+.rp .sp-rundown tr.is-live td {
+  background: color-mix(in srgb, var(--t5) 55%, transparent);
+}
+.rp .sp-rundown tr.is-live td:first-child {
+  box-shadow: inset 4px 0 0 var(--t2);
+}
+.rp .sp-rd-legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--mute);
+}
+.rp .sp-rd-legend i {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: var(--t5);
+  box-shadow: inset 3px 0 0 var(--t2);
 }

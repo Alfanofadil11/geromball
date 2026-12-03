@@ -21,7 +21,7 @@ export const rexonaMinisoccer: Sponsorship = {
     { value: "30+", label: "Geromboys hadir per match", kind: "Jaminan", note: "Bukti: data check-in dan foto bersama" },
     { value: "30", label: "produk Rexona dibagikan per match", kind: "Jaminan", note: "Bukti: rekap sampling di booth" },
     { value: "100", label: "produk terjual per live", kind: "Target", note: "Dihitung dari link dan kode voucher Rexona" },
-    { value: "6+", label: "konten digital per match", kind: "Jaminan", note: "1 Creative Video, 3 Shorts, 1 Reels, 1 carousel, plus IG Story" },
+    { value: "5", label: "konten digital per match", kind: "Jaminan", note: "1 Creative Video, 1 Aftermovie, 1 carousel, 2 IG Story" },
   ],
   makeGood: "Kalau satu match kurang dari 30 Geromboys atau 30 sampling, Geromball menambah match atau konten tanpa biaya. Laporan dikirim setiap Senin.",
   match: {
@@ -35,7 +35,7 @@ export const rexonaMinisoccer: Sponsorship = {
           { qty: "1x", text: "Match mini soccer Geromboys", where: "±2 jam, min. 30 Geromboys" },
           { qty: "1x", text: "Booth check-in dan sampling Rexona", where: "Min. 30 produk dibagikan" },
           { qty: "1x", text: "Rexona Challenge dan Man of the Match" },
-          { qty: "4", text: "Titik branding", where: "Rompi, bola, banner pinggir lapangan, backdrop foto" },
+          { qty: "3", text: "Titik branding", where: "Jersey Rexona, banner pinggir lapangan, backdrop foto" },
         ],
       },
       {
@@ -52,8 +52,7 @@ export const rexonaMinisoccer: Sponsorship = {
         title: "Konten digital",
         items: [
           { qty: "1x", text: "Creative Video", where: "TikTok, IG Reels, YouTube Shorts" },
-          { qty: "3x", text: "Highlight video", where: "TikTok dengan keranjang kuning dan YouTube Shorts" },
-          { qty: "1x", text: "Aftermovie", where: "IG Reels" },
+          { qty: "1x", text: "Aftermovie", where: "Mirroring di semua platform: IG Reels, TikTok, YouTube Shorts" },
           { qty: "1x", text: "Carousel collab dengan Rexona", where: "Instagram" },
           { qty: "2x", text: "IG Story Geromball", where: "Sebelum dan sesudah match" },
         ],
@@ -69,6 +68,24 @@ export const rexonaMinisoccer: Sponsorship = {
       { name: "Tes skill terbaik", detail: "One touch, juggling, dan akurasi tendangan. Skor tertinggi jadi Rexona Man of Skill." },
     ],
   },
+  // Format follows the TNT 2000 finale day rundown the user shared (3 Dec 2026); times are an example.
+  rundown: {
+    note: "Contoh rundown satu match. Jam menyesuaikan jadwal lapangan yang disepakati.",
+    rows: [
+      { start: "14:00", end: "", dur: "", activity: "Crew standby", pic: "Tim Geromball" },
+      { start: "14:00", end: "15:30", dur: "1:30", activity: "Persiapan", detail: "Banner dan backdrop Rexona, booth sampling, kamera dan overlay live", pic: "Tim Geromball" },
+      { start: "15:30", end: "16:00", dur: "0:30", activity: "Final check", detail: "Tes streaming, audio komentator, overlay Rexona", pic: "Tim live" },
+      { start: "16:00", end: "16:30", dur: "0:30", activity: "Check-in Geromboys di booth Rexona", detail: "Sampling produk, foto di backdrop, IG Story sebelum match", pic: "Tim Geromball dan Rexona" },
+      { start: "16:30", end: "16:40", dur: "0:10", activity: "Opening YouTube Live", detail: "Presented by Rexona Men, link affiliate dan kode voucher", pic: "Host dan komentator", live: true },
+      { start: "16:40", end: "17:10", dur: "0:30", activity: "Match babak 1", detail: "Komentator live dengan CTA Rexona", pic: "Komentator", live: true },
+      { start: "17:10", end: "17:25", dur: "0:15", activity: "Rexona Challenge", detail: "Take Creative Video, ikut ditayangkan di live", pic: "Tim konten", live: true },
+      { start: "17:25", end: "17:55", dur: "0:30", activity: "Match babak 2", detail: "Komentator live dengan CTA Rexona", pic: "Komentator", live: true },
+      { start: "17:55", end: "18:10", dur: "0:15", activity: "Break Maghrib", detail: "Live tetap jalan: recap match dan program top spender", pic: "Host", live: true },
+      { start: "18:10", end: "18:25", dur: "0:15", activity: "Man of the Match dan closing live", detail: "Penyerahan trofi Rexona, CTA terakhir link affiliate", pic: "Host dan komentator", live: true },
+      { start: "18:25", end: "18:40", dur: "0:15", activity: "Foto bersama dan take aftermovie", detail: "Backdrop Rexona, IG Story sesudah match", pic: "Tim konten" },
+      { start: "18:40", end: "19:10", dur: "0:30", activity: "Loading out", pic: "Tim Geromball" },
+    ],
+  },
   // AI illustrations (Nano Banana Pro) on Geromball's own mini soccer photos, overlays 6-8 drawn by us, 3 Dec 2026.
   placements: [
     {
@@ -77,7 +94,6 @@ export const rexonaMinisoccer: Sponsorship = {
         { src: `${P}/placement-backdrop-banner-jersey.webp`, label: "Jersey, backdrop, dan banner", detail: "Semua Geromboys pakai jersey tosca Rexona Men. Backdrop foto dan banner Rexona di sepanjang pagar lapangan." },
         { src: `${P}/placement-jersey-banner-pagar.webp`, label: "Jersey dan banner pagar", detail: "Logo Rexona Men ikut di setiap tendangan yang direkam." },
         { src: `${P}/placement-booth-sampling.webp`, label: "Booth check-in dan sampling", detail: "Meja sampling produk dan roll-up banner di pinggir lapangan." },
-        { src: `${P}/placement-bola-banner.webp`, label: "Bola Rexona", detail: "Bola match berlogo Rexona, dengan banner di pagar belakang." },
         { src: `${P}/placement-man-of-the-match.webp`, label: "Man of the Match", detail: "Trofi Rexona Man of the Match di akhir setiap match." },
       ],
     },
@@ -91,7 +107,7 @@ export const rexonaMinisoccer: Sponsorship = {
       title: "Konten digital",
       items: [
         { src: `${P}/placement-creative-video.webp`, label: "Creative Video", detail: "Challenge dengan judul, skor, dan tagline Rexona di dalam video.", tall: true },
-        { src: `${P}/placement-highlight-tiktok.webp`, label: "Highlight TikTok", detail: "Highlight match dengan keranjang kuning Rexona Men.", tall: true },
+        { src: `${P}/placement-aftermovie.webp`, label: "Aftermovie", detail: "Aftermovie match dengan branding Rexona Men, tayang di IG Reels, TikTok, dan YouTube Shorts.", tall: true },
       ],
     },
   ],
@@ -163,8 +179,7 @@ export const rexonaMinisoccer: Sponsorship = {
     { per: 1, text: "YouTube Live match di channel Geromball", times: true },
     { per: 1, text: "Program hadiah bagi top spender, untuk konversi sales Rexona Men (hadiah dari tim Geromball, dengan jaminan minimum sales yang didiskusikan bersama tim Rexona)", times: true, highlight: true },
     { per: 1, text: "Creative Video (TikTok, IG Reels, YouTube Shorts)", times: true },
-    { per: 3, text: "Highlight video (TikTok dengan keranjang kuning dan YouTube Shorts)", times: true },
-    { per: 1, text: "Aftermovie (IG Reels)", times: true },
+    { per: 1, text: "Aftermovie (mirroring di IG Reels, TikTok, YouTube Shorts)", times: true },
     { per: 1, text: "Carousel collab dengan Rexona (Instagram)", times: true },
     { per: 2, text: "IG Story Geromball", times: true },
   ],

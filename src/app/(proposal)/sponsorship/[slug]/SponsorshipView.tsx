@@ -12,6 +12,7 @@ const rp = (n: number) => (n >= 1e9 ? `Rp ${(n / 1e9).toLocaleString("id-ID", { 
 const SECTIONS = [
   { id: "jaminan", label: "Jaminan dan target" },
   { id: "match", label: "Satu match" },
+  { id: "rundown", label: "Rundown" },
   { id: "placement", label: "Placement Rexona" },
   { id: "creative", label: "Creative Video" },
   { id: "bukti", label: "Konten mini soccer kami" },
@@ -99,11 +100,44 @@ export default function SponsorshipView({ s }: { s: Sponsorship }) {
         </div>
       </Sec>
 
+      <Sec id="rundown" title="Rundown satu match." lead={s.rundown.note}>
+        <div className="sp-rundown">
+          <table>
+            <thead>
+              <tr>
+                <th>No.</th>
+                <th>Waktu</th>
+                <th>Durasi</th>
+                <th>Aktivitas</th>
+                <th>PIC</th>
+              </tr>
+            </thead>
+            <tbody>
+              {s.rundown.rows.map((r, i) => (
+                <tr key={`${r.start}-${r.activity}`} className={r.live ? "is-live" : undefined}>
+                  <td>{i + 1}</td>
+                  <td className="sp-rd-time">{r.end ? `${r.start}–${r.end}` : r.start}</td>
+                  <td>{r.dur}</td>
+                  <td>
+                    <b>{r.activity}</b>
+                    {r.detail && <small>{r.detail}</small>}
+                  </td>
+                  <td>{r.pic}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="sp-rd-legend">
+          <i /> Tayang di YouTube Live Geromball
+        </p>
+      </Sec>
+
       <Sec id="placement" title="Di mana Rexona muncul." lead="Ilustrasi placement di foto mini soccer Geromball, dibuat dengan AI. Posisi detail disepakati bersama sebelum match.">
         {s.placements.map((g) => (
           <div key={g.title} className="sp-place-group">
             <h3 className="sp-sub">{g.title}</h3>
-            <div className={`sp-place ${g.items.some((x) => x.tall) ? "is-tall" : ""} ${g.items.length === 1 ? "is-one" : ""}`}>
+            <div className={`sp-place ${g.items.some((x) => x.tall) ? "is-tall" : ""} ${g.items.length % 2 === 1 ? "has-hero" : ""}`}>
               {g.items.map((x) => (
                 <figure key={x.src}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -179,7 +213,7 @@ export default function SponsorshipView({ s }: { s: Sponsorship }) {
                 ))}
                 <li>
                   <i>✓</i>
-                  <span>Branding Rexona di semua match dan live (jersey, bola, banner, backdrop, overlay)</span>
+                  <span>Branding Rexona di semua match dan live (jersey, banner, backdrop, overlay)</span>
                 </li>
               </ul>
               <div className="sp-pkg-total">

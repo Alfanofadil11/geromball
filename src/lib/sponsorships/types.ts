@@ -18,6 +18,7 @@ export type Sponsorship = {
   makeGood: string;
   match: { name: string; price: number; unit: string; blocks: { title: string; items: { qty?: string; text: string; where?: string; highlight?: boolean }[] }[] };
   creative: { name: string; lead: string; ideas: { name: string; detail: string }[] };
+  rundown: { note: string; rows: { start: string; end: string; dur: string; activity: string; detail?: string; pic: string; live?: boolean }[] };
   placements: { title: string; items: { src: string; label: string; detail: string; tall?: boolean }[] }[];
   references: { title: string; platform: string; url: string; views?: number; date: string; note: string; cover: string; wide?: boolean }[];
   photos: Photo[];
