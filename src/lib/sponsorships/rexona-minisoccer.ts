@@ -45,7 +45,7 @@ export const rexonaMinisoccer: Sponsorship = {
           { qty: "1x", text: "Live komentator dengan CTA Rexona" },
           { qty: "3", text: "Overlay Rexona di layar", where: "Squeeze frame, lower third, scoreboard" },
           { qty: "1x", text: "Link produk dan kode voucher", where: "Di layar dan deskripsi video" },
-          { qty: "1x", text: "Giveaway untuk top spender" },
+          { qty: "1x", text: "Hadiah top spender link affiliate", where: "Pembeli terbanyak lewat link affiliate di YouTube Live reaction" },
         ],
       },
       {
@@ -84,7 +84,7 @@ export const rexonaMinisoccer: Sponsorship = {
     {
       title: "Live YouTube",
       items: [
-        { src: `${P}/placement-youtube-live.webp`, label: "Squeeze frame, scoreboard, lower third", detail: "Scoreboard Rexona, panel promo dengan kode voucher dan link produk, giveaway top spender, dan lower third selama live." },
+        { src: `${P}/placement-youtube-live.webp`, label: "Squeeze frame, scoreboard, lower third", detail: "Scoreboard Rexona, panel promo dengan kode voucher dan link produk, hadiah top spender link affiliate, dan lower third selama live." },
       ],
     },
     {
@@ -161,7 +161,7 @@ export const rexonaMinisoccer: Sponsorship = {
     { per: 1, text: "Match mini soccer Geromboys (min. 30 Geromboys per match)", times: true },
     { per: 30, text: "produk Rexona dibagikan di booth sampling" },
     { per: 1, text: "YouTube Live match di channel Geromball", times: true },
-    { per: 1, text: "Giveaway untuk top spender", times: true },
+    { per: 1, text: "Hadiah top spender link affiliate di YouTube Live reaction", times: true },
     { per: 1, text: "Creative Video (TikTok, IG Reels, YouTube Shorts)", times: true },
     { per: 3, text: "Highlight video (TikTok dengan keranjang kuning dan YouTube Shorts)", times: true },
     { per: 1, text: "Aftermovie (IG Reels)", times: true },
@@ -174,6 +174,6 @@ export const rexonaMinisoccer: Sponsorship = {
     { name: "6 bulan", matches: 12, schedule: "selama 6 bulan, 2 match per bulan", normal: 1_200_000_000, price: 1_080_000_000 },
     { name: "Setahun", matches: 24, schedule: "selama 12 bulan, 2 match per bulan", normal: 2_400_000_000, price: 2_100_000_000, recommended: true },
   ],
-  tbc: ["Jadwal dan lapangan mini soccer", "Jenis produk untuk sampling dan giveaway", "Platform link dan kode voucher", "Penempatan detail branding"],
+  tbc: ["Jadwal dan lapangan mini soccer", "Jenis produk untuk sampling dan hadiah top spender", "Platform link dan kode voucher", "Penempatan detail branding"],
   contacts: [{ name: "Alfano Fadil", role: "Senior Business Development", email: "alfanofadil@geromball.com" }],
 };
