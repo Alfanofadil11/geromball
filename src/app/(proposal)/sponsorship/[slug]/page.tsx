@@ -37,7 +37,8 @@ export default async function SponsorshipPage({ params }: Props) {
       title={s.title}
       unlock={unlockSponsorship.bind(null, slug)}
       clientLogo={s.clientLogo}
-      className={`rp-gate ${inter.variable} ${interTight.variable}`}
+      agencyLogo="/icon.png"
+      className={`rp-gate sp-gate ${inter.variable} ${interTight.variable}`}
       style={{ "--rx": s.clientColor.fill, "--rx-bar": s.clientColor.onDark } as CSSProperties}
     />
   );

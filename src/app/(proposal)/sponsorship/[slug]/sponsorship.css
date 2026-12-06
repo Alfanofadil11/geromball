@@ -593,3 +593,20 @@
   background: var(--t5);
   box-shadow: inset 3px 0 0 var(--t2);
 }
+
+/* access-code gate: long title, smaller heading */
+.rp-gate.sp-gate h1 {
+  font-size: clamp(24px, 3.6vw, 32px);
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.rp-gate.sp-gate .gate-co {
+  gap: 14px;
+}
+.rp-gate.sp-gate .gate-agency-logo,
+.rp-gate.sp-gate .gate-client-logo {
+  height: 72px;
+  width: auto;
+  display: block;
+}
