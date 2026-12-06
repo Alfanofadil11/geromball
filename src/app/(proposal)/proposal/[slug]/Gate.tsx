@@ -15,6 +15,7 @@ export default function Gate({
   className = "",
   style,
   clientLogo,
+  agencyLogo,
 }: {
   client: string;
   agency: string;
@@ -24,15 +25,24 @@ export default function Gate({
   className?: string;
   style?: CSSProperties;
   clientLogo?: string; // shown instead of the client's name when given
+  agencyLogo?: string; // shown at the client logo's size, in place of the agency name and the top badge
 }) {
   const [error, action, pending] = useActionState(unlock, null);
   return (
     <main className={`gate ${className}`} style={style}>
       <div className="gate-card">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/icon.png" alt={agency} className="gate-logo" />
+        {!agencyLogo && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src="/icon.png" alt={agency} className="gate-logo" />
+        )}
         <p className="gate-co">
-          {agency} <span>×</span>{" "}
+          {agencyLogo ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={agencyLogo} alt={agency} className="gate-agency-logo" />
+          ) : (
+            agency
+          )}{" "}
+          <span>×</span>{" "}
           {clientLogo ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={clientLogo} alt={client} className="gate-client-logo" />

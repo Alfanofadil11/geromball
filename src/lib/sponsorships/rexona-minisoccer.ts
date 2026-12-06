@@ -2,7 +2,7 @@ import type { Sponsorship } from "./types";
 
 // Rexona asked (Tazkia, 1 Dec 2026) for a football community to sponsor and wants to see packages.
 // Item, SOW, prices and packages follow the WA version agreed with Fadil on 3 Dec 2026:
-// Match Minisoccer Live YouTube Rp 100 jt per match, 1 Creative Video included per match (3 Dec 2026).
+// Match Minisoccer Live YouTube Rp 100 jt per match, 3 Creative Video (short, mirrored to all platforms) included per match (7 Dec 2026).
 // TikTok and IG views from treg (scrapecreators), 3 Dec 2026.
 // Photos: Cabelshoot session of the Geromball community, Feb 2026.
 const P = "/sponsorship/rexona-minisoccer";
@@ -14,14 +14,14 @@ export const rexonaMinisoccer: Sponsorship = {
   codeSha256: "8958fba33908c922ff8366eb480887c9336eaff565e5b38de3dfcb7de2df7346",
   clientColor: { fill: "#00848b", onDark: "#19b3b9" },
   clientLogo: "/report/rexona/rexona-men.svg",
-  title: "Proposal sponsorship komunitas mini soccer",
+  title: "Proposal Sponsorship Geromball Mini Soccer x Rexona Men",
   dated: "Desember 2026",
   lede: "Geromboys, komunitas mini soccer Geromball, main dengan branding Rexona Men. Setiap match disiarkan live di YouTube Geromball, lalu dipotong jadi konten short form.",
   promises: [
     { value: "30+", label: "Geromboys hadir per match", kind: "Jaminan", note: "Bukti: data check-in dan foto bersama" },
     { value: "30", label: "produk Rexona dibagikan per match", kind: "Jaminan", note: "Bukti: rekap sampling di booth" },
     { value: "100", label: "produk terjual per live", kind: "Target", note: "Dihitung dari link dan kode voucher Rexona" },
-    { value: "5", label: "konten digital per match", kind: "Jaminan", note: "1 Creative Video, 1 Aftermovie, 1 carousel, 2 IG Story" },
+    { value: "8", label: "konten digital per match", kind: "Jaminan", note: "3 Creative Video, 1 Aftermovie, 1 carousel, 3 IG Story" },
   ],
   makeGood: "Kalau satu match kurang dari 30 Geromboys atau 30 sampling, Geromball menambah match atau konten tanpa biaya. Laporan dikirim setiap Senin.",
   match: {
@@ -51,17 +51,17 @@ export const rexonaMinisoccer: Sponsorship = {
       {
         title: "Konten digital",
         items: [
-          { qty: "1x", text: "Creative Video", where: "TikTok, IG Reels, YouTube Shorts" },
+          { qty: "3x", text: "Creative Video", where: "Short video, mirroring di semua platform: IG Reels, TikTok, YouTube Shorts" },
           { qty: "1x", text: "Aftermovie", where: "Mirroring di semua platform: IG Reels, TikTok, YouTube Shorts" },
           { qty: "1x", text: "Carousel collab dengan Rexona", where: "Instagram" },
-          { qty: "2x", text: "IG Story Geromball", where: "Sebelum dan sesudah match" },
+          { qty: "3x", text: "IG Story Geromball", where: "Sebelum, saat live, dan sesudah match" },
         ],
       },
     ],
   },
   creative: {
     name: "Creative Video",
-    lead: "Setiap match menghasilkan satu Creative Video: challenge di lapangan mini soccer dengan Rexona di dalam konsepnya. Konsepnya tidak terbatas pada contoh di bawah. Setiap bulan bisa ganti challenge baru, menyesuaikan tren dan brief Rexona.",
+    lead: "Setiap match menghasilkan tiga Creative Video: challenge di lapangan mini soccer dengan Rexona di dalam konsepnya. Konsepnya tidak terbatas pada contoh di bawah. Setiap bulan bisa ganti challenge baru, menyesuaikan tren dan brief Rexona.",
     ideas: [
       { name: "Crossbar Challenge", detail: "Geromboys bergiliran menembak ke mistar. Yang paling sering kena menang hadiah dari Rexona. Format ini sudah tayang di TikTok Geromball." },
       { name: "Dizzy Penalty Challenge", detail: "Putar badan beberapa kali, lalu ambil penalti. Yang paling banyak gol menang hadiah dari Rexona. Format ini juga sudah tayang di TikTok Geromball." },
@@ -76,7 +76,7 @@ export const rexonaMinisoccer: Sponsorship = {
       { start: "14:00", end: "15:30", dur: "1:30", activity: "Persiapan", detail: "Banner dan backdrop Rexona, booth sampling, kamera dan overlay live", pic: "Tim Geromball" },
       { start: "15:30", end: "16:00", dur: "0:30", activity: "Final check", detail: "Tes streaming, audio komentator, overlay Rexona", pic: "Tim live" },
       { start: "16:00", end: "16:30", dur: "0:30", activity: "Check-in Geromboys di booth Rexona", detail: "Sampling produk, foto di backdrop, IG Story sebelum match", pic: "Tim Geromball dan Rexona" },
-      { start: "16:30", end: "16:40", dur: "0:10", activity: "Opening YouTube Live", detail: "Presented by Rexona Men, link affiliate dan kode voucher", pic: "Host dan komentator", live: true },
+      { start: "16:30", end: "16:40", dur: "0:10", activity: "Opening YouTube Live", detail: "Presented by Rexona Men, link affiliate dan kode voucher, IG Story ajakan nonton live", pic: "Host dan komentator", live: true },
       { start: "16:40", end: "17:10", dur: "0:30", activity: "Match babak 1", detail: "Komentator live dengan CTA Rexona", pic: "Komentator", live: true },
       { start: "17:10", end: "17:25", dur: "0:15", activity: "Rexona Challenge", detail: "Take Creative Video, ikut ditayangkan di live", pic: "Tim konten", live: true },
       { start: "17:25", end: "17:55", dur: "0:30", activity: "Match babak 2", detail: "Komentator live dengan CTA Rexona", pic: "Komentator", live: true },
@@ -178,10 +178,10 @@ export const rexonaMinisoccer: Sponsorship = {
     { per: 30, text: "produk Rexona dibagikan di booth sampling" },
     { per: 1, text: "YouTube Live match di channel Geromball", times: true },
     { per: 1, text: "Program hadiah bagi top spender, untuk konversi sales Rexona Men (hadiah dari tim Geromball, dengan jaminan minimum sales yang didiskusikan bersama tim Rexona)", times: true, highlight: true },
-    { per: 1, text: "Creative Video (TikTok, IG Reels, YouTube Shorts)", times: true },
+    { per: 3, text: "Creative Video (short video, mirroring di IG Reels, TikTok, YouTube Shorts)", times: true },
     { per: 1, text: "Aftermovie (mirroring di IG Reels, TikTok, YouTube Shorts)", times: true },
     { per: 1, text: "Carousel collab dengan Rexona (Instagram)", times: true },
-    { per: 2, text: "IG Story Geromball", times: true },
+    { per: 3, text: "IG Story Geromball", times: true },
   ],
   packages: [
     { name: "Trial 1 bulan", matches: 4, schedule: "dalam 1 bulan", normal: 400_000_000, price: 375_000_000 },
