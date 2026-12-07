@@ -98,11 +98,6 @@ export default function SponsorshipView({ s }: { s: Sponsorship }) {
             ))}
           </div>
         </div>
-        {s.extend && (
-          <p className="sp-callout">
-            <b>Bisa diperluas.</b> {s.extend}
-          </p>
-        )}
       </Sec>
 
       <Sec id="rundown" title="Rundown satu match." lead={s.rundown.note}>
@@ -235,6 +230,11 @@ export default function SponsorshipView({ s }: { s: Sponsorship }) {
             </article>
           ))}
         </div>
+        {s.extend && (
+          <p className="sp-callout">
+            <b>Bisa diperluas.</b> {s.extend}
+          </p>
+        )}
         <p className="sp-note">Masih kita sepakati bersama: {s.tbc.join(", ").toLowerCase()}.</p>
         <div className="sp-contact">
           {s.contacts.map((c) => (
