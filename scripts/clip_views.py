@@ -1,0 +1,225 @@
+#!/usr/bin/env python3
+"""Clip Rewards: tarik views klip TikTok ke Supabase, gratis lewat yt-dlp.
+
+Jalankan sekali sehari di Mac/PC kantor (misalnya jam 09.00):
+
+    python3 scripts/clip_views.py            # klip yang jadwalnya hari ini
+    python3 scripts/clip_views.py --semua    # semua klip TikTok yang belum dikunci
+    python3 scripts/clip_views.py --coba     # tarik tanpa menyimpan, untuk cek
+
+Jadwal per klip: saat pertama disubmit, lalu H+1, H+3, H+7, dan hari penguncian campaign
+(default H+14). Setelah ditarik pada hari penguncian, views dikunci dan dipakai untuk payout.
+
+Butuh yt-dlp (brew install yt-dlp) dan NEXT_PUBLIC_SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY,
+diambil dari environment atau dari .env.local di root repo. Klip yang gagal dicoba lagi
+lewat Apify (kredit gratis $5/bulan) jika APIFY_TOKEN diset.
+"""
+
+import argparse
+import datetime as dt
+import json
+import os
+import random
+import shutil
+import subprocess
+import sys
+import time
+import urllib.parse
+import urllib.request
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+JAKARTA = ZoneInfo("Asia/Jakarta")
+HARI_CEK = {1, 3, 7}
+APIFY_ACTOR = "clockworks~tiktok-video-scraper"
+YTDLP = shutil.which("yt-dlp") or "/opt/homebrew/bin/yt-dlp"
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def load_env():
+    env_file = ROOT / ".env.local"
+    if env_file.exists():
+        for line in env_file.read_text().splitlines():
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            k, v = line.split("=", 1)
+            os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+    url = os.environ.get("NEXT_PUBLIC_SUPABASE_URL")
+    key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY")
+    if not url or not key:
+        sys.exit("NEXT_PUBLIC_SUPABASE_URL dan SUPABASE_SERVICE_ROLE_KEY belum diset.")
+    return url.rstrip("/"), key
+
+
+class Supabase:
+    def __init__(self, url, key):
+        self.base = f"{url}/rest/v1"
+        self.headers = {"apikey": key, "Authorization": f"Bearer {key}", "Content-Type": "application/json"}
+
+    def req(self, method, path, body=None, prefer=None):
+        headers = dict(self.headers)
+        if prefer:
+            headers["Prefer"] = prefer
+        data = json.dumps(body).encode() if body is not None else None
+        r = urllib.request.Request(f"{self.base}/{path}", data=data, headers=headers, method=method)
+        with urllib.request.urlopen(r, timeout=60) as res:
+            raw = res.read()
+            return json.loads(raw) if raw else None
+
+    def get(self, table, query):
+        return self.req("GET", f"{table}?{urllib.parse.urlencode(query)}")
+
+    def patch(self, table, match, body):
+        return self.req("PATCH", f"{table}?{urllib.parse.urlencode(match)}", body, "return=minimal")
+
+    def insert(self, table, body):
+        return self.req("POST", table, body, "return=minimal")
+
+
+def tarik_ytdlp(url, percobaan=2):
+    pesan = "tanpa output"
+    for i in range(percobaan):
+        try:
+            hasil = subprocess.run(
+                [YTDLP, "--skip-download", "--no-warnings", "--dump-json", url],
+                capture_output=True, text=True, timeout=60,
+            )
+            if hasil.returncode == 0 and hasil.stdout.strip():
+                d = json.loads(hasil.stdout.strip().splitlines()[-1])
+                if d.get("view_count") is None:
+                    raise RuntimeError("views tidak ada di data")
+                up = d.get("upload_date") or ""
+                return {
+                    "views": int(d["view_count"]),
+                    "likes": d.get("like_count"),
+                    "comments": d.get("comment_count"),
+                    "posted_at": f"{up[:4]}-{up[4:6]}-{up[6:]}" if len(up) == 8 else None,
+                    "source": "yt-dlp",
+                }
+            err = (hasil.stderr or "").strip().splitlines()
+            pesan = err[-1] if err else pesan
+        except Exception as e:
+            pesan = str(e)
+        if i + 1 < percobaan:
+            time.sleep(10 * (i + 1))
+    raise RuntimeError(pesan[:300])
+
+
+def tarik_apify(urls, token):
+    endpoint = f"https://api.apify.com/v2/acts/{APIFY_ACTOR}/run-sync-get-dataset-items?token={token}"
+    body = json.dumps({"postURLs": urls, "shouldDownloadVideos": False}).encode()
+    r = urllib.request.Request(endpoint, data=body, headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(r, timeout=300) as res:
+        items = json.load(res)
+    out = {}
+    for it in items:
+        vid = str(it.get("id") or "")
+        if not vid or it.get("playCount") is None:
+            continue
+        out[vid] = {
+            "views": int(it["playCount"]),
+            "likes": it.get("diggCount"),
+            "comments": it.get("commentCount"),
+            "posted_at": (it.get("createTimeISO") or "")[:10] or None,
+            "source": "apify",
+        }
+    return out
+
+
+def video_id(url):
+    return url.rstrip("/").split("/")[-1]
+
+
+def umur(sub, hari_ini):
+    tgl = sub.get("posted_at") or sub["created_at"][:10]
+    return (hari_ini - dt.date.fromisoformat(tgl)).days
+
+
+def perlu_dicek(sub, lock_days, hari_ini, semua):
+    if semua or not sub.get("views_checked_at"):
+        return True
+    terakhir = dt.datetime.fromisoformat(sub["views_checked_at"].replace("Z", "+00:00")).astimezone(JAKARTA).date()
+    if terakhir >= hari_ini:
+        return False
+    a = umur(sub, hari_ini)
+    return a in HARI_CEK or a >= lock_days
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--semua", action="store_true", help="tarik semua klip TikTok yang belum dikunci")
+    ap.add_argument("--coba", action="store_true", help="jangan simpan ke database")
+    ap.add_argument("--jeda", nargs=2, type=float, default=[3, 6], metavar=("MIN", "MAX"))
+    args = ap.parse_args()
+
+    sb = Supabase(*load_env())
+    hari_ini = dt.datetime.now(JAKARTA).date()
+    campaigns = {c["id"]: c for c in sb.get("clip_campaigns", {"select": "id,lock_days,status"})}
+    subs = sb.get("clip_submissions", {
+        "select": "id,campaign_id,url,posted_at,created_at,views_checked_at",
+        "platform": "eq.tiktok",
+        "locked": "eq.false",
+        "status": "neq.rejected",
+        "order": "id",
+    })
+    target = [s for s in subs if s["campaign_id"] in campaigns and perlu_dicek(s, campaigns[s["campaign_id"]]["lock_days"], hari_ini, args.semua)]
+    print(f"{len(target)} dari {len(subs)} klip TikTok dijadwalkan hari ini ({hari_ini}).")
+
+    sekarang = dt.datetime.now(dt.timezone.utc).isoformat()
+
+    def simpan(s, data):
+        posted = s.get("posted_at") or data.get("posted_at")
+        lock_days = campaigns[s["campaign_id"]]["lock_days"]
+        kunci = posted is not None and (hari_ini - dt.date.fromisoformat(posted)).days >= lock_days
+        if args.coba:
+            return kunci
+        sb.patch("clip_submissions", {"id": f"eq.{s['id']}"}, {
+            "views": data["views"], "likes": data.get("likes"), "comments": data.get("comments"),
+            "posted_at": posted, "views_checked_at": sekarang, "views_error": None, "locked": kunci,
+        })
+        sb.insert("clip_view_snapshots", {
+            "submission_id": s["id"], "views": data["views"], "likes": data.get("likes"),
+            "comments": data.get("comments"), "source": data["source"],
+        })
+        return kunci
+
+    gagal = []
+    for i, s in enumerate(target, 1):
+        try:
+            data = tarik_ytdlp(s["url"])
+            kunci = simpan(s, data)
+            print(f"[{i}/{len(target)}] {data['views']:>12,} views{' (dikunci)' if kunci else ''}  {s['url']}")
+        except Exception as e:
+            gagal.append((s, str(e)))
+            print(f"[{i}/{len(target)}] GAGAL  {s['url']}  ({e})")
+        if i < len(target):
+            time.sleep(random.uniform(*args.jeda))
+
+    token = os.environ.get("APIFY_TOKEN")
+    if gagal and token:
+        print(f"Mencoba {len(gagal)} klip gagal lewat Apify...")
+        try:
+            hasil = tarik_apify([s["url"] for s, _ in gagal], token)
+            sisa = []
+            for s, err in gagal:
+                data = hasil.get(video_id(s["url"]))
+                if data:
+                    simpan(s, data)
+                else:
+                    sisa.append((s, err))
+            gagal = sisa
+        except Exception as e:
+            print(f"Apify gagal: {e}")
+
+    if not args.coba:
+        for s, err in gagal:
+            sb.patch("clip_submissions", {"id": f"eq.{s['id']}"}, {"views_error": err[:300]})
+
+    print(f"Selesai: {len(target) - len(gagal)}/{len(target)} berhasil.")
+    if gagal and not token:
+        print("Klip yang gagal akan dicoba lagi besok. Set APIFY_TOKEN untuk cadangan Apify.")
+
+
+if __name__ == "__main__":
+    main()
