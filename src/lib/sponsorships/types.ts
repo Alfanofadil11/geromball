@@ -16,6 +16,7 @@ export type Sponsorship = {
   // big numbers: what is guaranteed and what is targeted
   promises: { value: string; label: string; kind: "Jaminan" | "Target"; note: string }[];
   makeGood: string;
+  extend?: string;
   match: { name: string; price: number; unit: string; blocks: { title: string; items: { qty?: string; text: string; where?: string; highlight?: boolean }[] }[] };
   creative: { name: string; lead: string; ideas: { name: string; detail: string }[] };
   rundown: { note: string; rows: { start: string; end: string; dur: string; activity: string; detail?: string; pic: string; live?: boolean }[] };

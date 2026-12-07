@@ -98,6 +98,11 @@ export default function SponsorshipView({ s }: { s: Sponsorship }) {
             ))}
           </div>
         </div>
+        {s.extend && (
+          <p className="sp-callout">
+            <b>Bisa diperluas.</b> {s.extend}
+          </p>
+        )}
       </Sec>
 
       <Sec id="rundown" title="Rundown satu match." lead={s.rundown.note}>
@@ -214,6 +219,10 @@ export default function SponsorshipView({ s }: { s: Sponsorship }) {
                 <li>
                   <i>✓</i>
                   <span>Branding Rexona di semua match dan live (jersey, banner, backdrop, overlay)</span>
+                </li>
+                <li>
+                  <i>✓</i>
+                  <span>Opsi match melawan komunitas partner Geromball, tanpa biaya tambahan</span>
                 </li>
               </ul>
               <div className="sp-pkg-total">

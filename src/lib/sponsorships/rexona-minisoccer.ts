@@ -24,6 +24,7 @@ export const rexonaMinisoccer: Sponsorship = {
     { value: "8", label: "konten digital per match", kind: "Jaminan", note: "3 Creative Video, 1 Aftermovie, 1 carousel, 3 IG Story" },
   ],
   makeGood: "Kalau satu match kurang dari 30 Geromboys atau 30 sampling, Geromball menambah match atau konten tanpa biaya. Laporan dikirim setiap Senin.",
+  extend: "Khusus paket Trial 1 bulan ke atas, match bisa melawan komunitas partner Geromball, tanpa biaya tambahan. Komunitas partner juga memakai atribut Rexona.",
   match: {
     name: "Match Minisoccer Live YouTube",
     price: 100_000_000,
