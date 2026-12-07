@@ -1,4 +1,4 @@
-// Generated from the Rexona tracking data on 1 Desember 2026. Access code is sent separately.
+// Generated from the Rexona tracking data on 7 Desember 2026. Access code is sent separately.
 import type { Report } from "./types";
 
 export const rexonaReport: Report = {
@@ -12,28 +12,28 @@ export const rexonaReport: Report = {
   },
   "clientLogo": "/report/rexona/rexona-men.svg",
   "title": "Report campaign Rexona Men × Geromball",
-  "period": "25 Oktober – 1 Desember 2026",
-  "updated": "1 Desember 2026",
+  "period": "25 Oktober – 7 Desember 2026",
+  "updated": "7 Desember 2026",
   "summary": [
     {
-      "value": "22,43 jt",
+      "value": "26,24 jt",
       "label": "total views semua konten",
       "note": "long form, short form, dan clippers"
     },
     {
-      "value": "151%",
+      "value": "160%",
       "label": "views long form vs KPI",
-      "note": "753.514 dari 500.000"
+      "note": "799.232 dari 500.000"
     },
     {
-      "value": "3,36 jt",
+      "value": "4,16 jt",
       "label": "views short form",
       "note": "7 konten di 3 platform"
     },
     {
-      "value": "18,33 jt",
+      "value": "21,27 jt",
       "label": "views clip TikTok",
-      "note": "306 clip dari 38 akun"
+      "note": "318 clip dari 39 akun"
     }
   ],
   "longForm": [
@@ -43,7 +43,7 @@ export const rexonaReport: Report = {
       "date": "25 Okt",
       "ytId": "_NKXlLkZjjE",
       "kpi": 50000,
-      "views": 94244,
+      "views": 94381,
       "likes": 918,
       "comments": "58",
       "ccu": {
@@ -57,9 +57,9 @@ export const rexonaReport: Report = {
       "date": "29 Okt",
       "ytId": "trxuKmIznP8",
       "kpi": 100000,
-      "views": 101990,
-      "likes": 1440,
-      "comments": "279"
+      "views": 105326,
+      "likes": 1474,
+      "comments": "280"
     },
     {
       "title": "Live Reaction Liverpool vs Arsenal",
@@ -67,8 +67,8 @@ export const rexonaReport: Report = {
       "date": "1 Nov",
       "ytId": "PyVE3spKXf8",
       "kpi": 50000,
-      "views": 52335,
-      "likes": 578,
+      "views": 52441,
+      "likes": 579,
       "comments": "13",
       "ccu": {
         "peak": 1900,
@@ -81,9 +81,9 @@ export const rexonaReport: Report = {
       "date": "13 Nov",
       "ytId": "DuQOsHkE8nA",
       "kpi": 100000,
-      "views": 73103,
-      "likes": 932,
-      "comments": "328"
+      "views": 74577,
+      "likes": 943,
+      "comments": "329"
     },
     {
       "title": "Live Reaction Liverpool vs Manchester United",
@@ -91,8 +91,8 @@ export const rexonaReport: Report = {
       "date": "22 Nov",
       "ytId": "8eSFdXVGtRE",
       "kpi": 50000,
-      "views": 57545,
-      "likes": 575,
+      "views": 57840,
+      "likes": 577,
       "comments": "30",
       "ccu": {
         "peak": 2000,
@@ -105,8 +105,8 @@ export const rexonaReport: Report = {
       "date": "23 Nov",
       "ytId": "eSlbnvTb1Rs",
       "kpi": 50000,
-      "views": 83729,
-      "likes": 1300,
+      "views": 84525,
+      "likes": 1305,
       "comments": "160"
     },
     {
@@ -115,9 +115,9 @@ export const rexonaReport: Report = {
       "date": "24 Nov",
       "ytId": "oEodSYNc3mg",
       "kpi": 100000,
-      "views": 290568,
-      "likes": 4645,
-      "comments": "2.4K"
+      "views": 330142,
+      "likes": 5025,
+      "comments": "2.5K"
     }
   ],
   "shortForm": [
@@ -130,17 +130,17 @@ export const rexonaReport: Report = {
         {
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@geromball/video/7710263367365086471",
-          "views": 23667
+          "views": 26550
         },
         {
           "platform": "IG Reels",
           "url": "https://www.instagram.com/reel/Df94XWkzFHL/",
-          "views": 30343
+          "views": 31717
         },
         {
           "platform": "YT Shorts",
           "url": "https://youtube.com/shorts/JQ113Q_bDSE",
-          "views": 10400
+          "views": 12035
         }
       ]
     },
@@ -153,17 +153,17 @@ export const rexonaReport: Report = {
         {
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@geromball/video/7711278869570948360",
-          "views": 834841
+          "views": 952405
         },
         {
           "platform": "IG Reels",
           "url": "https://www.instagram.com/reel/DgE0c0xzSum/",
-          "views": 349842
+          "views": 367554
         },
         {
           "platform": "YT Shorts",
           "url": "https://youtube.com/shorts/IX4qCAGMbMA",
-          "views": 28836
+          "views": 49254
         }
       ]
     },
@@ -176,17 +176,17 @@ export const rexonaReport: Report = {
         {
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@geromball/video/7711357975050325255",
-          "views": 39620
+          "views": 45685
         },
         {
           "platform": "IG Reels",
           "url": "https://www.instagram.com/reel/DgFOS14zNXv/",
-          "views": 111726
+          "views": 119897
         },
         {
           "platform": "YT Shorts",
           "url": "https://youtube.com/shorts/2sFj4C3gZJI",
-          "views": 22558
+          "views": 25588
         }
       ]
     },
@@ -199,17 +199,17 @@ export const rexonaReport: Report = {
         {
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@geromball/video/7712431934223289618",
-          "views": 155135
+          "views": 176494
         },
         {
           "platform": "IG Reels",
           "url": "https://www.instagram.com/reel/DgH59wMhN-X/",
-          "views": 91058
+          "views": 94067
         },
         {
           "platform": "YT Shorts",
           "url": "https://youtube.com/shorts/wEpWOymeMdA",
-          "views": 9216
+          "views": 12593
         }
       ]
     },
@@ -222,17 +222,17 @@ export const rexonaReport: Report = {
         {
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@geromball/video/7712536437857553672",
-          "views": 123351
+          "views": 150693
         },
         {
           "platform": "IG Reels",
           "url": "https://www.instagram.com/reel/DgM_wIOze49/",
-          "views": 88694
+          "views": 96238
         },
         {
           "platform": "YT Shorts",
           "url": "https://youtube.com/shorts/uIMYJuYQHRA",
-          "views": 85069
+          "views": 103361
         }
       ]
     },
@@ -245,17 +245,17 @@ export const rexonaReport: Report = {
         {
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@geromball/video/7712803497481080072",
-          "views": 133099
+          "views": 151865
         },
         {
           "platform": "IG Reels",
           "url": "https://www.instagram.com/reel/DgPgk3LzSJj/",
-          "views": 94182
+          "views": 105364
         },
         {
           "platform": "YT Shorts",
           "url": "https://youtube.com/shorts/a2-OrhDvF98",
-          "views": 77145
+          "views": 97071
         }
       ]
     },
@@ -268,17 +268,17 @@ export const rexonaReport: Report = {
         {
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@geromball/video/7713919123842977031",
-          "views": 670004
+          "views": 1017426
         },
         {
           "platform": "IG Reels",
           "url": "https://www.instagram.com/reel/DgXP0pQR7Jo/",
-          "views": 221216
+          "views": 252329
         },
         {
           "platform": "YT Shorts",
           "url": "https://youtube.com/shorts/Sva5WPJV99I",
-          "views": 155785
+          "views": 272865
         }
       ]
     }
@@ -286,22 +286,22 @@ export const rexonaReport: Report = {
   "channels": [
     {
       "name": "Long form YouTube",
-      "views": 753514
+      "views": 799232
     },
     {
       "name": "Short form",
-      "views": 3355787
+      "views": 4161051
     },
     {
       "name": "Community clippers",
-      "views": 18325126
+      "views": 21274728
     }
   ],
   "clippers": {
-    "clips": 306,
-    "views": 18325126,
-    "accounts": 38,
-    "basket": 29,
+    "clips": 318,
+    "views": 21274728,
+    "accounts": 39,
+    "basket": 33,
     "target": 120,
     "perEpisode": 10,
     "episodes": [
@@ -309,131 +309,131 @@ export const rexonaReport: Report = {
         "name": "LR Barcelona vs Real Madrid",
         "ytId": "_NKXlLkZjjE",
         "clips": 23,
-        "views": 1518018,
+        "views": 1521257,
         "basket": 0
       },
       {
         "name": "Dream Team: Best-XI Anelka",
         "ytId": "trxuKmIznP8",
-        "clips": 8,
-        "views": 333418,
-        "basket": 0
+        "clips": 9,
+        "views": 353849,
+        "basket": 1
       },
       {
         "name": "LR Liverpool vs Arsenal",
         "ytId": "PyVE3spKXf8",
         "clips": 14,
-        "views": 223771,
+        "views": 224990,
         "basket": 0
       },
       {
         "name": "1v6 City vs Everyone",
         "ytId": "DuQOsHkE8nA",
         "clips": 53,
-        "views": 1069529,
+        "views": 1097038,
         "basket": 0
       },
       {
         "name": "LR Liverpool vs MU",
         "ytId": "8eSFdXVGtRE",
-        "clips": 31,
-        "views": 1166895,
-        "basket": 1
+        "clips": 33,
+        "views": 1189894,
+        "basket": 3
       },
       {
         "name": "Pojok Debat Review #1",
         "ytId": "eSlbnvTb1Rs",
         "clips": 51,
-        "views": 505476,
+        "views": 516813,
         "basket": 14
       },
       {
         "name": "1v6 Ronaldo vs Messi",
         "ytId": "oEodSYNc3mg",
-        "clips": 126,
-        "views": 13508019,
-        "basket": 14
+        "clips": 135,
+        "views": 16370887,
+        "basket": 15
       }
     ],
     "top": [
       {
-        "account": "clipsbola4",
+        "account": "midoriyaizk1",
         "episode": "1v6 Ronaldo vs Messi",
         "ytId": "oEodSYNc3mg",
-        "views": 1400000,
-        "url": "https://www.tiktok.com/@clipsbola4/video/7711703348256247061",
+        "views": 1860693,
+        "url": "https://www.tiktok.com/@midoriyaizk1/video/7712759624226704658",
         "thumb": "/report/rexona/top-1.webp"
       },
       {
         "account": "finestfansemyu_",
         "episode": "1v6 Ronaldo vs Messi",
         "ytId": "oEodSYNc3mg",
-        "views": 1400000,
+        "views": 1600000,
         "url": "https://www.tiktok.com/@finestfansemyu_/video/7712105167256341778",
         "thumb": "/report/rexona/top-2.webp"
-      },
-      {
-        "account": "clipeerss.._",
-        "episode": "1v6 Ronaldo vs Messi",
-        "ytId": "oEodSYNc3mg",
-        "views": 782200,
-        "url": "https://www.tiktok.com/@clipeerss.._/video/7711717273060248839",
-        "thumb": "/report/rexona/top-3.webp"
-      },
-      {
-        "account": "csltclip2",
-        "episode": "1v6 Ronaldo vs Messi",
-        "ytId": "oEodSYNc3mg",
-        "views": 753800,
-        "url": "https://www.tiktok.com/@csltclip2/video/7711872621427641621",
-        "thumb": "/report/rexona/top-4.webp"
-      },
-      {
-        "account": "midoriyaizk1",
-        "episode": "1v6 Ronaldo vs Messi",
-        "ytId": "oEodSYNc3mg",
-        "views": 665000,
-        "url": "https://www.tiktok.com/@midoriyaizk1/video/7712411447376071944",
-        "thumb": "/report/rexona/top-5.webp"
       },
       {
         "account": "clipsbola4",
         "episode": "1v6 Ronaldo vs Messi",
         "ytId": "oEodSYNc3mg",
-        "views": 546100,
-        "url": "https://www.tiktok.com/@clipsbola4/video/7711716360786545941",
-        "thumb": "/report/rexona/top-6.webp"
+        "views": 1400000,
+        "url": "https://www.tiktok.com/@clipsbola4/video/7711703348256247061",
+        "thumb": "/report/rexona/top-3.webp"
       },
       {
-        "account": "clipbyjimmy",
+        "account": "clipeerss.._",
         "episode": "1v6 Ronaldo vs Messi",
         "ytId": "oEodSYNc3mg",
-        "views": 468500,
-        "url": "https://www.tiktok.com/@clipbyjimmy/video/7712359410575658260",
-        "thumb": "/report/rexona/top-7.webp"
+        "views": 815700,
+        "url": "https://www.tiktok.com/@clipeerss.._/video/7711717273060248839",
+        "thumb": "/report/rexona/top-4.webp"
       },
       {
-        "account": "kliptonyte_",
-        "episode": "LR Liverpool vs MU",
-        "ytId": "8eSFdXVGtRE",
-        "views": 440900,
-        "url": "https://www.tiktok.com/@kliptonyte_/video/7711080365284199701",
-        "thumb": "/report/rexona/top-8.webp"
+        "account": "csltclip2",
+        "episode": "1v6 Ronaldo vs Messi",
+        "ytId": "oEodSYNc3mg",
+        "views": 757800,
+        "url": "https://www.tiktok.com/@csltclip2/video/7711872621427641621",
+        "thumb": "/report/rexona/top-5.webp"
       },
       {
         "account": "midoriyaizk1",
         "episode": "1v6 Ronaldo vs Messi",
         "ytId": "oEodSYNc3mg",
-        "views": 428800,
-        "url": "https://www.tiktok.com/@midoriyaizk1/video/7711999489241894196",
+        "views": 701800,
+        "url": "https://www.tiktok.com/@midoriyaizk1/video/7712411447376071944",
+        "thumb": "/report/rexona/top-6.webp"
+      },
+      {
+        "account": "clipsbola4",
+        "episode": "1v6 Ronaldo vs Messi",
+        "ytId": "oEodSYNc3mg",
+        "views": 576300,
+        "url": "https://www.tiktok.com/@clipsbola4/video/7711716360786545941",
+        "thumb": "/report/rexona/top-7.webp"
+      },
+      {
+        "account": "clipbyjimmy",
+        "episode": "1v6 Ronaldo vs Messi",
+        "ytId": "oEodSYNc3mg",
+        "views": 492100,
+        "url": "https://www.tiktok.com/@clipbyjimmy/video/7712359410575658260",
+        "thumb": "/report/rexona/top-8.webp"
+      },
+      {
+        "account": "kliptonyte_",
+        "episode": "LR Liverpool vs MU",
+        "ytId": "8eSFdXVGtRE",
+        "views": 447900,
+        "url": "https://www.tiktok.com/@kliptonyte_/video/7711080365284199701",
         "thumb": "/report/rexona/top-9.webp"
       },
       {
-        "account": "clipss.bolamanjan",
-        "episode": "LR Barcelona vs Real Madrid",
-        "ytId": "_NKXlLkZjjE",
-        "views": 407100,
-        "url": "https://www.tiktok.com/@clipss.bolamanjan/video/7700712123445300481",
+        "account": "midoriyaizk1",
+        "episode": "1v6 Ronaldo vs Messi",
+        "ytId": "oEodSYNc3mg",
+        "views": 442700,
+        "url": "https://www.tiktok.com/@midoriyaizk1/video/7711999489241894196",
         "thumb": "/report/rexona/top-10.webp"
       }
     ],
@@ -441,7 +441,7 @@ export const rexonaReport: Report = {
       {
         "date": "26 Okt",
         "clips": 23,
-        "views": 1518018
+        "views": 1521257
       },
       {
         "date": "27 Okt",
@@ -476,7 +476,7 @@ export const rexonaReport: Report = {
       {
         "date": "2 Nov",
         "clips": 13,
-        "views": 202571
+        "views": 203790
       },
       {
         "date": "3 Nov",
@@ -506,7 +506,7 @@ export const rexonaReport: Report = {
       {
         "date": "8 Nov",
         "clips": 1,
-        "views": 27500
+        "views": 27900
       },
       {
         "date": "9 Nov",
@@ -521,7 +521,7 @@ export const rexonaReport: Report = {
       {
         "date": "11 Nov",
         "clips": 1,
-        "views": 108500
+        "views": 114300
       },
       {
         "date": "12 Nov",
@@ -531,12 +531,12 @@ export const rexonaReport: Report = {
       {
         "date": "13 Nov",
         "clips": 22,
-        "views": 634470
+        "views": 652639
       },
       {
         "date": "14 Nov",
         "clips": 18,
-        "views": 369500
+        "views": 377163
       },
       {
         "date": "15 Nov",
@@ -546,27 +546,27 @@ export const rexonaReport: Report = {
       {
         "date": "16 Nov",
         "clips": 7,
-        "views": 52325
+        "views": 53229
       },
       {
         "date": "17 Nov",
         "clips": 5,
-        "views": 68500
+        "views": 70035
       },
       {
         "date": "18 Nov",
         "clips": 1,
-        "views": 1603
+        "views": 1680
       },
       {
         "date": "19 Nov",
         "clips": 3,
-        "views": 35102
+        "views": 36052
       },
       {
         "date": "20 Nov",
         "clips": 2,
-        "views": 1266
+        "views": 1275
       },
       {
         "date": "21 Nov",
@@ -576,142 +576,193 @@ export const rexonaReport: Report = {
       {
         "date": "22 Nov",
         "clips": 6,
-        "views": 63875
+        "views": 64744
       },
       {
         "date": "23 Nov",
         "clips": 57,
-        "views": 1439560
+        "views": 1463097
       },
       {
         "date": "24 Nov",
         "clips": 38,
-        "views": 3882701
+        "views": 3967605
       },
       {
         "date": "25 Nov",
         "clips": 73,
-        "views": 7166165
+        "views": 7684573
       },
       {
         "date": "26 Nov",
-        "clips": 34,
-        "views": 2628089
+        "clips": 35,
+        "views": 2950145
+      },
+      {
+        "date": "27 Nov",
+        "clips": 3,
+        "views": 1917722
+      },
+      {
+        "date": "28 Nov",
+        "clips": 0,
+        "views": 0
+      },
+      {
+        "date": "29 Nov",
+        "clips": 1,
+        "views": 1725
+      },
+      {
+        "date": "30 Nov",
+        "clips": 1,
+        "views": 3157
+      },
+      {
+        "date": "1 Des",
+        "clips": 0,
+        "views": 0
+      },
+      {
+        "date": "2 Des",
+        "clips": 3,
+        "views": 18918
+      },
+      {
+        "date": "3 Des",
+        "clips": 1,
+        "views": 12433
+      },
+      {
+        "date": "4 Des",
+        "clips": 2,
+        "views": 5908
       }
     ],
     "groups": [
       {
         "name": "Clipper Geromball",
-        "clips": 208,
-        "views": 11159940
+        "clips": 215,
+        "views": 13671031
       },
       {
         "name": "Clipper lain",
-        "clips": 67,
-        "views": 5228076
+        "clips": 68,
+        "views": 5488524
       },
       {
         "name": "Akun organik",
-        "clips": 31,
-        "views": 1937110
+        "clips": 35,
+        "views": 2115173
       }
     ],
     "accountsTop": [
       {
         "account": "midoriyaizk1",
-        "clips": 61,
-        "views": 3514824
+        "clips": 62,
+        "views": 5508494
       },
       {
         "account": "clipsbola4",
-        "clips": 29,
-        "views": 2926128
+        "clips": 30,
+        "views": 2980221
       },
       {
         "account": "finestfansemyu_",
-        "clips": 15,
-        "views": 2221381
+        "clips": 18,
+        "views": 2483896
       },
       {
         "account": "clipeerss.._",
-        "clips": 65,
-        "views": 1973834
+        "clips": 67,
+        "views": 2096485
       },
       {
         "account": "csltclip2",
-        "clips": 17,
-        "views": 1800492
+        "clips": 18,
+        "views": 1928980
       },
       {
         "account": "clipbyjimmy",
         "clips": 2,
-        "views": 868900
-      },
-      {
-        "account": "clipss.bolamanjan",
-        "clips": 3,
-        "views": 803600
+        "views": 920000
       },
       {
         "account": "kliptonyte_",
         "clips": 6,
-        "views": 795510
+        "views": 809703
       },
       {
         "account": "clipst44",
         "clips": 25,
-        "views": 787026
+        "views": 808586
+      },
+      {
+        "account": "clipss.bolamanjan",
+        "clips": 3,
+        "views": 804400
       },
       {
         "account": "bangkupenontonpodcats",
         "clips": 3,
-        "views": 445822
+        "views": 477005
       }
     ]
   },
   "basket": {
-    "clips": 29,
-    "views": 286574,
+    "clips": 33,
+    "views": 353152,
     "accounts": [
-      {
-        "account": "clipsbola4",
-        "clips": 5,
-        "views": 110474
-      },
       {
         "account": "clipeerss.._",
         "clips": 12,
-        "views": 93963
+        "views": 123059
+      },
+      {
+        "account": "clipsbola4",
+        "clips": 6,
+        "views": 118671
       },
       {
         "account": "midoriyaizk1",
         "clips": 10,
-        "views": 55180
+        "views": 58517
       },
       {
         "account": "clippers_bola",
         "clips": 2,
-        "views": 26957
+        "views": 35590
+      },
+      {
+        "account": "finestfansemyu_",
+        "clips": 3,
+        "views": 17315
       }
     ],
     "episodes": [
       {
         "name": "1v6 Ronaldo vs Messi",
         "ytId": "oEodSYNc3mg",
-        "clips": 14,
-        "views": 243764
+        "clips": 15,
+        "views": 291795
       },
       {
         "name": "Pojok Debat Review #1",
         "ytId": "eSlbnvTb1Rs",
         "clips": 14,
-        "views": 42438
+        "views": 43645
       },
       {
         "name": "LR Liverpool vs MU",
         "ytId": "8eSFdXVGtRE",
+        "clips": 3,
+        "views": 5279
+      },
+      {
+        "name": "Dream Team: Best-XI Anelka",
+        "ytId": "trxuKmIznP8",
         "clips": 1,
-        "views": 372
+        "views": 12433
       }
     ],
     "list": [
@@ -719,7 +770,7 @@ export const rexonaReport: Report = {
         "account": "clipsbola4",
         "episode": "1v6 Ronaldo vs Messi",
         "ytId": "oEodSYNc3mg",
-        "views": 55100,
+        "views": 59300,
         "url": "https://www.tiktok.com/@clipsbola4/video/7711708231415975189",
         "thumb": "/report/rexona/bk-1.webp"
       },
@@ -727,39 +778,39 @@ export const rexonaReport: Report = {
         "account": "clipeerss.._",
         "episode": "1v6 Ronaldo vs Messi",
         "ytId": "oEodSYNc3mg",
-        "views": 29400,
+        "views": 50500,
         "url": "https://www.tiktok.com/@clipeerss.._/video/7712170369762807058",
         "thumb": "/report/rexona/bk-2.webp"
       },
       {
-        "account": "clipsbola4",
+        "account": "clippers_bola",
         "episode": "1v6 Ronaldo vs Messi",
         "ytId": "oEodSYNc3mg",
-        "views": 29300,
-        "url": "https://www.tiktok.com/@clipsbola4/video/7711912298746580244",
+        "views": 32500,
+        "url": "https://www.tiktok.com/@clippers_bola/video/7711914226369006866",
         "thumb": "/report/rexona/bk-3.webp"
       },
       {
         "account": "clipeerss.._",
         "episode": "1v6 Ronaldo vs Messi",
         "ytId": "oEodSYNc3mg",
-        "views": 26408,
+        "views": 31900,
         "url": "https://www.tiktok.com/@clipeerss.._/video/7711977735358401799",
         "thumb": "/report/rexona/bk-4.webp"
       },
       {
-        "account": "clippers_bola",
+        "account": "clipsbola4",
         "episode": "1v6 Ronaldo vs Messi",
         "ytId": "oEodSYNc3mg",
-        "views": 24100,
-        "url": "https://www.tiktok.com/@clippers_bola/video/7711914226369006866",
+        "views": 31500,
+        "url": "https://www.tiktok.com/@clipsbola4/video/7711912298746580244",
         "thumb": "/report/rexona/bk-5.webp"
       },
       {
         "account": "clipeerss.._",
         "episode": "1v6 Ronaldo vs Messi",
         "ytId": "oEodSYNc3mg",
-        "views": 18700,
+        "views": 20600,
         "url": "https://www.tiktok.com/@clipeerss.._/video/7711937274170051858",
         "thumb": "/report/rexona/bk-6.webp"
       },
@@ -767,7 +818,7 @@ export const rexonaReport: Report = {
         "account": "clipsbola4",
         "episode": "Pojok Debat Review #1",
         "ytId": "eSlbnvTb1Rs",
-        "views": 17600,
+        "views": 18000,
         "url": "https://www.tiktok.com/@clipsbola4/video/7711357421041618196",
         "thumb": "/report/rexona/bk-7.webp"
       },
@@ -775,153 +826,193 @@ export const rexonaReport: Report = {
         "account": "midoriyaizk1",
         "episode": "1v6 Ronaldo vs Messi",
         "ytId": "oEodSYNc3mg",
-        "views": 12600,
+        "views": 13000,
         "url": "https://www.tiktok.com/@midoriyaizk1/video/7712084095282498823",
         "thumb": "/report/rexona/bk-8.webp"
       },
       {
-        "account": "midoriyaizk1",
-        "episode": "1v6 Ronaldo vs Messi",
-        "ytId": "oEodSYNc3mg",
-        "views": 10500,
-        "url": "https://www.tiktok.com/@midoriyaizk1/video/7711752046164086022",
+        "account": "finestfansemyu_",
+        "episode": "Dream Team: Best-XI Anelka",
+        "ytId": "trxuKmIznP8",
+        "views": 12433,
+        "url": "https://www.tiktok.com/@finestfansemyu_/video/7715013035911351559",
         "thumb": "/report/rexona/bk-9.webp"
       },
       {
         "account": "midoriyaizk1",
         "episode": "1v6 Ronaldo vs Messi",
         "ytId": "oEodSYNc3mg",
-        "views": 9048,
-        "url": "https://www.tiktok.com/@midoriyaizk1/video/7711994967597616404",
+        "views": 12300,
+        "url": "https://www.tiktok.com/@midoriyaizk1/video/7711752046164086022",
         "thumb": "/report/rexona/bk-10.webp"
-      },
-      {
-        "account": "clipeerss.._",
-        "episode": "1v6 Ronaldo vs Messi",
-        "ytId": "oEodSYNc3mg",
-        "views": 8987,
-        "url": "https://www.tiktok.com/@clipeerss.._/video/7711920864555519284",
-        "thumb": "/report/rexona/bk-11.webp"
       },
       {
         "account": "midoriyaizk1",
         "episode": "1v6 Ronaldo vs Messi",
         "ytId": "oEodSYNc3mg",
-        "views": 6126,
-        "url": "https://www.tiktok.com/@midoriyaizk1/video/7711925073518660872",
+        "views": 9371,
+        "url": "https://www.tiktok.com/@midoriyaizk1/video/7711994967597616404",
+        "thumb": "/report/rexona/bk-11.webp"
+      },
+      {
+        "account": "clipeerss.._",
+        "episode": "1v6 Ronaldo vs Messi",
+        "ytId": "oEodSYNc3mg",
+        "views": 9296,
+        "url": "https://www.tiktok.com/@clipeerss.._/video/7711920864555519284",
         "thumb": "/report/rexona/bk-12.webp"
       },
       {
         "account": "midoriyaizk1",
         "episode": "1v6 Ronaldo vs Messi",
         "ytId": "oEodSYNc3mg",
-        "views": 5874,
-        "url": "https://www.tiktok.com/@midoriyaizk1/video/7711766375378832658",
+        "views": 6390,
+        "url": "https://www.tiktok.com/@midoriyaizk1/video/7711925073518660872",
         "thumb": "/report/rexona/bk-13.webp"
       },
       {
         "account": "midoriyaizk1",
         "episode": "1v6 Ronaldo vs Messi",
         "ytId": "oEodSYNc3mg",
-        "views": 4952,
-        "url": "https://www.tiktok.com/@midoriyaizk1/video/7711756989113699602",
+        "views": 6028,
+        "url": "https://www.tiktok.com/@midoriyaizk1/video/7711766375378832658",
         "thumb": "/report/rexona/bk-14.webp"
       },
       {
-        "account": "clipsbola4",
-        "episode": "Pojok Debat Review #1",
-        "ytId": "eSlbnvTb1Rs",
-        "views": 4673,
-        "url": "https://www.tiktok.com/@clipsbola4/video/7711330602477276436",
+        "account": "midoriyaizk1",
+        "episode": "1v6 Ronaldo vs Messi",
+        "ytId": "oEodSYNc3mg",
+        "views": 5115,
+        "url": "https://www.tiktok.com/@midoriyaizk1/video/7711756989113699602",
         "thumb": "/report/rexona/bk-15.webp"
       },
       {
         "account": "clipsbola4",
         "episode": "Pojok Debat Review #1",
         "ytId": "eSlbnvTb1Rs",
-        "views": 3801,
-        "url": "https://www.tiktok.com/@clipsbola4/video/7711337062313741589",
+        "views": 4805,
+        "url": "https://www.tiktok.com/@clipsbola4/video/7711330602477276436",
         "thumb": "/report/rexona/bk-16.webp"
+      },
+      {
+        "account": "clipsbola4",
+        "episode": "Pojok Debat Review #1",
+        "ytId": "eSlbnvTb1Rs",
+        "views": 3925,
+        "url": "https://www.tiktok.com/@clipsbola4/video/7711337062313741589",
+        "thumb": "/report/rexona/bk-17.webp"
       },
       {
         "account": "clipeerss.._",
         "episode": "Pojok Debat Review #1",
         "ytId": "eSlbnvTb1Rs",
-        "views": 3525,
+        "views": 3608,
         "url": "https://www.tiktok.com/@clipeerss.._/video/7711693160946158900",
-        "thumb": "/report/rexona/bk-17.webp"
+        "thumb": "/report/rexona/bk-18.webp"
+      },
+      {
+        "account": "finestfansemyu_",
+        "episode": "LR Liverpool vs MU",
+        "ytId": "8eSFdXVGtRE",
+        "views": 3157,
+        "url": "https://www.tiktok.com/@finestfansemyu_/video/7713833917031271698",
+        "thumb": "/report/rexona/bk-19.webp"
       },
       {
         "account": "clippers_bola",
         "episode": "Pojok Debat Review #1",
         "ytId": "eSlbnvTb1Rs",
-        "views": 2857,
+        "views": 3090,
         "url": "https://www.tiktok.com/@clippers_bola/video/7711355299617180936",
-        "thumb": "/report/rexona/bk-18.webp"
+        "thumb": "/report/rexona/bk-20.webp"
       },
       {
         "account": "midoriyaizk1",
         "episode": "1v6 Ronaldo vs Messi",
         "ytId": "oEodSYNc3mg",
-        "views": 2669,
+        "views": 2854,
         "url": "https://www.tiktok.com/@midoriyaizk1/video/7711738327216491784",
-        "thumb": "/report/rexona/bk-19.webp"
-      },
-      {
-        "account": "clipeerss.._",
-        "episode": "Pojok Debat Review #1",
-        "ytId": "eSlbnvTb1Rs",
-        "views": 2293,
-        "url": "https://www.tiktok.com/@clipeerss.._/video/7711585259162242311",
-        "thumb": "/report/rexona/bk-20.webp"
-      },
-      {
-        "account": "clipeerss.._",
-        "episode": "Pojok Debat Review #1",
-        "ytId": "eSlbnvTb1Rs",
-        "views": 1297,
-        "url": "https://www.tiktok.com/@clipeerss.._/video/7711570667996466440",
         "thumb": "/report/rexona/bk-21.webp"
       },
       {
-        "account": "midoriyaizk1",
+        "account": "clipeerss.._",
         "episode": "Pojok Debat Review #1",
         "ytId": "eSlbnvTb1Rs",
-        "views": 1252,
-        "url": "https://www.tiktok.com/@midoriyaizk1/video/7711361768915864839",
+        "views": 2346,
+        "url": "https://www.tiktok.com/@clipeerss.._/video/7711585259162242311",
         "thumb": "/report/rexona/bk-22.webp"
       },
       {
-        "account": "midoriyaizk1",
-        "episode": "Pojok Debat Review #1",
-        "ytId": "eSlbnvTb1Rs",
-        "views": 1177,
-        "url": "https://www.tiktok.com/@midoriyaizk1/video/7711356309119061266",
+        "account": "finestfansemyu_",
+        "episode": "LR Liverpool vs MU",
+        "ytId": "8eSFdXVGtRE",
+        "views": 1725,
+        "url": "https://www.tiktok.com/@finestfansemyu_/video/7713576761946098952",
         "thumb": "/report/rexona/bk-23.webp"
       },
       {
         "account": "clipeerss.._",
         "episode": "Pojok Debat Review #1",
         "ytId": "eSlbnvTb1Rs",
-        "views": 1025,
-        "url": "https://www.tiktok.com/@clipeerss.._/video/7711412729038343431",
+        "views": 1324,
+        "url": "https://www.tiktok.com/@clipeerss.._/video/7711570667996466440",
         "thumb": "/report/rexona/bk-24.webp"
       },
       {
         "account": "midoriyaizk1",
         "episode": "Pojok Debat Review #1",
         "ytId": "eSlbnvTb1Rs",
-        "views": 982,
-        "url": "https://www.tiktok.com/@midoriyaizk1/video/7711347237736942855",
+        "views": 1271,
+        "url": "https://www.tiktok.com/@midoriyaizk1/video/7711361768915864839",
         "thumb": "/report/rexona/bk-25.webp"
+      },
+      {
+        "account": "midoriyaizk1",
+        "episode": "Pojok Debat Review #1",
+        "ytId": "eSlbnvTb1Rs",
+        "views": 1188,
+        "url": "https://www.tiktok.com/@midoriyaizk1/video/7711356309119061266",
+        "thumb": "/report/rexona/bk-26.webp"
+      },
+      {
+        "account": "clipsbola4",
+        "episode": "1v6 Ronaldo vs Messi",
+        "ytId": "oEodSYNc3mg",
+        "views": 1141,
+        "url": "https://www.tiktok.com/@clipsbola4/video/7714652382705077524",
+        "thumb": "/report/rexona/bk-27.webp"
       },
       {
         "account": "clipeerss.._",
         "episode": "Pojok Debat Review #1",
         "ytId": "eSlbnvTb1Rs",
-        "views": 840,
+        "views": 1071,
+        "url": "https://www.tiktok.com/@clipeerss.._/video/7711412729038343431",
+        "thumb": "/report/rexona/bk-28.webp"
+      },
+      {
+        "account": "midoriyaizk1",
+        "episode": "Pojok Debat Review #1",
+        "ytId": "eSlbnvTb1Rs",
+        "views": 1000,
+        "url": "https://www.tiktok.com/@midoriyaizk1/video/7711347237736942855",
+        "thumb": "/report/rexona/bk-29.webp"
+      },
+      {
+        "account": "clipeerss.._",
+        "episode": "Pojok Debat Review #1",
+        "ytId": "eSlbnvTb1Rs",
+        "views": 870,
         "url": "https://www.tiktok.com/@clipeerss.._/video/7711550552580099346",
-        "thumb": "/report/rexona/bk-26.webp"
+        "thumb": "/report/rexona/bk-30.webp"
+      },
+      {
+        "account": "clipeerss.._",
+        "episode": "Pojok Debat Review #1",
+        "ytId": "eSlbnvTb1Rs",
+        "views": 580,
+        "url": "https://www.tiktok.com/@clipeerss.._/video/7711368744244628744",
+        "thumb": "/report/rexona/bk-31.webp"
       },
       {
         "account": "clipeerss.._",
@@ -929,23 +1020,15 @@ export const rexonaReport: Report = {
         "ytId": "eSlbnvTb1Rs",
         "views": 567,
         "url": "https://www.tiktok.com/@clipeerss.._/video/7711388642308001042",
-        "thumb": "/report/rexona/bk-27.webp"
-      },
-      {
-        "account": "clipeerss.._",
-        "episode": "Pojok Debat Review #1",
-        "ytId": "eSlbnvTb1Rs",
-        "views": 549,
-        "url": "https://www.tiktok.com/@clipeerss.._/video/7711368744244628744",
-        "thumb": "/report/rexona/bk-28.webp"
+        "thumb": "/report/rexona/bk-32.webp"
       },
       {
         "account": "clipeerss.._",
         "episode": "LR Liverpool vs MU",
         "ytId": "8eSFdXVGtRE",
-        "views": 372,
+        "views": 397,
         "url": "https://www.tiktok.com/@clipeerss.._/video/7711339363455470855",
-        "thumb": "/report/rexona/bk-29.webp"
+        "thumb": "/report/rexona/bk-33.webp"
       }
     ]
   },
@@ -982,7 +1065,7 @@ export const rexonaReport: Report = {
     },
     {
       "name": "SOW7 · Community clippers",
-      "done": 306,
+      "done": 318,
       "target": 120,
       "note": "6 dari 7 episode sudah mencapai 10 clip."
     }
@@ -1049,14 +1132,14 @@ export const rexonaReport: Report = {
         }
       ],
       "clips": 24,
-      "clipViews": 1539218
+      "clipViews": 1542457
     },
     {
       "label": "Minggu 3",
       "range": "2 Nov – 8 Nov",
       "live": [],
       "clips": 14,
-      "clipViews": 230071
+      "clipViews": 231690
     },
     {
       "label": "Minggu 4",
@@ -1069,7 +1152,7 @@ export const rexonaReport: Report = {
         }
       ],
       "clips": 42,
-      "clipViews": 1216651
+      "clipViews": 1248283
     },
     {
       "label": "Minggu 5",
@@ -1087,7 +1170,7 @@ export const rexonaReport: Report = {
         }
       ],
       "clips": 24,
-      "clipViews": 222671
+      "clipViews": 227015
     },
     {
       "label": "Minggu 6",
@@ -1129,8 +1212,8 @@ export const rexonaReport: Report = {
           "url": "https://www.tiktok.com/@geromball/video/7712803497481080072"
         }
       ],
-      "clips": 202,
-      "clipViews": 15116515
+      "clips": 207,
+      "clipViews": 17984867
     },
     {
       "label": "Minggu 7",
@@ -1142,8 +1225,8 @@ export const rexonaReport: Report = {
           "url": "https://www.tiktok.com/@geromball/video/7713919123842977031"
         }
       ],
-      "clips": 0,
-      "clipViews": 0
+      "clips": 7,
+      "clipViews": 40416
     }
   ],
   "refs": [
