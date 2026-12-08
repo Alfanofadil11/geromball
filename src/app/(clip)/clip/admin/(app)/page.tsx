@@ -39,7 +39,7 @@ export default async function AdminHome() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">Campaign clipper</h1>
+          <h1 className="text-4xl md:text-5xl">Campaign <em>clipper</em></h1>
           <p className="mt-2 max-w-3xl text-ink-soft">Setiap campaign dibuat dari satu video YouTube Geromball, baik video biasa maupun live reaction. Clipper memotong klip dari video itu.</p>
         </div>
         {waiting > 0 && <span className="rounded-full bg-invert px-3 py-1.5 text-sm font-medium text-on-invert">{waiting} klip menunggu review</span>}

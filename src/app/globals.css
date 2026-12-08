@@ -475,3 +475,80 @@ body {
 .hatch {
   background-image: repeating-linear-gradient(-45deg, var(--d-hatch) 0 2px, transparent 2px 7px);
 }
+
+/* ---- Clip Rewards (/clip): COMET look. Pastel light, glassy cards, serif italic headlines ----
+   Palette: Light #F0EFF0, Purple #E5A1E7, Cream #F9E8B5, Peach #F4B79A, Blue #8C92F8, Dark #1A1A1A */
+.dash.comet,
+.dash.comet[data-theme="dark"] {
+  --c-light: #f0eff0;
+  --c-purple: #e5a1e7;
+  --c-cream: #f9e8b5;
+  --c-peach: #f4b79a;
+  --c-blue: #8c92f8;
+  --c-dark: #1a1a1a;
+  --d-canvas: #f0eff0;
+  --d-frame: rgba(255, 255, 255, 0.5);
+  --d-surface: rgba(255, 255, 255, 0.88);
+  --d-subtle: #f7f1f8;
+  --d-line: #ebe2ec;
+  --d-ink: #1a1a1a;
+  --d-ink-soft: #4b4650;
+  --d-faint: #8a8390;
+  --d-invert: #1a1a1a;
+  --d-on-invert: #ffffff;
+  --d-good: #3f8f5e;
+  --d-good-soft: #e3f4e8;
+  --d-bad: #d4486a;
+  --d-bad-soft: #fbe6ec;
+  --d-warn: #c07a1a;
+  --d-hatch: #e5a1e7;
+  --d-bar-muted: #d0d3fc;
+}
+.comet body {
+  background:
+    radial-gradient(48vw 42vw at 4% 0%, rgba(229, 161, 231, 0.45), transparent 70%),
+    radial-gradient(42vw 38vw at 100% 12%, rgba(140, 146, 248, 0.32), transparent 70%),
+    radial-gradient(46vw 40vw at 92% 100%, rgba(244, 183, 154, 0.45), transparent 70%),
+    radial-gradient(40vw 36vw at 10% 96%, rgba(249, 232, 181, 0.55), transparent 70%),
+    var(--c-light);
+  background-attachment: fixed;
+}
+.comet ::selection {
+  background: rgba(229, 161, 231, 0.45);
+}
+.comet h1,
+.comet .serif {
+  font-family: var(--font-garamond), 'EB Garamond', Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.comet h1 em,
+.comet .serif em {
+  font-style: italic;
+}
+/* frosted panels: the big frame and every card sit on the gradient like the COMET mockups */
+.comet .bg-frame,
+.comet section.bg-surface {
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+.comet .bg-frame {
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 30px 80px -40px rgba(140, 146, 248, 0.35);
+}
+/* the comet gradient: purple to peach, for filled bars, accents and the brand mark */
+.comet-gradient {
+  background-image: linear-gradient(90deg, #e5a1e7 0%, #c79bf0 35%, #8c92f8 65%, #f4b79a 100%);
+}
+.comet-text {
+  background-image: linear-gradient(90deg, #d27fd5, #8c92f8 60%, #e89a76);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* dark accent card with a soft comet glow, like the "cuan" card in the COMET mockups */
+.comet-dark {
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(229, 161, 231, 0.28), transparent 60%),
+    radial-gradient(90% 80% at 0% 100%, rgba(140, 146, 248, 0.22), transparent 60%),
+    #1a1a1a;
+}

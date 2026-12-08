@@ -69,7 +69,7 @@ export default async function ClipCampaignPage({
                 {c.video && <> · <a href={`https://youtu.be/${c.video.id}`} target="_blank" rel="noreferrer" className="hover:underline">buka di YouTube ↗</a></>}
                 {c.brand && c.brand !== "Geromball" ? ` · sponsor ${c.brand}` : ""}
               </div>
-              <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">{c.name}</h1>
+              <h1 className="text-3xl leading-tight md:text-4xl">{c.name}</h1>
             </div>
           </div>
           <p className="mt-2 text-ink-soft">

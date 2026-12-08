@@ -33,20 +33,20 @@ export default async function ClipperCampaign({ params }: { params: Promise<{ id
       <div>
         <Link href="/clip" className="text-sm text-ink-soft hover:text-ink">← Semua campaign</Link>
         <div className="mt-2 text-sm text-faint">{videoKind(c.video)}{c.brand && c.brand !== "Geromball" ? ` · sponsor ${c.brand}` : ""}</div>
-        <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">{c.name}</h1>
+        <h1 className="text-3xl leading-tight md:text-4xl">{c.name}</h1>
         {(c.start_date || c.end_date) && <p className="mt-2 text-ink-soft">{c.start_date ? fmt.d(c.start_date) : "…"} – {c.end_date ? fmt.d(c.end_date) : "selesai"}</p>}
       </div>
 
       <div className="grid gap-4 lg:grid-cols-3">
-        <div className="rounded-3xl bg-surface p-5 lg:col-span-2">
+        <section className="rounded-3xl bg-surface p-5 lg:col-span-2">
           <div className="text-sm text-ink-soft">Budget campaign</div>
           <BudgetBar budget={c.budget} used={d.used} detailed className="mt-3" />
-        </div>
-        <div className="rounded-3xl bg-invert p-5 text-on-invert">
-          <div className="text-sm opacity-80">Bayaran per 1.000 views</div>
+        </section>
+        <div className="comet-dark rounded-3xl p-5 text-white">
+          <div className="serif text-xl"><em>Bayaran</em> per 1.000 views</div>
           <div className="mt-2 space-y-1">
             {(Object.entries(c.rates) as [Platform, number][]).map(([p, r]) => (
-              <div key={p} className="flex justify-between text-lg font-semibold tabular-nums"><span>{PLATFORM_LABEL[p]}</span><span>{rupiah(r)}</span></div>
+              <div key={p} className="flex justify-between text-lg font-semibold tabular-nums"><span>{PLATFORM_LABEL[p]}</span><span className="text-[#f2c4f3]">{rupiah(r)}</span></div>
             ))}
           </div>
           <div className="mt-3 text-xs opacity-80">

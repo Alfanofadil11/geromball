@@ -1,19 +1,18 @@
 import Link from "next/link";
 import { requireClipAdmin } from "@/lib/clip/admin-auth";
 import { adminLogout } from "../actions";
+import ClipMark from "@/components/clip/ClipMark";
 
 export default async function AdminLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   await requireClipAdmin();
-  const tab = "whitespace-nowrap rounded-full px-4 py-2 text-ink-soft transition-colors hover:bg-subtle hover:text-ink";
+  const tab = "whitespace-nowrap rounded-full px-4 py-2 text-ink-soft transition-colors hover:bg-white hover:text-ink";
   return (
     <div className="min-h-screen md:p-5">
       <div className="mx-auto max-w-[1400px] bg-frame p-4 md:rounded-[36px] md:p-6">
         <header className="flex flex-wrap items-center gap-3">
-          <Link href="/clip/admin" className="flex items-center gap-2.5 rounded-full bg-surface py-1.5 pl-1.5 pr-5">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/icon.png" alt="" className="h-9 w-9 rounded-full bg-white object-contain p-0.5" />
-            <span className="font-semibold tracking-tight">Clip Rewards</span>
-            <span className="rounded-full bg-invert px-2 py-0.5 text-xs font-medium text-on-invert">Admin</span>
+          <Link href="/clip/admin" className="flex items-center gap-5 rounded-full bg-surface py-1.5 pl-1.5 pr-2">
+            <ClipMark />
+            <span className="rounded-full bg-invert px-2.5 py-1 text-xs font-medium text-on-invert">Admin</span>
           </Link>
           <nav className="flex gap-1 overflow-x-auto rounded-full bg-surface p-1.5 text-sm">
             <Link href="/clip/admin" className={tab}>Campaign</Link>
