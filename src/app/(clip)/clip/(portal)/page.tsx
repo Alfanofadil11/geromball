@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { requireClipper } from "@/lib/clip/auth";
-import { campaignSummaries, clipperOverview } from "@/lib/clip/data";
+import { campaignSummaries, clipperOverview, videoKind } from "@/lib/clip/data";
 import { PLATFORM_LABEL, type Platform } from "@/lib/clip/links";
 import { rupiah } from "@/lib/clip/earnings";
 import { fmt } from "@/lib/dashboard/metrics";
 import BudgetBar from "@/components/clip/BudgetBar";
+import VideoThumb from "@/components/clip/VideoThumb";
 import { Card, Stat, TableFrame, td, tdR, th, thR, theadRow, tr } from "@/app/(dashboard)/dashboard/(app)/ui";
 import { withdrawClip } from "../actions";
 
-export const metadata: Metadata = { title: "Clip Rewards" };
+export const metadata: Metadata = { title: "Campaign" };
 export const dynamic = "force-dynamic";
 
 const STATUS: Record<string, { text: string; cls: string }> = {
@@ -27,13 +28,13 @@ export default async function ClipperHome() {
     <div className="space-y-6">
       <div>
         <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">Halo, {me.name.split(" ")[0]}</h1>
-        <p className="mt-2 text-ink-soft">Pilih campaign, posting klip di akunmu, lalu submit link-nya. Kamu dibayar per 1.000 views setelah klip disetujui.</p>
+        <p className="mt-2 text-ink-soft">Pilih campaign, potong klip dari video YouTube-nya, posting di akunmu, lalu submit link-nya. Kamu dibayar per 1.000 views setelah klip disetujui.</p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Stat label="Penghasilan disetujui" value={rupiah(mine.earned)} />
         <Stat label="Sudah dibayar" value={rupiah(mine.paid)} />
-        <Stat label="Belum dibayar" value={rupiah(owed)} hint={!me.payout_account ? <Link href="/clipper/profil" className="underline">Isi rekening dulu</Link> : undefined} />
+        <Stat label="Belum dibayar" value={rupiah(owed)} hint={!me.payout_account ? <Link href="/clip/profil" className="underline">Isi rekening dulu</Link> : undefined} />
         <Stat label="Potensi (menunggu review)" value={rupiah(mine.potential)} />
       </div>
 
@@ -43,10 +44,13 @@ export default async function ClipperHome() {
         ) : (
           <div className="grid gap-4 md:grid-cols-2">
             {campaigns.map((s) => (
-              <Link key={s.campaign.id} href={`/clipper/campaign/${s.campaign.id}`} className="flex flex-col gap-4 rounded-3xl border border-line p-5 transition-colors hover:bg-subtle/60">
-                <div>
-                  <div className="text-xs text-faint">{s.campaign.brand}</div>
-                  <div className="text-lg font-semibold tracking-tight">{s.campaign.name}</div>
+              <Link key={s.campaign.id} href={`/clip/campaign/${s.campaign.id}`} className="flex flex-col gap-4 rounded-3xl border border-line p-5 transition-colors hover:bg-subtle/60">
+                <div className="flex gap-3">
+                  <VideoThumb video={s.campaign.video} className="h-20 w-36" />
+                  <div className="min-w-0 flex-1">
+                    <div className="text-xs text-faint">{videoKind(s.campaign.video)}{s.campaign.brand && s.campaign.brand !== "Geromball" ? ` · ${s.campaign.brand}` : ""}</div>
+                    <div className="mt-1 line-clamp-3 font-semibold leading-snug tracking-tight">{s.campaign.name}</div>
+                  </div>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {(Object.entries(s.campaign.rates) as [Platform, number][]).map(([p, r]) => (

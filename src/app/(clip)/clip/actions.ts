@@ -29,7 +29,7 @@ export async function signUp(_: string | null, form: FormData): Promise<string |
     throw error;
   }
   await setClipSession(data.id);
-  redirect("/clipper");
+  redirect("/clip");
 }
 
 export async function signIn(_: string | null, form: FormData): Promise<string | null> {
@@ -39,12 +39,12 @@ export async function signIn(_: string | null, form: FormData): Promise<string |
   if (!data || !checkPassword(password, data.password_hash)) return "Email atau password salah.";
   if (data.status !== "active") return "Akun ini dinonaktifkan. Hubungi admin Geromball.";
   await setClipSession(data.id);
-  redirect("/clipper");
+  redirect("/clip");
 }
 
 export async function signOut() {
   await clearClipSession();
-  redirect("/clipper/masuk");
+  redirect("/clip/masuk");
 }
 
 export interface SubmitResult {
@@ -84,8 +84,8 @@ export async function submitClip(_: SubmitResult | null, form: FormData): Promis
     if (error.code === "23505") return { ok: false, message: "Klip ini sudah pernah disubmit." };
     throw error;
   }
-  revalidatePath("/clipper", "layout");
-  revalidatePath("/dashboard/clip", "layout");
+  revalidatePath("/clip", "layout");
+  revalidatePath("/clip/admin", "layout");
   return {
     ok: true,
     at: Date.now(),
@@ -105,8 +105,8 @@ export async function withdrawClip(form: FormData) {
     .eq("clipper_id", me.id)
     .eq("status", "pending");
   if (error) throw error;
-  revalidatePath("/clipper", "layout");
-  revalidatePath("/dashboard/clip", "layout");
+  revalidatePath("/clip", "layout");
+  revalidatePath("/clip/admin", "layout");
 }
 
 export async function saveProfile(_: string | null, form: FormData): Promise<string | null> {
@@ -123,6 +123,6 @@ export async function saveProfile(_: string | null, form: FormData): Promise<str
     })
     .eq("id", me.id);
   if (error) throw error;
-  revalidatePath("/clipper", "layout");
+  revalidatePath("/clip", "layout");
   return "Tersimpan.";
 }

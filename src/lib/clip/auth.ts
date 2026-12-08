@@ -88,6 +88,6 @@ export async function currentClipper(): Promise<Clipper | null> {
 /** Call at the top of every clipper page and Server Function. */
 export async function requireClipper(): Promise<Clipper> {
   const c = await currentClipper();
-  if (!c) redirect("/clipper/masuk");
+  if (!c) redirect("/clip/masuk");
   return c;
 }

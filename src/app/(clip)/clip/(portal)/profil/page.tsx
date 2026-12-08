@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { requireClipper } from "@/lib/clip/auth";
 import { Card } from "@/app/(dashboard)/dashboard/(app)/ui";
-import { ProfileForm } from "../../AuthForms";
+import { ProfileForm } from "../../Forms";
 
 export const metadata: Metadata = { title: "Profil" };
 export const dynamic = "force-dynamic";

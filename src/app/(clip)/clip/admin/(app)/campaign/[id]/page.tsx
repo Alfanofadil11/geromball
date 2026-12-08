@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { requireSession } from "@/lib/dashboard/auth";
+import { requireClipAdmin } from "@/lib/clip/admin-auth";
 import { db } from "@/lib/dashboard/db";
 import { fmt } from "@/lib/dashboard/metrics";
-import { STATUS_LABEL, campaignDetail, clipperTotals, type Submission } from "@/lib/clip/data";
+import { STATUS_LABEL, campaignDetail, clipperTotals, recentSourceVideos, videoKind, type Submission } from "@/lib/clip/data";
 import { PLATFORM_LABEL, type Platform } from "@/lib/clip/links";
 import { rupiah, type Earning } from "@/lib/clip/earnings";
 import BudgetBar from "@/components/clip/BudgetBar";
-import { addPayout, approveEligible, removeClip, removePayout, reviewClip, setClipViews, updateClipCampaign } from "../../../clip-actions";
-import { IconCheck, IconChevronLeft, IconTrash } from "../../icons";
-import SubmitButton from "../../SubmitButton";
-import { Card, Stat, TableFrame, btnGhost, btnPrimary, td, tdR, th, thR, theadRow, tr } from "../../ui";
-import CampaignForm from "../CampaignForm";
+import VideoThumb from "@/components/clip/VideoThumb";
+import { addPayout, approveEligible, removeClip, removePayout, reviewClip, setClipViews, updateClipCampaign } from "../../../actions";
+import { IconCheck, IconChevronLeft, IconTrash } from "@/app/(dashboard)/dashboard/(app)/icons";
+import SubmitButton from "@/app/(dashboard)/dashboard/(app)/SubmitButton";
+import { Card, Stat, TableFrame, btnGhost, btnPrimary, td, tdR, th, thR, theadRow, tr } from "@/app/(dashboard)/dashboard/(app)/ui";
+import CampaignForm from "../../CampaignForm";
 
 export const metadata: Metadata = { title: "Clip campaign" };
 export const dynamic = "force-dynamic";
@@ -31,14 +32,15 @@ export default async function ClipCampaignPage({
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ status?: string }>;
+  searchParams: Promise<{ status?: string; ubah?: string }>;
 }) {
-  await requireSession();
+  await requireClipAdmin();
   const cid = Number((await params).id);
   const d = await campaignDetail(cid);
   if (!d) notFound();
   const { campaign: c, subs, payouts, earnings } = d;
-  const wanted = (await searchParams).status;
+  const query = await searchParams;
+  const wanted = query.status;
   const filter = FILTERS.find((f) => f.key === wanted)?.key ?? (subs.some((s) => s.status === "pending") ? "pending" : "all");
   const shown = filter === "all" ? subs : subs.filter((s) => s.status === filter);
   const counts = Object.fromEntries(FILTERS.map((f) => [f.key, f.key === "all" ? subs.length : subs.filter((s) => s.status === f.key).length]));
@@ -47,7 +49,10 @@ export default async function ClipCampaignPage({
   const eligible = subs.filter((s) => s.status === "pending" && (earnings.get(s.id)?.value ?? 0) > 0).length;
   const clippers = clipperTotals(d);
   const paid = payouts.reduce((a, p) => a + p.amount, 0);
-  const { data: sows } = await db().from("yt_campaigns").select("id,name").order("created_at", { ascending: false });
+  const [{ data: sows }, videos] = await Promise.all([
+    db().from("yt_campaigns").select("id,name").order("created_at", { ascending: false }),
+    recentSourceVideos(),
+  ]);
   const names = new Map(clippers.map((r) => [r.clipper_id, r.name]));
   const cpm = views > 0 ? (d.used / views) * 1000 : null;
 
@@ -55,9 +60,18 @@ export default async function ClipCampaignPage({
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <Link href="/dashboard/clip" className="inline-flex items-center gap-1 text-sm text-ink-soft hover:text-ink"><IconChevronLeft /> Semua campaign</Link>
-          <div className="mt-2 text-sm text-faint">{c.brand}</div>
-          <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">{c.name}</h1>
+          <Link href="/clip/admin" className="inline-flex items-center gap-1 text-sm text-ink-soft hover:text-ink"><IconChevronLeft /> Semua campaign</Link>
+          <div className="mt-3 flex flex-wrap items-center gap-4">
+            <VideoThumb video={c.video} className="h-20 w-36" />
+            <div className="min-w-0">
+              <div className="text-sm text-faint">
+                {videoKind(c.video)}
+                {c.video && <> · <a href={`https://youtu.be/${c.video.id}`} target="_blank" rel="noreferrer" className="hover:underline">buka di YouTube ↗</a></>}
+                {c.brand && c.brand !== "Geromball" ? ` · sponsor ${c.brand}` : ""}
+              </div>
+              <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">{c.name}</h1>
+            </div>
+          </div>
           <p className="mt-2 text-ink-soft">
             {(Object.entries(c.rates) as [Platform, number][]).map(([p, r]) => `${PLATFORM_LABEL[p]} ${rupiah(r)}/1K`).join(" · ") || "Tarif belum diisi"}
             {` · min ${rupiah(c.min_payout)}`}
@@ -188,9 +202,9 @@ export default async function ClipCampaignPage({
       </Card>
 
       <Card title="Pengaturan campaign">
-        <details>
-          <summary className="cursor-pointer text-sm text-ink-soft hover:text-ink">Ubah budget, tarif, aturan, dan status</summary>
-          <div className="mt-5"><CampaignForm action={updateClipCampaign} campaign={c} sows={sows ?? []} submitLabel="Simpan campaign" /></div>
+        <details open={query.ubah === "1" || c.status === "draft"}>
+          <summary className="cursor-pointer text-sm text-ink-soft hover:text-ink">Ubah video, budget, tarif, aturan, dan status</summary>
+          <div className="mt-5"><CampaignForm action={updateClipCampaign} campaign={c} videos={videos} sows={sows ?? []} submitLabel="Simpan campaign" /></div>
         </details>
       </Card>
     </div>

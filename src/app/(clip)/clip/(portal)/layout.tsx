@@ -9,14 +9,14 @@ export default async function PortalLayout({ children }: Readonly<{ children: Re
     <div className="min-h-screen md:p-5">
       <div className="mx-auto max-w-[1100px] bg-frame p-4 md:rounded-[36px] md:p-6">
         <header className="flex flex-wrap items-center gap-3">
-          <Link href="/clipper" className="flex items-center gap-2.5 rounded-full bg-surface py-1.5 pl-1.5 pr-5">
+          <Link href="/clip" className="flex items-center gap-2.5 rounded-full bg-surface py-1.5 pl-1.5 pr-5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/icon.png" alt="" className="h-9 w-9 rounded-full bg-white object-contain p-0.5" />
             <span className="font-semibold tracking-tight">Clip Rewards</span>
           </Link>
           <nav className="flex gap-1 rounded-full bg-surface p-1.5 text-sm">
-            <Link href="/clipper" className={tab}>Campaign & klip</Link>
-            <Link href="/clipper/profil" className={tab}>Profil & pembayaran</Link>
+            <Link href="/clip" className={tab}>Campaign & klip</Link>
+            <Link href="/clip/profil" className={tab}>Profil & pembayaran</Link>
           </nav>
           <div className="ml-auto flex items-center gap-2 rounded-full bg-surface py-1.5 pl-4 pr-1.5 text-sm">
             <span className="max-w-40 truncate">{me.name}</span>

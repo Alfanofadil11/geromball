@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireClipper } from "@/lib/clip/auth";
-import { campaignDetail } from "@/lib/clip/data";
+import { campaignDetail, terms, videoKind } from "@/lib/clip/data";
 import { PLATFORM_LABEL, type Platform } from "@/lib/clip/links";
-import { rupiah } from "@/lib/clip/earnings";
+import { clipValue, rupiah } from "@/lib/clip/earnings";
 import { fmt } from "@/lib/dashboard/metrics";
 import BudgetBar from "@/components/clip/BudgetBar";
 import { Card } from "@/app/(dashboard)/dashboard/(app)/ui";
-import { SubmitClipForm } from "../../../AuthForms";
+import { SubmitClipForm } from "../../../Forms";
 
 export const metadata: Metadata = { title: "Campaign" };
 export const dynamic = "force-dynamic";
@@ -25,14 +25,15 @@ export default async function ClipperCampaign({ params }: { params: Promise<{ id
     c.end_date && c.end_date < today ? "Campaign ini sudah berakhir." :
     d.left <= 0 ? "Budget campaign ini sudah habis." : undefined;
   const rules = (c.rules ?? "").split("\n").map((r) => r.trim()).filter(Boolean);
-  const exampleRate = Object.values(c.rates)[0];
+  const firstPlatform = (Object.keys(c.rates) as Platform[])[0];
+  const example = firstPlatform ? clipValue(terms(c), firstPlatform, 50_000).value : null;
 
   return (
     <div className="space-y-6">
       <div>
-        <Link href="/clipper" className="text-sm text-ink-soft hover:text-ink">← Semua campaign</Link>
-        <div className="mt-2 text-sm text-faint">{c.brand}</div>
-        <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">{c.name}</h1>
+        <Link href="/clip" className="text-sm text-ink-soft hover:text-ink">← Semua campaign</Link>
+        <div className="mt-2 text-sm text-faint">{videoKind(c.video)}{c.brand && c.brand !== "Geromball" ? ` · sponsor ${c.brand}` : ""}</div>
+        <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">{c.name}</h1>
         {(c.start_date || c.end_date) && <p className="mt-2 text-ink-soft">{c.start_date ? fmt.d(c.start_date) : "…"} – {c.end_date ? fmt.d(c.end_date) : "selesai"}</p>}
       </div>
 
@@ -50,10 +51,25 @@ export default async function ClipperCampaign({ params }: { params: Promise<{ id
           </div>
           <div className="mt-3 text-xs opacity-80">
             Minimum {rupiah(c.min_payout)} per klip{c.max_payout ? `, maksimum ${rupiah(c.max_payout)}` : ""}. Views dihitung sampai {c.lock_days} hari setelah posting.
-            {exampleRate ? ` Contoh: 50.000 views = ${rupiah(Math.floor(50 * exampleRate))}.` : ""}
+            {example !== null && firstPlatform ? ` Contoh: 50.000 views di ${PLATFORM_LABEL[firstPlatform]} = ${rupiah(example)}.` : ""}
           </div>
         </div>
       </div>
+
+      {c.video && (
+        <Card title="Video sumber" subtitle="Potong klipmu dari video ini. Klip dari video lain akan ditolak.">
+          <div className="aspect-video overflow-hidden rounded-2xl bg-subtle">
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${c.video.id}`}
+              title={c.video.title}
+              className="h-full w-full"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            />
+          </div>
+          <a href={`https://youtu.be/${c.video.id}`} target="_blank" rel="noreferrer" className="mt-3 inline-flex rounded-full bg-subtle px-4 py-2 text-sm hover:text-ink">Buka di YouTube ↗</a>
+        </Card>
+      )}
 
       {(c.brief || rules.length > 0) && (
         <Card title="Brief & aturan">

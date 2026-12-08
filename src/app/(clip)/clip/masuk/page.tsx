@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { currentClipper } from "@/lib/clip/auth";
-import { SignInForm } from "../AuthForms";
+import { SignInForm } from "../Forms";
 
 export const metadata: Metadata = { title: "Masuk clipper" };
 
 export default async function ClipperSignIn() {
-  if (await currentClipper()) redirect("/clipper");
+  if (await currentClipper()) redirect("/clip");
   return (
     <div className="flex min-h-screen items-center justify-center bg-canvas px-4">
       <div className="w-full max-w-sm rounded-[32px] bg-surface p-8">
@@ -17,7 +17,7 @@ export default async function ClipperSignIn() {
         <p className="mt-1 text-sm text-faint">Masuk untuk submit klip dan melihat penghasilanmu.</p>
         <SignInForm />
         <p className="mt-5 text-center text-sm text-ink-soft">
-          Belum punya akun? <Link href="/clipper/daftar" className="font-medium text-ink underline">Daftar</Link>
+          Belum punya akun? <Link href="/clip/daftar" className="font-medium text-ink underline">Daftar</Link>
         </p>
       </div>
     </div>

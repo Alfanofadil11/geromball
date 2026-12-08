@@ -2,12 +2,23 @@
 
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { requireSession } from "@/lib/dashboard/auth";
+import { adminPasswordMatches, clearAdminSession, requireClipAdmin, setAdminSession } from "@/lib/clip/admin-auth";
 import { db } from "@/lib/dashboard/db";
 import { campaignDetail } from "@/lib/clip/data";
 import { PLATFORMS } from "@/lib/clip/links";
 
-// Admin side of Clip Rewards. Every function checks the dashboard session first.
+// Admin side of Clip Rewards. Every function checks the Clip Rewards admin session first.
+
+export async function adminLogin(_: string | null, form: FormData): Promise<string | null> {
+  if (!adminPasswordMatches(String(form.get("password") ?? ""))) return "Password salah.";
+  await setAdminSession();
+  redirect("/clip/admin");
+}
+
+export async function adminLogout() {
+  await clearAdminSession();
+  redirect("/clip/admin/masuk");
+}
 
 function text(form: FormData, name: string): string | null {
   return String(form.get(name) ?? "").trim() || null;
@@ -26,14 +37,22 @@ function id(form: FormData, name = "id"): number {
 }
 
 function done() {
-  revalidatePath("/dashboard/clip", "layout");
-  revalidatePath("/clipper", "layout");
+  revalidatePath("/clip/admin", "layout");
+  revalidatePath("/clip", "layout");
 }
 
-function campaignFields(form: FormData) {
+async function videoTitle(videoId: string | null): Promise<string | null> {
+  if (!videoId) return null;
+  const { data } = await db().from("yt_videos").select("title").eq("id", videoId).maybeSingle();
+  return data?.title ?? null;
+}
+
+async function campaignFields(form: FormData) {
+  const source = text(form, "source_video_id");
   return {
-    brand: text(form, "brand") ?? "",
-    name: text(form, "name") ?? `${text(form, "brand")} Clip Campaign`,
+    source_video_id: source,
+    brand: text(form, "brand") ?? "Geromball",
+    name: text(form, "name") ?? (await videoTitle(source)) ?? "Clip campaign",
     yt_campaign_id: text(form, "yt_campaign_id") ? Number(form.get("yt_campaign_id")) : null,
     brief: text(form, "brief"),
     rules: text(form, "rules"),
@@ -62,20 +81,60 @@ async function saveRates(campaignId: number, form: FormData) {
 }
 
 export async function createClipCampaign(form: FormData) {
-  await requireSession();
-  const fields = campaignFields(form);
-  if (!fields.brand) return;
+  await requireClipAdmin();
+  const fields = await campaignFields(form);
+  if (!fields.source_video_id) return;
   const { data, error } = await db().from("clip_campaigns").insert(fields).select("id").single();
   if (error) throw error;
   await saveRates(data.id, form);
   done();
-  redirect(`/dashboard/clip/${data.id}`);
+  redirect(`/clip/admin/campaign/${data.id}`);
+}
+
+/**
+ * One click from a new YouTube video: a draft campaign named after the video, with the budget and
+ * rates of the most recent campaign as a starting point. The admin then checks and activates it.
+ */
+export async function createFromVideo(form: FormData) {
+  await requireClipAdmin();
+  const videoId = text(form, "video_id");
+  const title = await videoTitle(videoId);
+  if (!videoId || !title) return;
+  const { data: last } = await db()
+    .from("clip_campaigns")
+    .select("budget,min_payout,max_payout,lock_days,rules,clip_campaign_rates(platform,rate_per_1k)")
+    .order("created_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  const { data, error } = await db()
+    .from("clip_campaigns")
+    .insert({
+      source_video_id: videoId,
+      brand: "Geromball",
+      name: title,
+      budget: last?.budget ?? 0,
+      min_payout: last?.min_payout ?? 0,
+      max_payout: last?.max_payout ?? null,
+      lock_days: last?.lock_days ?? 14,
+      rules: last?.rules ?? null,
+      status: "draft",
+    })
+    .select("id")
+    .single();
+  if (error) throw error;
+  const rates = (last?.clip_campaign_rates ?? []) as { platform: string; rate_per_1k: number }[];
+  if (rates.length) {
+    const { error: e } = await db().from("clip_campaign_rates").insert(rates.map((r) => ({ ...r, campaign_id: data.id })));
+    if (e) throw e;
+  }
+  done();
+  redirect(`/clip/admin/campaign/${data.id}?ubah=1`);
 }
 
 export async function updateClipCampaign(form: FormData) {
-  await requireSession();
+  await requireClipAdmin();
   const cid = id(form);
-  const fields = campaignFields(form);
+  const fields = await campaignFields(form);
   const { error } = await db().from("clip_campaigns").update(fields).eq("id", cid);
   if (error) throw error;
   await saveRates(cid, form);
@@ -84,7 +143,7 @@ export async function updateClipCampaign(form: FormData) {
 
 /** Approve or reject one clip. */
 export async function reviewClip(form: FormData) {
-  await requireSession();
+  await requireClipAdmin();
   const decision = text(form, "decision");
   if (decision !== "approved" && decision !== "rejected" && decision !== "pending") return;
   const { error } = await db()
@@ -97,7 +156,7 @@ export async function reviewClip(form: FormData) {
 
 /** Approve every waiting clip whose views already reach the campaign minimum. */
 export async function approveEligible(form: FormData) {
-  await requireSession();
+  await requireClipAdmin();
   const d = await campaignDetail(id(form, "campaign_id"));
   if (!d) return;
   const ids = d.subs.filter((s) => s.status === "pending" && (d.earnings.get(s.id)?.value ?? 0) > 0).map((s) => s.id);
@@ -109,7 +168,7 @@ export async function approveEligible(form: FormData) {
 
 /** Views typed in by an admin (Instagram, X, or a correction). Recorded as a manual snapshot. */
 export async function setClipViews(form: FormData) {
-  await requireSession();
+  await requireClipAdmin();
   const sid = id(form);
   const views = num(form, "views");
   if (views === null) return;
@@ -124,14 +183,14 @@ export async function setClipViews(form: FormData) {
 }
 
 export async function removeClip(form: FormData) {
-  await requireSession();
+  await requireClipAdmin();
   const { error } = await db().from("clip_submissions").delete().eq("id", id(form));
   if (error) throw error;
   done();
 }
 
 export async function addPayout(form: FormData) {
-  await requireSession();
+  await requireClipAdmin();
   const amount = num(form, "amount");
   if (!amount) return;
   const { error } = await db().from("clip_payouts").insert({
@@ -146,14 +205,14 @@ export async function addPayout(form: FormData) {
 }
 
 export async function removePayout(form: FormData) {
-  await requireSession();
+  await requireClipAdmin();
   const { error } = await db().from("clip_payouts").delete().eq("id", id(form));
   if (error) throw error;
   done();
 }
 
 export async function updateClipper(form: FormData) {
-  await requireSession();
+  await requireClipAdmin();
   const kind = text(form, "kind");
   const status = text(form, "status");
   const { error } = await db()

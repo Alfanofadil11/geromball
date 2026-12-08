@@ -1,7 +1,8 @@
-import type { ClipCampaign } from "@/lib/clip/data";
+import { videoKind, type ClipCampaign, type SourceVideo } from "@/lib/clip/data";
 import { PLATFORMS, PLATFORM_LABEL } from "@/lib/clip/links";
-import SubmitButton from "../SubmitButton";
-import { btnPrimary, input } from "../ui";
+import { fmt } from "@/lib/dashboard/metrics";
+import SubmitButton from "@/app/(dashboard)/dashboard/(app)/SubmitButton";
+import { btnPrimary, input } from "@/app/(dashboard)/dashboard/(app)/ui";
 
 const label = "text-xs text-faint";
 const field = `${input} mt-1 w-full`;
@@ -14,20 +15,33 @@ function rp(x: number | null | undefined): string {
 export default function CampaignForm({
   action,
   campaign,
+  videos,
   sows,
   submitLabel,
 }: {
   action: (form: FormData) => Promise<void>;
   campaign?: ClipCampaign;
+  videos: SourceVideo[];
   sows: { id: number; name: string }[];
   submitLabel: string;
 }) {
   const c = campaign;
+  // keep the campaign's own video in the list even when it is older than the recent window
+  const options = c?.video && !videos.some((v) => v.id === c.video!.id) ? [c.video, ...videos] : videos;
   return (
     <form action={action} className="grid gap-3 md:grid-cols-2">
       {c && <input type="hidden" name="id" value={c.id} />}
-      <label className={label}>Brand<input name="brand" required defaultValue={c?.brand} placeholder="Rexona" className={field} /></label>
-      <label className={label}>Nama campaign<input name="name" defaultValue={c?.name} placeholder="Rexona Clip Desember" className={field} /></label>
+      <label className={`${label} md:col-span-2`}>
+        Video sumber (YouTube Geromball)
+        <select name="source_video_id" required defaultValue={c?.source_video_id ?? ""} className={field}>
+          <option value="" disabled>Pilih video atau live reaction…</option>
+          {options.map((v) => (
+            <option key={v.id} value={v.id}>{fmt.d(v.published_at)} · {videoKind(v)} · {v.title.slice(0, 90)}</option>
+          ))}
+        </select>
+      </label>
+      <label className={label}>Nama campaign (kosongkan = judul video)<input name="name" defaultValue={c?.name} className={field} /></label>
+      <label className={label}>Sponsor / brand (opsional)<input name="brand" defaultValue={c?.brand ?? "Geromball"} placeholder="Geromball" className={field} /></label>
       <label className={label}>Budget untuk clipper (Rp)<input name="budget" required inputMode="numeric" defaultValue={rp(c?.budget)} placeholder="10.000.000" className={field} /></label>
       <label className={label}>Nilai paket dari brand (Rp, opsional, untuk margin)<input name="brand_value" inputMode="numeric" defaultValue={rp(c?.brand_value)} placeholder="25.000.000" className={field} /></label>
 

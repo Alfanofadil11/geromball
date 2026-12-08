@@ -12,8 +12,27 @@ export const STATUS_LABEL: Record<CampaignStatus, string> = {
   ended: "Selesai",
 };
 
+export interface SourceVideo {
+  id: string;
+  title: string;
+  thumbnail: string | null;
+  published_at: string;
+  is_live: boolean;
+  duration_s: number | null;
+  views: number;
+}
+
+export const VIDEO_COLUMNS = "id,title,thumbnail,published_at,is_live,duration_s,views";
+
+/** "Live reaction" for a live stream, otherwise "Video YouTube". */
+export function videoKind(v: Pick<SourceVideo, "is_live"> | null | undefined): string {
+  return v?.is_live ? "Live reaction" : "Video YouTube";
+}
+
 export interface ClipCampaign {
   id: number;
+  source_video_id: string | null;
+  video: SourceVideo | null;
   brand: string;
   name: string;
   yt_campaign_id: number | null;
@@ -61,18 +80,18 @@ export interface Payout {
 }
 
 const CAMPAIGN_COLUMNS =
-  "id,brand,name,yt_campaign_id,brief,rules,budget,brand_value,min_payout,max_payout,start_date,end_date,lock_days,status,created_at,clip_campaign_rates(platform,rate_per_1k)";
+  "id,source_video_id,video:yt_videos(id,title,thumbnail,published_at,is_live,duration_s,views),brand,name,yt_campaign_id,brief,rules,budget,brand_value,min_payout,max_payout,start_date,end_date,lock_days,status,created_at,clip_campaign_rates(platform,rate_per_1k)";
 
 const SUB_COLUMNS =
   "id,campaign_id,clipper_id,platform,url,account,posted_at,status,reject_reason,views,likes,comments,views_checked_at,views_error,locked,created_at";
 
-type RawCampaign = Omit<ClipCampaign, "rates"> & { clip_campaign_rates: { platform: Platform; rate_per_1k: number }[] };
+type RawCampaign = Omit<ClipCampaign, "rates" | "video"> & { video: SourceVideo | SourceVideo[] | null; clip_campaign_rates: { platform: Platform; rate_per_1k: number }[] };
 
 function toCampaign(r: RawCampaign): ClipCampaign {
-  const { clip_campaign_rates, ...rest } = r;
+  const { clip_campaign_rates, video, ...rest } = r;
   const rates: Partial<Record<Platform, number>> = {};
   for (const x of clip_campaign_rates ?? []) rates[x.platform] = Number(x.rate_per_1k);
-  return { ...rest, budget: Number(rest.budget), brand_value: rest.brand_value === null ? null : Number(rest.brand_value), min_payout: Number(rest.min_payout), max_payout: rest.max_payout === null ? null : Number(rest.max_payout), rates };
+  return { ...rest, video: Array.isArray(video) ? (video[0] ?? null) : video, budget: Number(rest.budget), brand_value: rest.brand_value === null ? null : Number(rest.brand_value), min_payout: Number(rest.min_payout), max_payout: rest.max_payout === null ? null : Number(rest.max_payout), rates };
 }
 
 function toSub(r: Submission): Submission {
@@ -213,4 +232,18 @@ export async function clipperOverview(clipperId: number) {
   const earned = subs.reduce((a, s) => a + (earnings.get(s.id)?.earned ?? 0), 0);
   const potential = subs.filter((s) => s.status === "pending").reduce((a, s) => a + (earnings.get(s.id)?.value ?? 0), 0);
   return { subs, earnings, campaigns, earned, paid, potential };
+}
+
+/** Regular uploads and live streams from the last 60 days: the videos a campaign can be built on. */
+export async function recentSourceVideos(days = 60): Promise<SourceVideo[]> {
+  const since = new Date(Date.now() - days * 86_400_000).toISOString();
+  const { data, error } = await db()
+    .from("yt_videos")
+    .select(VIDEO_COLUMNS)
+    .eq("is_short", false)
+    .gte("published_at", since)
+    .order("published_at", { ascending: false })
+    .limit(40);
+  if (error) throw error;
+  return (data ?? []) as SourceVideo[];
 }
