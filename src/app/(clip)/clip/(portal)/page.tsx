@@ -23,11 +23,12 @@ export default async function ClipperHome() {
   const me = await requireClipper();
   const [campaigns, mine] = await Promise.all([campaignSummaries(["active"]), clipperOverview(me.id)]);
   const owed = Math.max(0, mine.earned - mine.paid);
+  const monthYear = new Date().toLocaleDateString("id-ID", { month: "long", year: "numeric", timeZone: "Asia/Jakarta" });
 
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-4xl md:text-5xl">Halo, <em className="comet-text pr-1">{me.name.split(" ")[0]}</em></h1>
+        <h1 className="text-4xl md:text-5xl">Campaign <span className="hl">{monthYear}</span></h1>
         <p className="mt-2 text-ink-soft">Pilih campaign, potong klip dari video YouTube-nya, posting di akunmu, lalu submit link-nya. Kamu dibayar per 1.000 views setelah klip disetujui.</p>
       </div>
 
@@ -44,7 +45,7 @@ export default async function ClipperHome() {
         ) : (
           <div className="grid gap-4 md:grid-cols-2">
             {campaigns.map((s) => (
-              <Link key={s.campaign.id} href={`/clip/campaign/${s.campaign.id}`} className="flex flex-col gap-4 rounded-3xl border border-line p-5 transition-colors bg-white/50 hover:bg-white">
+              <Link key={s.campaign.id} href={`/clip/campaign/${s.campaign.id}`} className="flex flex-col gap-4 rounded-3xl border border-line p-5 transition-colors transition-colors hover:bg-subtle">
                 <div className="flex gap-3">
                   <VideoThumb video={s.campaign.video} className="h-20 w-36" />
                   <div className="min-w-0 flex-1">
@@ -54,7 +55,7 @@ export default async function ClipperHome() {
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {(Object.entries(s.campaign.rates) as [Platform, number][]).map(([p, r]) => (
-                    <span key={p} className="rounded-full bg-gradient-to-r from-[#fbe3f8] to-[#e3e5fe] px-2.5 py-1 text-xs font-medium text-ink">{PLATFORM_LABEL[p]} {rupiah(r)} / 1K views</span>
+                    <span key={p} className="rate-pill rounded-full px-2.5 py-1 text-xs font-medium">{PLATFORM_LABEL[p]} {rupiah(r)} / 1K views</span>
                   ))}
                 </div>
                 <BudgetBar budget={s.campaign.budget} used={s.used} />

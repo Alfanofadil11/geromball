@@ -15,7 +15,7 @@ export default async function ClipperProfile() {
   const accounts = await clipperAccounts(me.id);
   return (
     <div className="space-y-6">
-      <h1 className="text-4xl md:text-5xl">Profil & <em>pembayaran</em></h1>
+      <h1 className="text-4xl md:text-5xl">Profil & <span className="hl">pembayaran</span></h1>
 
       <Card
         title="Akun media sosial"
@@ -23,7 +23,7 @@ export default async function ClipperProfile() {
       >
         <div id="akun" className="space-y-3">
           {accounts.map((a) => (
-            <div key={a.id} className="flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-white/60 px-4 py-3">
+            <div key={a.id} className="flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-subtle px-4 py-3">
               <div className="min-w-0 flex-1">
                 <div className="font-medium">
                   <span className="text-faint">{PLATFORM_LABEL[a.platform]}</span> @{a.handle}

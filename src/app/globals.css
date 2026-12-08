@@ -476,79 +476,230 @@ body {
   background-image: repeating-linear-gradient(-45deg, var(--d-hatch) 0 2px, transparent 2px 7px);
 }
 
-/* ---- Clip Rewards (/clip): COMET look. Pastel light, glassy cards, serif italic headlines ----
-   Palette: Light #F0EFF0, Purple #E5A1E7, Cream #F9E8B5, Peach #F4B79A, Blue #8C92F8, Dark #1A1A1A */
-.dash.comet,
-.dash.comet[data-theme="dark"] {
-  --c-light: #f0eff0;
-  --c-purple: #e5a1e7;
-  --c-cream: #f9e8b5;
-  --c-peach: #f4b79a;
-  --c-blue: #8c92f8;
-  --c-dark: #1a1a1a;
-  --d-canvas: #f0eff0;
-  --d-frame: rgba(255, 255, 255, 0.5);
-  --d-surface: rgba(255, 255, 255, 0.88);
-  --d-subtle: #f7f1f8;
-  --d-line: #ebe2ec;
-  --d-ink: #1a1a1a;
-  --d-ink-soft: #4b4650;
-  --d-faint: #8a8390;
-  --d-invert: #1a1a1a;
+/* ---- Clip Rewards (/clip): two looks to compare, picked by the gb_clip_theme cookie ----
+   Shared markup, themed through the --d-* tokens plus the few rules below.
+   .clip-unslop    Version 1, after unslop by Damir Sokolovsky (@heydamir, CC BY 4.0):
+                   graphite ramp, one pitch-lime accent, Geist + Geist Mono figures, no pills, no italics.
+   .clip-growgami  Version 2, the Growgami article style (StableJack x Growgami): white page, grey panels,
+                   Inter / Inter Tight, big light numbers, a highlighter under the key word, dark pill buttons. */
+
+.dash.clip-unslop,
+.dash.clip-unslop[data-theme] {
+  --clip-accent: #c5f04a;
+  --clip-on-accent: #141415;
+  --d-canvas: #141415;
+  --d-frame: #141415;
+  --d-surface: #19191b;
+  --d-subtle: #232325;
+  --d-line: rgba(237, 237, 237, 0.08);
+  --d-ink: #ededed;
+  --d-ink-soft: #a1a1a6;
+  --d-faint: #85858b;
+  --d-invert: #ededed;
+  --d-on-invert: #141415;
+  --d-good: #4cc38a;
+  --d-good-soft: rgba(76, 195, 138, 0.12);
+  --d-bad: #e5484d;
+  --d-bad-soft: rgba(229, 72, 77, 0.12);
+  --d-warn: #e2a336;
+  --d-hatch: #4a4a4e;
+  --d-bar-muted: #3a3a3d;
+  color-scheme: dark;
+}
+.dash.clip-growgami,
+.dash.clip-growgami[data-theme] {
+  --clip-accent: #12804a;
+  --clip-on-accent: #ffffff;
+  --clip-hl: rgba(52, 199, 112, 0.34);
+  --d-canvas: #ffffff;
+  --d-frame: #ffffff;
+  --d-surface: #f5f5f7;
+  --d-subtle: #ffffff;
+  --d-line: rgba(0, 0, 0, 0.08);
+  --d-ink: #1d1d1f;
+  --d-ink-soft: #424245;
+  --d-faint: #6e6e73;
+  --d-invert: #1d1d1f;
   --d-on-invert: #ffffff;
-  --d-good: #3f8f5e;
-  --d-good-soft: #e3f4e8;
-  --d-bad: #d4486a;
-  --d-bad-soft: #fbe6ec;
-  --d-warn: #c07a1a;
-  --d-hatch: #e5a1e7;
-  --d-bar-muted: #d0d3fc;
+  --d-good: #12804a;
+  --d-good-soft: #e3f4ea;
+  --d-bad: #d70015;
+  --d-bad-soft: #fdecee;
+  --d-warn: #b25000;
+  --d-hatch: #c7c7cc;
+  --d-bar-muted: #d2d2d7;
+  color-scheme: light;
 }
-.comet body {
-  background:
-    radial-gradient(48vw 42vw at 4% 0%, rgba(229, 161, 231, 0.45), transparent 70%),
-    radial-gradient(42vw 38vw at 100% 12%, rgba(140, 146, 248, 0.32), transparent 70%),
-    radial-gradient(46vw 40vw at 92% 100%, rgba(244, 183, 154, 0.45), transparent 70%),
-    radial-gradient(40vw 36vw at 10% 96%, rgba(249, 232, 181, 0.55), transparent 70%),
-    var(--c-light);
-  background-attachment: fixed;
+
+/* the accent: budget fill, the earnings figure, the primary rate */
+.fill-accent {
+  background: var(--clip-accent);
 }
-.comet ::selection {
-  background: rgba(229, 161, 231, 0.45);
+.text-accent {
+  color: var(--clip-accent);
 }
-.comet h1,
-.comet .serif {
-  font-family: var(--font-garamond), 'EB Garamond', Georgia, serif;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+
+/* -- Version 1: unslop -- */
+.clip-unslop body {
+  font-family: var(--font-geist), "Geist", Inter, Arial, sans-serif;
+  font-size: 15px;
 }
-.comet h1 em,
-.comet .serif em {
-  font-style: italic;
+.clip-unslop ::selection {
+  background: rgba(197, 240, 74, 0.25);
 }
-/* frosted panels: the big frame and every card sit on the gradient like the COMET mockups */
-.comet .bg-frame,
-.comet section.bg-surface {
-  -webkit-backdrop-filter: blur(18px);
-  backdrop-filter: blur(18px);
+.clip-unslop h1 {
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
 }
-.comet .bg-frame {
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 30px 80px -40px rgba(140, 146, 248, 0.35);
+.clip-unslop h2 {
+  font-weight: 500;
+  letter-spacing: 0;
 }
-/* the comet gradient: purple to peach, for filled bars, accents and the brand mark */
-.comet-gradient {
-  background-image: linear-gradient(90deg, #e5a1e7 0%, #c79bf0 35%, #8c92f8 65%, #f4b79a 100%);
+.clip-unslop .hl {
+  color: var(--d-faint);
 }
-.comet-text {
-  background-image: linear-gradient(90deg, #d27fd5, #8c92f8 60%, #e89a76);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+.clip-unslop .clip-brand {
+  font-weight: 500;
+  font-size: 16px;
 }
-/* dark accent card with a soft comet glow, like the "cuan" card in the COMET mockups */
-.comet-dark {
-  background:
-    radial-gradient(120% 90% at 100% 0%, rgba(229, 161, 231, 0.28), transparent 60%),
-    radial-gradient(90% 80% at 0% 100%, rgba(140, 146, 248, 0.22), transparent 60%),
-    #1a1a1a;
+/* signature: views, rupiah and dates read like a scoreboard, in mono */
+.clip-unslop .tabular-nums,
+.clip-unslop .mono {
+  font-family: var(--font-geist-mono), "Geist Mono", ui-monospace, monospace;
+  letter-spacing: 0;
+}
+.clip-unslop .text-3xl.tabular-nums,
+.clip-unslop .text-2xl.tabular-nums {
+  font-family: var(--font-geist), "Geist", sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+/* radius by size, not pills everywhere: panels 16, cards 12, controls 10, tags 6 */
+.clip-unslop .rounded-\[36px\] {
+  border-radius: 0;
+}
+.clip-unslop .rounded-\[32px\],
+.clip-unslop .rounded-\[28px\],
+.clip-unslop .rounded-3xl {
+  border-radius: 16px;
+}
+.clip-unslop .rounded-2xl {
+  border-radius: 12px;
+}
+.clip-unslop button.rounded-full,
+.clip-unslop a.rounded-full,
+.clip-unslop input.rounded-full,
+.clip-unslop select.rounded-full,
+.clip-unslop nav.rounded-full,
+.clip-unslop div.rounded-full:not([role="progressbar"]) {
+  border-radius: 10px;
+}
+.clip-unslop nav.rounded-full a {
+  border-radius: 8px;
+}
+.clip-unslop span.rounded-full:not(.h-2):not(.w-2) {
+  border-radius: 6px;
+}
+.clip-unslop section.bg-surface,
+.clip-unslop .bg-surface.rounded-3xl {
+  box-shadow: inset 0 0 0 1px var(--d-line);
+}
+.clip-unslop button.bg-invert {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.clip-unslop .card-accent {
+  background: var(--d-surface);
+  box-shadow: inset 0 0 0 1px var(--d-line);
+}
+.clip-unslop .rate-pill {
+  background: var(--d-subtle);
+  color: var(--d-ink);
+}
+.clip-unslop .clip-shell {
+  border-bottom: 0;
+}
+
+/* -- Version 2: Growgami article -- */
+.clip-growgami body {
+  font-family: var(--font-inter), Inter, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  letter-spacing: -0.011em;
+}
+.clip-growgami ::selection {
+  background: var(--clip-hl);
+}
+.clip-growgami h1,
+.clip-growgami h2 {
+  font-family: var(--font-inter-tight), "Inter Tight", Inter, sans-serif;
+  font-weight: 600;
+  text-wrap: balance;
+}
+.clip-growgami h1 {
+  letter-spacing: -0.04em;
+  line-height: 1.04;
+}
+.clip-growgami h2 {
+  letter-spacing: -0.02em;
+}
+/* the highlighter under the key word, as under the client name in the Growgami articles */
+.clip-growgami .hl {
+  background-image: linear-gradient(transparent 62%, var(--clip-hl) 62%, var(--clip-hl) 92%, transparent 92%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: 0 0.06em;
+}
+.clip-growgami .clip-brand {
+  font-family: var(--font-inter-tight), "Inter Tight", sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-size: 17px;
+}
+/* big light figures, like the stats row of the article cover */
+.clip-growgami .text-3xl.tabular-nums,
+.clip-growgami .text-2xl.tabular-nums {
+  font-family: var(--font-inter-tight), "Inter Tight", sans-serif;
+  font-weight: 300;
+  letter-spacing: -0.045em;
+}
+.clip-growgami .text-3xl.tabular-nums {
+  font-size: 2.5rem;
+}
+.clip-growgami .rounded-\[36px\] {
+  border-radius: 0;
+}
+.clip-growgami .rounded-\[32px\],
+.clip-growgami .rounded-\[28px\],
+.clip-growgami .rounded-3xl {
+  border-radius: 20px;
+}
+.clip-growgami .card-accent {
+  background: var(--d-surface);
+}
+.clip-growgami .rate-pill {
+  background: #ffffff;
+  color: var(--d-ink);
+}
+.clip-growgami .clip-shell {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  margin: -1rem -1rem 0;
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.8);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--d-line);
+}
+@media (min-width: 768px) {
+  .clip-growgami .clip-shell {
+    margin: -1.5rem -1.5rem 0;
+    padding: 0.75rem 1.5rem;
+  }
+}
+.clip-growgami .clip-shell .bg-surface {
+  background: transparent;
+}
+.clip-growgami .clip-shell nav a:hover {
+  background: var(--d-surface);
 }

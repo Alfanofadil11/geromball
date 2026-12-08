@@ -1,17 +1,16 @@
 import type { Metadata } from "next";
-import { EB_Garamond } from "next/font/google";
+import { Geist, Geist_Mono, Inter, Inter_Tight } from "next/font/google";
 import "../globals.css";
+import { clipTheme } from "./theme";
+import ThemeSwitch from "./ThemeSwitch";
 
 // Geromball Clip Rewards: its own root layout, apart from the public site and the internal dashboard.
-// It reuses the dashboard's component tokens (the `dash` class) but repaints them with the COMET look
-// (the `comet` class in globals.css): pastel gradient canvas, frosted cards, serif italic headlines.
-const garamond = EB_Garamond({
-  subsets: ["latin"],
-  weight: ["500", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-garamond",
-  display: "swap",
-});
+// It reuses the dashboard's component tokens (the `dash` class) and paints them in one of two looks,
+// picked by a cookie: clip-unslop (version 1) or clip-growgami (version 2). See globals.css.
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
+const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const interTight = Inter_Tight({ subsets: ["latin"], variable: "--font-inter-tight", display: "swap" });
 
 export const metadata: Metadata = {
   title: { default: "Geromball Clip Rewards", template: "%s · Geromball Clip Rewards" },
@@ -19,10 +18,15 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default function ClipRootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function ClipRootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const theme = await clipTheme();
+  const fonts = `${geist.variable} ${geistMono.variable} ${inter.variable} ${interTight.variable}`;
   return (
-    <html lang="id" className={`dash comet h-full antialiased ${garamond.variable}`} data-theme="light">
-      <body className="min-h-full">{children}</body>
+    <html lang="id" className={`dash clip-${theme} h-full antialiased ${fonts}`} data-theme={theme === "unslop" ? "dark" : "light"}>
+      <body className="min-h-full pb-16">
+        {children}
+        <ThemeSwitch current={theme} />
+      </body>
     </html>
   );
 }

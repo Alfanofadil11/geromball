@@ -24,27 +24,27 @@ export default function BudgetBar({
   return (
     <div className={className}>
       <div className="flex items-baseline justify-between gap-3 text-sm">
-        <span className="font-semibold tabular-nums">
-          {Math.round(usedPct)}% <span className="font-normal text-faint">budget terpakai</span>
+        <span className="font-medium">
+          <span className="tabular-nums">{Math.round(usedPct)}%</span> <span className="font-normal text-faint">budget terpakai</span>
         </span>
         <span className="text-xs text-faint tabular-nums">
           {detailed ? `${rupiah(used)} / ${rupiah(budget)}` : `${rupiahShort(used)} / ${rupiahShort(budget)}`}
         </span>
       </div>
       <div
-        className="mt-2 flex h-3 overflow-hidden rounded-full bg-white ring-1 ring-line"
+        className="mt-2 flex h-2.5 overflow-hidden rounded-full bg-subtle ring-1 ring-line"
         role="progressbar"
         aria-label="Budget terpakai"
         aria-valuenow={Math.round(usedPct)}
         aria-valuemin={0}
         aria-valuemax={100}
       >
-        <div className={`h-full rounded-full ${full ? "bg-bad" : "comet-gradient"}`} style={{ width: `${usedPct}%` }} />
+        <div className={`h-full ${full ? "bg-bad" : "fill-accent"}`} style={{ width: `${usedPct}%` }} />
         {pendingPct > 0 && <div className="hatch h-full opacity-70" style={{ width: `${pendingPct}%` }} title="Klip menunggu review" />}
       </div>
       {detailed && (
         <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-faint">
-          <span className="flex items-center gap-1.5"><span className={`h-2 w-2 rounded-full ${full ? "bg-bad" : "comet-gradient"}`} /> Terpakai {rupiah(used)}</span>
+          <span className="flex items-center gap-1.5"><span className={`h-2 w-2 rounded-full ${full ? "bg-bad" : "fill-accent"}`} /> Terpakai {rupiah(used)}</span>
           {pending > 0 && <span className="flex items-center gap-1.5"><span className="hatch h-2 w-2 rounded-full" /> Menunggu review {rupiah(pending)}</span>}
           <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-subtle ring-1 ring-line" /> Sisa {rupiah(left)}</span>
         </div>

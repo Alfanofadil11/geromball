@@ -34,7 +34,7 @@ export default async function AdminClippers() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-4xl md:text-5xl"><em>Clipper</em></h1>
+        <h1 className="text-4xl md:text-5xl">Clipper <span className="hl">terdaftar</span></h1>
         <p className="mt-2 text-ink-soft">Clipper mendaftar sendiri di /clip/daftar. Tandai akun farm Geromball sebagai Internal, dan blokir akun yang curang.</p>
       </div>
       <Card title={`${list.length} terdaftar`}>

@@ -45,11 +45,11 @@ export default async function ClipperCampaign({ params }: { params: Promise<{ id
           <div className="text-sm text-ink-soft">Budget campaign</div>
           <BudgetBar budget={c.budget} used={d.used} detailed className="mt-3" />
         </section>
-        <div className="comet-dark rounded-3xl p-5 text-white">
-          <div className="serif text-xl"><em>Bayaran</em> per 1.000 views</div>
+        <div className="card-accent rounded-3xl p-5">
+          <div className="text-sm text-ink-soft">Bayaran per 1.000 views</div>
           <div className="mt-2 space-y-1">
             {(Object.entries(c.rates) as [Platform, number][]).map(([p, r]) => (
-              <div key={p} className="flex justify-between text-lg font-semibold tabular-nums"><span>{PLATFORM_LABEL[p]}</span><span className="text-[#f2c4f3]">{rupiah(r)}</span></div>
+              <div key={p} className="flex justify-between text-lg font-semibold tabular-nums"><span>{PLATFORM_LABEL[p]}</span><span>{rupiah(r)}</span></div>
             ))}
           </div>
           <div className="mt-3 text-xs opacity-80">
