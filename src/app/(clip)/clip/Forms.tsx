@@ -1,7 +1,8 @@
 "use client";
 
 import { useActionState } from "react";
-import { saveProfile, signIn, signUp, submitClip } from "./actions";
+import { addAccount, saveProfile, signIn, signUp, submitClip } from "./actions";
+import { PLATFORM_LABEL, type Platform } from "@/lib/clip/links";
 
 const field = "mt-1.5 w-full rounded-full border border-line bg-subtle px-4 py-2.5 text-ink outline-none focus:border-ink/40";
 const button = "w-full rounded-full bg-invert px-3 py-2.5 font-medium text-on-invert disabled:opacity-50";
@@ -32,7 +33,16 @@ export function SignUpForm() {
   );
 }
 
-export function SubmitClipForm({ campaignId, disabled }: { campaignId: number; disabled?: string }) {
+export function SubmitClipForm({
+  campaignId,
+  disabled,
+  accounts = [],
+}: {
+  campaignId: number;
+  disabled?: string;
+  /** verified accounts whose links do not name the poster (Instagram, YouTube): the clipper picks one */
+  accounts?: { id: number; platform: Platform; handle: string }[];
+}) {
   const [result, action, pending] = useActionState(submitClip, null);
   return (
     <form action={action} key={result?.ok ? result.at : "form"} className="space-y-2">
@@ -46,6 +56,14 @@ export function SubmitClipForm({ campaignId, disabled }: { campaignId: number; d
           aria-label="Link klip"
           className="min-w-0 flex-1 rounded-full border border-line bg-subtle px-4 py-2.5 text-sm text-ink outline-none focus:border-ink/40 disabled:opacity-50"
         />
+        {accounts.length > 0 && (
+          <select name="account_id" aria-label="Akun yang memposting" disabled={!!disabled} className="rounded-full border border-line bg-subtle px-4 py-2.5 text-sm text-ink outline-none">
+            <option value="">Akun: otomatis</option>
+            {accounts.map((a) => (
+              <option key={a.id} value={a.id}>{PLATFORM_LABEL[a.platform]} @{a.handle}</option>
+            ))}
+          </select>
+        )}
         <button disabled={pending || !!disabled} className="rounded-full bg-invert px-5 py-2.5 text-sm font-medium text-on-invert disabled:opacity-50">
           {pending ? "Mengirim…" : "Submit klip"}
         </button>
@@ -82,6 +100,23 @@ export function ProfileForm({ defaults }: { defaults: { name: string; phone: str
         <button disabled={pending} className="rounded-full bg-invert px-5 py-2.5 text-sm font-medium text-on-invert disabled:opacity-50">{pending ? "Menyimpan…" : "Simpan"}</button>
         {msg && <span className={`text-sm ${msg === "Tersimpan." ? "text-good" : "text-bad"}`}>{msg}</span>}
       </div>
+    </form>
+  );
+}
+
+export function AddAccountForm() {
+  const [error, action, pending] = useActionState(addAccount, null);
+  return (
+    <form action={action} className="space-y-2">
+      <div className="flex flex-col gap-2 sm:flex-row">
+        <select name="platform" aria-label="Platform" defaultValue="tiktok" className="rounded-full border border-line bg-subtle px-4 py-2.5 text-sm text-ink outline-none">
+          <option value="tiktok">TikTok</option>
+          <option value="instagram">Instagram</option>
+        </select>
+        <input name="handle" required placeholder="@namaakun" aria-label="Username" className="min-w-0 flex-1 rounded-full border border-line bg-subtle px-4 py-2.5 text-sm text-ink outline-none focus:border-ink/40" />
+        <button disabled={pending} className="rounded-full bg-invert px-5 py-2.5 text-sm font-medium text-on-invert disabled:opacity-50">{pending ? "Menambah…" : "Tambah akun"}</button>
+      </div>
+      {error && <p className="text-sm text-bad">{error}</p>}
     </form>
   );
 }

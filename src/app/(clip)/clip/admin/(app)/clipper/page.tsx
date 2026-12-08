@@ -5,17 +5,22 @@ import { db } from "@/lib/dashboard/db";
 import { fmt } from "@/lib/dashboard/metrics";
 import SubmitButton from "@/app/(dashboard)/dashboard/(app)/SubmitButton";
 import { Card, TableFrame, btnGhost, td, tdR, th, thR, theadRow, tr } from "@/app/(dashboard)/dashboard/(app)/ui";
-import { updateClipper } from "../../actions";
+import { updateClipper, verifyAccount } from "../../actions";
+import { allAccounts, type ClipAccount } from "@/lib/clip/data";
+import { PLATFORM_LABEL } from "@/lib/clip/links";
 
 export const metadata: Metadata = { title: "Clipper" };
 export const dynamic = "force-dynamic";
 
 export default async function AdminClippers() {
   await requireClipAdmin();
-  const [{ data: clippers, error }, { data: subs }] = await Promise.all([
+  const [{ data: clippers, error }, { data: subs }, accounts] = await Promise.all([
     db().from("clip_clippers").select(CLIPPER_COLUMNS).order("created_at", { ascending: false }),
     db().from("clip_submissions").select("clipper_id,views,status").neq("status", "rejected"),
+    allAccounts(),
   ]);
+  const accountsOf = new Map<number, ClipAccount[]>();
+  for (const a of accounts) accountsOf.set(a.clipper_id, [...(accountsOf.get(a.clipper_id) ?? []), a]);
   if (error) throw error;
   const perClipper = new Map<number, { clips: number; views: number }>();
   for (const s of subs ?? []) {
@@ -36,11 +41,12 @@ export default async function AdminClippers() {
         {list.length === 0 ? (
           <p className="text-sm text-faint">Belum ada clipper. Bagikan link /clip/daftar ke clipper.</p>
         ) : (
-          <TableFrame minWidth={860}>
+          <TableFrame minWidth={1040}>
             <thead>
               <tr className={theadRow}>
                 <th className={th}>Nama</th>
                 <th className={th}>Kontak</th>
+                <th className={th}>Akun sosial</th>
                 <th className={th}>Rekening / e-wallet</th>
                 <th className={thR}>Klip</th>
                 <th className={thR}>Views</th>
@@ -54,6 +60,25 @@ export default async function AdminClippers() {
                   <tr key={c.id} className={tr}>
                     <td className={td}><div className="font-medium">{c.name}</div><div className="text-xs text-faint">sejak {fmt.d(c.created_at)}</div></td>
                     <td className={td}><div>{c.email}</div><div className="text-xs text-faint">{c.phone ?? "–"}</div></td>
+                    <td className={td}>
+                      <div className="space-y-1">
+                        {(accountsOf.get(c.id) ?? []).map((a) => (
+                          <form key={a.id} action={verifyAccount} className="flex items-center gap-2 text-xs">
+                            <input type="hidden" name="id" value={a.id} />
+                            <input type="hidden" name="verify" value={a.verified_at ? "0" : "1"} />
+                            <span className={a.verified_at ? "text-good" : "text-faint"}>{a.verified_at ? "✓" : "○"}</span>
+                            <span>{PLATFORM_LABEL[a.platform]} @{a.handle}</span>
+                            <SubmitButton
+                              className="rounded-full px-2 py-0.5 text-faint underline hover:text-ink"
+                              title={a.verified_at ? `Diverifikasi ${a.verified_by === "admin" ? "admin" : "lewat bio"}. Klik untuk batalkan.` : `Kode ${a.code} belum terbaca di bio. Klik untuk verifikasi manual.`}
+                            >
+                              {a.verified_at ? "batalkan" : "verifikasi"}
+                            </SubmitButton>
+                          </form>
+                        ))}
+                        {!accountsOf.get(c.id)?.length && <span className="text-xs text-faint">Belum ada</span>}
+                      </div>
+                    </td>
                     <td className={td}>{c.payout_method ? `${c.payout_method} · ${c.payout_account ?? ""}` : <span className="text-faint">Belum diisi</span>}</td>
                     <td className={tdR}>{t?.clips ?? 0}</td>
                     <td className={tdR}>{fmt.n(t?.views ?? 0)}</td>

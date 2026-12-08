@@ -67,6 +67,10 @@ export interface Submission {
   views_error: string | null;
   locked: boolean;
   created_at: string;
+  video_id: string;
+  account_id: number | null;
+  /** TikTok only: whether the video's real poster matched the clipper's verified account */
+  owner_checked: "ok" | "mismatch" | null;
   clipper?: { name: string; kind: string } | null;
 }
 
@@ -83,7 +87,7 @@ const CAMPAIGN_COLUMNS =
   "id,source_video_id,video:yt_videos(id,title,thumbnail,published_at,is_live,duration_s,views),brand,name,yt_campaign_id,brief,rules,budget,brand_value,min_payout,max_payout,start_date,end_date,lock_days,status,created_at,clip_campaign_rates(platform,rate_per_1k)";
 
 const SUB_COLUMNS =
-  "id,campaign_id,clipper_id,platform,url,account,posted_at,status,reject_reason,views,likes,comments,views_checked_at,views_error,locked,created_at";
+  "id,campaign_id,clipper_id,platform,url,account,posted_at,status,reject_reason,views,likes,comments,views_checked_at,views_error,locked,created_at,video_id,account_id,owner_checked";
 
 type RawCampaign = Omit<ClipCampaign, "rates" | "video"> & { video: SourceVideo | SourceVideo[] | null; clip_campaign_rates: { platform: Platform; rate_per_1k: number }[] };
 
@@ -246,4 +250,29 @@ export async function recentSourceVideos(days = 60): Promise<SourceVideo[]> {
     .limit(40);
   if (error) throw error;
   return (data ?? []) as SourceVideo[];
+}
+
+/** A social account a clipper posts from; verified once its bio showed the code (or an admin confirmed it). */
+export interface ClipAccount {
+  id: number;
+  clipper_id: number;
+  platform: Platform;
+  handle: string;
+  code: string;
+  verified_at: string | null;
+  verified_by: "bio" | "admin" | null;
+  last_check_at: string | null;
+  last_check_error: string | null;
+}
+export const ACCOUNT_COLUMNS = "id,clipper_id,platform,handle,code,verified_at,verified_by,last_check_at,last_check_error";
+
+export async function clipperAccounts(clipperId: number): Promise<ClipAccount[]> {
+  const { data, error } = await db().from("clip_accounts").select(ACCOUNT_COLUMNS).eq("clipper_id", clipperId).order("created_at");
+  if (error) throw error;
+  return (data ?? []) as ClipAccount[];
+}
+
+/** Every account, for the admin's clipper page. */
+export async function allAccounts(): Promise<ClipAccount[]> {
+  return all<ClipAccount>((from, to) => db().from("clip_accounts").select(ACCOUNT_COLUMNS).order("created_at").range(from, to));
 }

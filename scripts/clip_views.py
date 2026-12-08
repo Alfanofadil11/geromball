@@ -96,6 +96,7 @@ def tarik_ytdlp(url, percobaan=2):
                     "comments": d.get("comment_count"),
                     "posted_at": f"{up[:4]}-{up[4:6]}-{up[6:]}" if len(up) == 8 else None,
                     "source": "yt-dlp",
+                    "owner": (d.get("uploader") or "").lower() or None,
                 }
             err = (hasil.stderr or "").strip().splitlines()
             pesan = err[-1] if err else pesan
@@ -123,6 +124,7 @@ def tarik_apify(urls, token):
             "comments": it.get("commentCount"),
             "posted_at": (it.get("createTimeISO") or "")[:10] or None,
             "source": "apify",
+            "owner": ((it.get("authorMeta") or {}).get("name") or "").lower() or None,
         }
     return out
 
@@ -157,7 +159,7 @@ def main():
     hari_ini = dt.datetime.now(JAKARTA).date()
     campaigns = {c["id"]: c for c in sb.get("clip_campaigns", {"select": "id,lock_days,status"})}
     subs = sb.get("clip_submissions", {
-        "select": "id,campaign_id,url,posted_at,created_at,views_checked_at",
+        "select": "id,campaign_id,url,account,status,owner_checked,posted_at,created_at,views_checked_at",
         "platform": "eq.tiktok",
         "locked": "eq.false",
         "status": "neq.rejected",
@@ -172,11 +174,23 @@ def main():
         posted = s.get("posted_at") or data.get("posted_at")
         lock_days = campaigns[s["campaign_id"]]["lock_days"]
         kunci = posted is not None and (hari_ini - dt.date.fromisoformat(posted)).days >= lock_days
+        # anti-fraud: the video must be posted by the verified account the clip was submitted from
+        ubah = {}
+        owner = data.get("owner")
+        if owner and s.get("account"):
+            if owner == s["account"].lower():
+                ubah["owner_checked"] = "ok"
+            else:
+                ubah["owner_checked"] = "mismatch"
+                print(f"   PERINGATAN: diposting @{owner}, bukan @{s['account']}")
+                if s.get("status") == "pending":
+                    ubah["status"] = "rejected"
+                    ubah["reject_reason"] = f"Video diposting oleh @{owner}, bukan dari akun terverifikasi @{s['account']}"
         if args.coba:
             return kunci
         sb.patch("clip_submissions", {"id": f"eq.{s['id']}"}, {
             "views": data["views"], "likes": data.get("likes"), "comments": data.get("comments"),
-            "posted_at": posted, "views_checked_at": sekarang, "views_error": None, "locked": kunci,
+            "posted_at": posted, "views_checked_at": sekarang, "views_error": None, "locked": kunci, **ubah,
         })
         sb.insert("clip_view_snapshots", {
             "submission_id": s["id"], "views": data["views"], "likes": data.get("likes"),

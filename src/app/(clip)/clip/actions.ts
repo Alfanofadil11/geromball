@@ -4,8 +4,9 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { db } from "@/lib/dashboard/db";
 import { checkPassword, clearClipSession, hashPassword, requireClipper, setClipSession } from "@/lib/clip/auth";
-import { campaignDetail } from "@/lib/clip/data";
-import { PLATFORM_LABEL, parseClipLink, resolveShortLink } from "@/lib/clip/links";
+import { campaignDetail, clipperAccounts } from "@/lib/clip/data";
+import { PLATFORM_LABEL, PLATFORMS, parseClipLink, resolveShortLink, type Platform } from "@/lib/clip/links";
+import { BIO_CHECK, newVerifyCode, normalizeHandle, readBio, tiktokOwner } from "@/lib/clip/social";
 
 function text(form: FormData, name: string): string {
   return String(form.get(name) ?? "").trim();
@@ -73,15 +74,64 @@ export async function submitClip(_: SubmitResult | null, form: FormData): Promis
     return { ok: false, message: `Campaign ini hanya menerima klip ${allowed}.` };
   }
 
+  if (!link.videoId) return { ok: false, message: "Link ini tidak menunjuk ke satu video." };
+
+  // Rule 1: one video, one submission, by the platform's own video id (not the link text).
+  const { data: dupe } = await db()
+    .from("clip_submissions")
+    .select("clipper_id")
+    .eq("platform", link.platform)
+    .eq("video_id", link.videoId)
+    .maybeSingle();
+  if (dupe) {
+    return {
+      ok: false,
+      message: dupe.clipper_id === me.id ? "Kamu sudah pernah submit video ini." : "Video ini sudah disubmit oleh clipper lain.",
+    };
+  }
+
+  // Rule 2: only from an account this clipper verified.
+  const label = PLATFORM_LABEL[link.platform];
+  const verified = (await clipperAccounts(me.id)).filter((a) => a.platform === link.platform && a.verified_at);
+  if (verified.length === 0) {
+    return { ok: false, message: `Verifikasi akun ${label}-mu dulu di halaman Profil (taruh kode di bio), baru bisa submit klip ${label}.` };
+  }
+  let owner: string | null = null;
+  let ownerChecked: "ok" | null = null;
+  if (link.platform === "tiktok") {
+    owner = await tiktokOwner(link.videoId);
+    if (owner) ownerChecked = "ok";
+  }
+  const claimed = owner ?? link.account;
+  let account = claimed ? verified.find((a) => a.handle === claimed) : undefined;
+  if (claimed && !account) {
+    const list = verified.map((a) => "@" + a.handle).join(", ");
+    return {
+      ok: false,
+      message: owner
+        ? `Video ini diposting oleh @${owner}, bukan dari akun terverifikasimu (${list}).`
+        : `Link ini dari @${claimed}, bukan dari akun terverifikasimu (${list}).`,
+    };
+  }
+  if (!account) {
+    // the link does not say who posted it (Instagram reels, YouTube): the clipper picks, the admin checks
+    const picked = Number(form.get("account_id"));
+    account = verified.find((a) => a.id === picked) ?? (verified.length === 1 ? verified[0] : undefined);
+    if (!account) return { ok: false, message: `Pilih akun ${label} yang memposting klip ini.` };
+  }
+
   const { error } = await db().from("clip_submissions").insert({
     campaign_id: campaignId,
     clipper_id: me.id,
     platform: link.platform,
     url: link.url,
-    account: link.account,
+    video_id: link.videoId,
+    account: account.handle,
+    account_id: account.id,
+    owner_checked: ownerChecked,
   });
   if (error) {
-    if (error.code === "23505") return { ok: false, message: "Klip ini sudah pernah disubmit." };
+    if (error.code === "23505") return { ok: false, message: "Video ini sudah pernah disubmit." };
     throw error;
   }
   revalidatePath("/clip", "layout");
@@ -125,4 +175,66 @@ export async function saveProfile(_: string | null, form: FormData): Promise<str
   if (error) throw error;
   revalidatePath("/clip", "layout");
   return "Tersimpan.";
+}
+
+// ---- social accounts: a clipper proves an account is theirs by putting a code in its bio ----
+
+export async function addAccount(_: string | null, form: FormData): Promise<string | null> {
+  const me = await requireClipper();
+  const platform = text(form, "platform") as Platform;
+  if (!PLATFORMS.includes(platform)) return "Pilih platform.";
+  const handle = normalizeHandle(text(form, "handle"));
+  if (!handle) return "Username tidak valid. Tulis seperti @namaakun.";
+  const { data: taken } = await db()
+    .from("clip_accounts")
+    .select("clipper_id")
+    .eq("platform", platform)
+    .eq("handle", handle)
+    .not("verified_at", "is", null)
+    .maybeSingle();
+  if (taken && taken.clipper_id !== me.id) return `@${handle} sudah diverifikasi oleh clipper lain. Hubungi admin kalau ini akunmu.`;
+  const { error } = await db().from("clip_accounts").insert({ clipper_id: me.id, platform, handle, code: newVerifyCode() });
+  if (error) {
+    if (error.code === "23505") return `@${handle} sudah ada di daftarmu.`;
+    throw error;
+  }
+  revalidatePath("/clip", "layout");
+  return null;
+}
+
+/** Reads the account's bio and marks it verified if the code is there. */
+export async function checkAccount(form: FormData) {
+  const me = await requireClipper();
+  const id = Number(form.get("id"));
+  const acc = (await clipperAccounts(me.id)).find((a) => a.id === id);
+  if (!acc || acc.verified_at) return;
+  let error: string | null = null;
+  let ok = false;
+  if (!BIO_CHECK.includes(acc.platform)) {
+    error = "Platform ini belum bisa dicek otomatis. Admin akan memverifikasi.";
+  } else {
+    const bio = await readBio(acc.platform, acc.handle);
+    if (bio === null) error = `Bio @${acc.handle} belum bisa dibaca (akun privat atau ${PLATFORM_LABEL[acc.platform]} sedang membatasi). Coba lagi nanti, atau minta admin memverifikasi.`;
+    else if (!bio.toUpperCase().includes(acc.code)) error = `Kode ${acc.code} belum ada di bio @${acc.handle}. Bio bisa butuh beberapa menit untuk berubah.`;
+    else ok = true;
+  }
+  const now = new Date().toISOString();
+  const { error: dbError } = await db()
+    .from("clip_accounts")
+    .update(ok ? { verified_at: now, verified_by: "bio", last_check_at: now, last_check_error: null } : { last_check_at: now, last_check_error: error })
+    .eq("id", acc.id);
+  if (dbError) {
+    if (dbError.code === "23505") {
+      await db().from("clip_accounts").update({ last_check_at: now, last_check_error: "Akun ini sudah diverifikasi oleh clipper lain." }).eq("id", acc.id);
+    } else throw dbError;
+  }
+  revalidatePath("/clip", "layout");
+  revalidatePath("/clip/admin", "layout");
+}
+
+export async function removeAccount(form: FormData) {
+  const me = await requireClipper();
+  const { error } = await db().from("clip_accounts").delete().eq("id", Number(form.get("id"))).eq("clipper_id", me.id);
+  if (error) throw error;
+  revalidatePath("/clip", "layout");
 }

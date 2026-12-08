@@ -226,6 +226,17 @@ function ClipRow({ s, e }: { s: Submission; e?: Earning }) {
         <a href={s.url} target="_blank" rel="noreferrer" className="text-xs text-ink-soft hover:underline">
           {PLATFORM_LABEL[s.platform]}{s.account ? ` @${s.account}` : ""} ↗
         </a>
+        <div className="mt-0.5 text-[11px]">
+          {s.owner_checked === "ok" ? (
+            <span className="text-good">✓ pemilik video cocok</span>
+          ) : s.owner_checked === "mismatch" ? (
+            <span className="font-medium text-bad">⚠ diposting akun lain</span>
+          ) : (
+            <span className="text-faint" title={s.platform === "tiktok" ? "Dicek saat penarikan views berikutnya" : "Buka link dan pastikan diposting dari akun ini"}>
+              {s.platform === "tiktok" ? "pemilik dicek saat tarik views" : "cek pemilik manual"}
+            </span>
+          )}
+        </div>
       </td>
       <td className={td}>
         <div>{s.posted_at ? fmt.d(s.posted_at) : <span className="text-faint">–</span>}</div>

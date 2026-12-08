@@ -159,7 +159,7 @@ export async function approveEligible(form: FormData) {
   await requireClipAdmin();
   const d = await campaignDetail(id(form, "campaign_id"));
   if (!d) return;
-  const ids = d.subs.filter((s) => s.status === "pending" && (d.earnings.get(s.id)?.value ?? 0) > 0).map((s) => s.id);
+  const ids = d.subs.filter((s) => s.status === "pending" && s.owner_checked !== "mismatch" && (d.earnings.get(s.id)?.value ?? 0) > 0).map((s) => s.id);
   if (!ids.length) return;
   const { error } = await db().from("clip_submissions").update({ status: "approved", reject_reason: null }).in("id", ids);
   if (error) throw error;
@@ -223,5 +223,20 @@ export async function updateClipper(form: FormData) {
     })
     .eq("id", id(form));
   if (error) throw error;
+  done();
+}
+
+/** Admin confirms (or withdraws) a clipper's social account, e.g. when the bio cannot be read automatically. */
+export async function verifyAccount(form: FormData) {
+  await requireClipAdmin();
+  const on = text(form, "verify") === "1";
+  const { error } = await db()
+    .from("clip_accounts")
+    .update(on ? { verified_at: new Date().toISOString(), verified_by: "admin", last_check_error: null } : { verified_at: null, verified_by: null })
+    .eq("id", id(form));
+  if (error) {
+    if (error.code === "23505") return; // already verified for another clipper
+    throw error;
+  }
   done();
 }

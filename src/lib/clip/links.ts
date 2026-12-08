@@ -14,6 +14,8 @@ export interface ParsedLink {
   /** canonical form, used to stop the same clip being submitted twice */
   url: string;
   account: string | null;
+  /** the platform's own id for the post (TikTok/X number, Instagram code, YouTube id); null for short links */
+  videoId: string | null;
   /** a short link (vm.tiktok.com, youtu.be) that must be followed to find the real post */
   short: boolean;
 }
@@ -33,7 +35,7 @@ export function parseClipLink(raw: string): ParsedLink | null {
   const parts = u.pathname.split("/").filter(Boolean);
 
   if (SHORT_TIKTOK.has(host) && parts[0]) {
-    return { platform: "tiktok", url: `https://${host}/${parts[0]}/`, account: null, short: true };
+    return { platform: "tiktok", url: `https://${host}/${parts[0]}/`, account: null, videoId: null, short: true };
   }
   if (host === "tiktok.com") {
     // /@user/video/123 or /@user/photo/123
@@ -41,7 +43,7 @@ export function parseClipLink(raw: string): ParsedLink | null {
     const kind = parts[1];
     const id = parts[2];
     if (at && (kind === "video" || kind === "photo") && id && /^\d+$/.test(id)) {
-      return { platform: "tiktok", url: `https://www.tiktok.com/@${at}/${kind}/${id}`, account: at, short: false };
+      return { platform: "tiktok", url: `https://www.tiktok.com/@${at}/${kind}/${id}`, account: at.toLowerCase(), videoId: id, short: false };
     }
     return null;
   }
@@ -51,21 +53,21 @@ export function parseClipLink(raw: string): ParsedLink | null {
     const code = i >= 0 ? parts[i + 1] : null;
     if (code) {
       const kind = parts[i] === "p" ? "p" : "reel";
-      return { platform: "instagram", url: `https://www.instagram.com/${kind}/${code}/`, account: i > 0 ? parts[0] : null, short: false };
+      return { platform: "instagram", url: `https://www.instagram.com/${kind}/${code}/`, account: i > 0 ? parts[0].toLowerCase() : null, videoId: code, short: false };
     }
     return null;
   }
   if (host === "x.com" || host === "twitter.com") {
     if (parts[1] === "status" && parts[2] && /^\d+$/.test(parts[2])) {
-      return { platform: "x", url: `https://x.com/${parts[0]}/status/${parts[2]}`, account: parts[0], short: false };
+      return { platform: "x", url: `https://x.com/${parts[0]}/status/${parts[2]}`, account: parts[0].toLowerCase(), videoId: parts[2], short: false };
     }
     return null;
   }
   if (host === "youtube.com" && parts[0] === "shorts" && parts[1]) {
-    return { platform: "youtube", url: `https://www.youtube.com/shorts/${parts[1]}`, account: null, short: false };
+    return { platform: "youtube", url: `https://www.youtube.com/shorts/${parts[1]}`, account: null, videoId: parts[1], short: false };
   }
   if (host === "youtu.be" && parts[0]) {
-    return { platform: "youtube", url: `https://www.youtube.com/shorts/${parts[0]}`, account: null, short: false };
+    return { platform: "youtube", url: `https://www.youtube.com/shorts/${parts[0]}`, account: null, videoId: parts[0], short: false };
   }
   return null;
 }

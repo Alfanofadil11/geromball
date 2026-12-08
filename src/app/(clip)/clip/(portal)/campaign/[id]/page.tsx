@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireClipper } from "@/lib/clip/auth";
-import { campaignDetail, terms, videoKind } from "@/lib/clip/data";
+import { campaignDetail, clipperAccounts, terms, videoKind } from "@/lib/clip/data";
 import { PLATFORM_LABEL, type Platform } from "@/lib/clip/links";
 import { clipValue, rupiah } from "@/lib/clip/earnings";
 import { fmt } from "@/lib/dashboard/metrics";
@@ -19,6 +19,9 @@ export default async function ClipperCampaign({ params }: { params: Promise<{ id
   if (!d || d.campaign.status === "draft") notFound();
   const c = d.campaign;
   const mine = d.subs.filter((s) => s.clipper_id === me.id);
+  const platforms = Object.keys(c.rates) as Platform[];
+  const verified = (await clipperAccounts(me.id)).filter((a) => a.verified_at && platforms.includes(a.platform));
+  const pickable = verified.filter((a) => a.platform !== "tiktok");
   const today = new Date().toISOString().slice(0, 10);
   const closed =
     c.status !== "active" ? "Campaign ini sedang tidak menerima klip." :
@@ -83,8 +86,18 @@ export default async function ClipperCampaign({ params }: { params: Promise<{ id
         </Card>
       )}
 
-      <Card title="Submit klip" subtitle="Posting dulu di akunmu, lalu tempel link videonya. Satu link untuk satu klip.">
-        <SubmitClipForm campaignId={c.id} disabled={closed} />
+      <Card title="Submit klip" subtitle="Posting dulu di akun terverifikasimu, lalu tempel link videonya. Satu video hanya bisa disubmit sekali.">
+        {!closed && verified.length === 0 ? (
+          <p className="rounded-2xl bg-subtle px-4 py-3 text-sm text-ink-soft">
+            Kamu belum punya akun {platforms.map((p) => PLATFORM_LABEL[p]).join(" / ")} yang terverifikasi.{" "}
+            <Link href="/clip/profil#akun" className="font-medium text-ink underline">Verifikasi akun dulu</Link> (taruh kode di bio), lalu kembali ke sini.
+          </p>
+        ) : (
+          <>
+            <SubmitClipForm campaignId={c.id} disabled={closed} accounts={pickable.map(({ id, platform, handle }) => ({ id, platform, handle }))} />
+            <p className="mt-2 text-xs text-faint">Akun terverifikasi: {verified.map((a) => `${PLATFORM_LABEL[a.platform]} @${a.handle}`).join(", ") || "-"}. Klip dari akun lain akan ditolak.</p>
+          </>
+        )}
       </Card>
 
       <Card title={`Klipmu di campaign ini (${mine.length})`}>
