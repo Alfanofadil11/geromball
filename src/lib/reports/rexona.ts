@@ -1099,7 +1099,36 @@ export const rexonaReport: Report = {
         "url": "https://www.tiktok.com/@clipeerss.._/video/7711339363455470855",
         "thumb": "/report/rexona/bk-37.webp"
       }
-    ]
+    ],
+    "sales": {
+      "source": "Screenshot dashboard TikTok Shop affiliate yang dikirim clipper. Angka dibulatkan seperti di dashboard. Tanda – berarti metrik itu tidak ada di screenshot.",
+      "rows": [
+        {
+          "label": "Clipper A",
+          "period": "23 Nov – 7 Des",
+          "videoViews": 21800,
+          "videos": 3,
+          "sold": 0,
+          "gmv": 0
+        },
+        {
+          "label": "Clipper B",
+          "period": "11 Nov – 6 Des",
+          "impressions": 36800,
+          "clicks": 299,
+          "sold": 0,
+          "gmv": 0
+        },
+        {
+          "label": "Clipper C",
+          "period": "23 Nov – 6 Des",
+          "impressions": 490500,
+          "clicks": 1200,
+          "sold": 0,
+          "gmv": 0
+        }
+      ]
+    }
   },
   "sow": [
     {

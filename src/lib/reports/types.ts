@@ -56,6 +56,11 @@ export type Report = {
     accounts: { account: string; clips: number; views: number }[];
     episodes: { name: string; ytId: string; clips: number; views: number }[];
     list: { account: string; episode: string; ytId: string; views: number; url: string; thumb: string }[];
+    // TikTok Shop affiliate numbers that clippers sent from their own dashboards (screenshots)
+    sales?: {
+      source: string;
+      rows: { label: string; period: string; impressions?: number; clicks?: number; videoViews?: number; videos?: number; sold: number; gmv: number }[];
+    };
   };
   sow: { name: string; done: number; target: number; note?: string }[];
   next: { date: string; what: string; status: string }[];
