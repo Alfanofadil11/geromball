@@ -23,6 +23,7 @@ const SECTIONS = [
   { id: "short-form", label: "Short form" },
   { id: "clippers", label: "Community clippers" },
   { id: "keranjang", label: "Keranjang kuning" },
+  { id: "penjualan", label: "Penjualan keranjang" },
   { id: "sow", label: "Progress SOW" },
   { id: "jadwal", label: "Jadwal berikutnya" },
   { id: "referensi", label: "Referensi link" },
@@ -304,6 +305,71 @@ export default function ReportView({ r }: { r: Report }) {
         </Fig>
       </Sec>
 
+
+      {r.basket.sales && (() => {
+        const sl = r.basket.sales;
+        const imp = sl.rows.reduce((t, x) => t + (x.impressions ?? 0), 0);
+        const clk = sl.rows.reduce((t, x) => t + (x.clicks ?? 0), 0);
+        const sold = sl.rows.reduce((t, x) => t + x.sold, 0);
+        const gmv = sl.rows.reduce((t, x) => t + x.gmv, 0);
+        const withImp = sl.rows.filter((x) => x.impressions !== undefined).length;
+        const dash = (n?: number) => (n === undefined ? "–" : id(n));
+        return (
+          <Sec
+            id="penjualan"
+            title={sold === 0 ? "Penjualan dari keranjang kuning: belum ada transaksi." : `Penjualan dari keranjang kuning: ${id(sold)} produk terjual.`}
+            lead={`Data dari dashboard TikTok Shop affiliate ${sl.rows.length} clipper yang memasang keranjang kuning Rexona. Produk sudah dilihat ${short(imp)} kali dan diklik ${id(clk)} kali, tapi belum ada produk yang terjual.`}
+          >
+            <ul className="rp-stats rp-stats-sm">
+              <li>
+                <b>{short(imp)}</b>
+                <span>impresi produk</span>
+                <small>dari {withImp} clipper</small>
+              </li>
+              <li>
+                <b>{id(clk)}</b>
+                <span>klik produk</span>
+                <small>{imp > 0 ? `${((clk / imp) * 100).toFixed(2).replace(".", ",")}% dari impresi` : ""}</small>
+              </li>
+              <li>
+                <b>{id(sold)}</b>
+                <span>produk terjual</span>
+                <small>GMV teratribusi Rp{id(gmv)}</small>
+              </li>
+            </ul>
+            <Fig title="Data affiliate per clipper" desc={sl.source}>
+              <div className="rp-tbl-wrap">
+                <table className="rp-tbl">
+                  <thead>
+                    <tr>
+                      <th>Clipper</th>
+                      <th>Periode</th>
+                      <th>Impresi produk</th>
+                      <th>Klik produk</th>
+                      <th>Tayangan video</th>
+                      <th>Terjual</th>
+                      <th>GMV</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {sl.rows.map((x) => (
+                      <tr key={x.label}>
+                        <td>{x.label}</td>
+                        <td>{x.period}</td>
+                        <td>{dash(x.impressions)}</td>
+                        <td>{dash(x.clicks)}</td>
+                        <td>{x.videoViews === undefined ? "–" : `${id(x.videoViews)}${x.videos ? ` (${x.videos} video)` : ""}`}</td>
+                        <td>{id(x.sold)}</td>
+                        <td>Rp{id(x.gmv)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </Fig>
+          </Sec>
+        );
+      })()}
 
       <Sec id="sow" title="Progress SOW.">
         <ul className="rp-sow">
