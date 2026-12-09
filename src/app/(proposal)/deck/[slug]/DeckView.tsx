@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type CSSProperties } from "react";
 import type { Deck, Photo } from "@/lib/decks/types";
+import { inter, interTight } from "../../report/[slug]/fonts";
 import "./deck.css";
 
 function Shot({ p, tall }: { p: Photo; tall?: boolean }) {
@@ -92,9 +93,22 @@ export default function DeckView({ d }: { d: Deck }) {
   }, []);
 
   const day = d.match.date.split(" ").slice(0, 2).join(" ");
+  const w = d.venue.walkthrough;
+  const walks = w ? (Array.isArray(w) ? w : [w]) : [];
+  const light = d.theme === "light";
 
   return (
-    <div className="dk" style={vars} ref={root}>
+    <div className={light ? `dk dk-light ${inter.variable} ${interTight.variable}` : "dk"} style={vars} ref={root}>
+      {light && (
+        <div className="dk-topbar">
+          <b>
+            {d.agency} <span>×</span> {d.client}
+          </b>
+          <span>
+            Nobar {d.match.home} vs {d.match.away}
+          </span>
+        </div>
+      )}
       {/* 1. Cover */}
       <section className="dk-slide dk-cover">
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -216,19 +230,19 @@ export default function DeckView({ d }: { d: Deck }) {
         </div>
       </section>
 
-      {/* 2c. Venue walk-through video (Djarum: smoking area) */}
-      {d.venue.walkthrough && (
-        <section className="dk-slide">
+      {/* 2c. Venue walk-through videos */}
+      {walks.map((w) => (
+        <section key={w.title} className="dk-slide">
           <div className="dk-wrap">
-            <h2 className="dk-h">{d.venue.walkthrough.title}</h2>
+            <h2 className="dk-h">{w.title}</h2>
             <div className="dk-split dk-walk">
               <div className="dk-walk-video">
-                <Shot p={d.venue.walkthrough.video} />
+                <Shot p={w.video} />
               </div>
               <div>
-                <p className="dk-lead">{d.venue.walkthrough.lead}</p>
+                <p className="dk-lead">{w.lead}</p>
                 <ol className="dk-walk-stops">
-                  {d.venue.walkthrough.stops.map((s) => (
+                  {w.stops.map((s) => (
                     <li key={s}>{s}</li>
                   ))}
                 </ol>
@@ -236,7 +250,7 @@ export default function DeckView({ d }: { d: Deck }) {
             </div>
           </div>
         </section>
-      )}
+      ))}
 
       {/* 3. Case study */}
       <section className="dk-slide">

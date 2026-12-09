@@ -764,3 +764,153 @@ html:has(.dk) {
     overflow: hidden;
   }
 }
+
+/* Light theme (theme: "light"): the white Inter / Inter Tight layout of the campaign reports.
+   The client colour (--rx, --rx-dark) and its tosca shades replace the Geromball greens. */
+html:has(.dk-light),
+html:has(.dk-light) body {
+  background: #ffffff;
+}
+.dk.dk-light {
+  --bg: #ffffff;
+  --bg-2: #f5f5f7;
+  --card: #f5f5f7;
+  --card-2: #ebebef;
+  --line: rgba(0, 0, 0, 0.08);
+  --line-2: rgba(0, 0, 0, 0.16);
+  --text: #1d1d1f;
+  --soft: #424245;
+  --mute: #6e6e73;
+  --t1: #0b5d61;
+  --t2: #00848b;
+  --t5: #c4ecee;
+  --green: var(--t2);
+  --green-bright: var(--t2);
+  --sans: var(--rp-sans), Inter, "Helvetica Neue", Arial, sans-serif;
+  --display: var(--rp-display), "Inter Tight", var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  letter-spacing: -0.011em;
+}
+.dk-light .dk-slide:nth-child(even) {
+  background: var(--bg);
+}
+.dk-light .dk-slide:nth-child(odd) {
+  background: var(--bg-2);
+}
+.dk-light .dk-slide:nth-child(odd) :is(.dk-facts li, .dk-run li, .dk-times li, .dk-zones li, .dk-points li, .dk-stats div, .dk-contacts li, .dk-map) {
+  background: #ffffff;
+}
+
+/* sticky bar, like the report */
+.dk-light .dk-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 56px;
+  padding: 0 20px;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.dk-light .dk-topbar b {
+  font: 600 15px var(--display);
+  letter-spacing: -0.02em;
+}
+.dk-light .dk-topbar b span {
+  color: var(--mute);
+  font-weight: 400;
+}
+.dk-light .dk-topbar > span {
+  color: var(--mute);
+  padding-left: 16px;
+  border-left: 1px solid var(--line-2);
+}
+@media print {
+  .dk-light .dk-topbar {
+    display: none;
+  }
+}
+
+/* headings: Inter Tight, the client word under the tosca highlighter instead of serif italic */
+.dk-light .dk-h {
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+.dk-light .dk-h i,
+.dk-light .dk-match b span {
+  font-family: inherit;
+  font-style: normal;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  background-image: linear-gradient(transparent 62%, color-mix(in srgb, var(--rx-dark) 42%, transparent) 62%, color-mix(in srgb, var(--rx-dark) 42%, transparent) 92%, transparent 92%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: 0 0.06em;
+}
+.dk-light .dk-match b span {
+  background-image: none;
+  opacity: 0.7;
+  font-weight: 500;
+}
+.dk-light .dk-lead,
+.dk-light .dk-case-txt p {
+  color: var(--soft);
+}
+.dk-light .dk-chip b {
+  color: var(--rx);
+}
+.dk-light :is(.dk-match b, .dk-big b, .dk-ticket-stub b, .dk-ticket li, .dk-times b, .dk-stats b) {
+  font-family: var(--display);
+  font-weight: 700;
+}
+
+/* tosca fills in place of the dark gradients and greens */
+.dk-light :is(.dk-match, .dk-ticket-stub, .dk-run li.is-cta, .dk-map-cell.is-stage, .dk-stats div:first-child) {
+  background: var(--rx);
+  color: #ffffff;
+}
+.dk-light :is(.dk-big, .dk-times li.is-ko, .dk-map-cell.is-zone) {
+  background: var(--t1);
+  color: #ffffff;
+}
+.dk-light .dk-slide:nth-child(odd) :is(.dk-run li.is-cta, .dk-stats div:first-child) {
+  background: var(--rx);
+}
+.dk-light .dk-slide:nth-child(odd) .dk-times li.is-ko {
+  background: var(--t1);
+}
+.dk-light .dk-map-cell.is-muted {
+  background: var(--card-2);
+}
+.dk-light .dk-run li::before {
+  font: 700 28px/1 var(--display);
+  color: var(--rx);
+}
+.dk-light .dk-run li.is-cta::before {
+  color: #ffffff;
+}
+.dk-light .dk-ticket {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+}
+.dk-light .dk-ticket li::before {
+  color: var(--rx);
+}
+.dk-light .dk-badge {
+  background: var(--rx);
+}
+.dk-light .dk-shot {
+  border-radius: 18px;
+}
+.dk-light .dk-natural .dk-shot {
+  background: var(--card);
+}
