@@ -258,9 +258,12 @@ export default function ReportView({ r }: { r: Report }) {
       <Sec
         id="clippers"
         title={`Clippers: ${cl.clips} clip, ${short(cl.views)} views.`}
-        lead={`Target ${cl.perEpisode} clip per episode. ${cl.accounts} akun ikut meng-clip episode Rexona di TikTok.`}
+        lead={`${cl.perEpisode ? `Target ${cl.perEpisode} clip per episode. ` : ""}${cl.accounts} akun ikut meng-clip episode ${r.client} di TikTok.`}
       >
-        <Fig title="Views clip per tanggal posting" desc="Views yang dimiliki clip-clip yang diposting pada hari itu. Angka kecil di bawah adalah jumlah clip.">
+        <Fig
+          title={cl.dailyUnit === "week" ? "Views clip per minggu posting" : "Views clip per tanggal posting"}
+          desc={cl.dailyUnit === "week" ? "Views yang dimiliki clip-clip yang diposting pada minggu itu (Senin sampai Minggu, label tanggal Senin). Angka kecil di bawah adalah jumlah clip." : "Views yang dimiliki clip-clip yang diposting pada hari itu. Angka kecil di bawah adalah jumlah clip."}
+        >
           <DailyColumns rows={cl.daily} />
         </Fig>
         <Fig title="Views clip per episode" desc="Klik nama episode untuk membuka video YouTube-nya.">
@@ -282,12 +285,16 @@ export default function ReportView({ r }: { r: Report }) {
             ))}
           </div>
         </Fig>
-        <Fig title="Jumlah clip per episode" desc={`Batang abu-abu adalah target ${cl.perEpisode} clip per episode.`}>
-          <TargetBars rows={cl.episodes.map((e) => ({ label: e.name, value: e.clips, href: `https://youtu.be/${e.ytId}` }))} target={cl.perEpisode} unit="clip" />
-        </Fig>
-        <Fig title="Siapa yang meng-clip" desc="Clipper Geromball, clipper lain yang ikut, dan akun organik yang ditemukan lewat pencarian TikTok.">
-          <Donut data={cl.groups.map((g, i) => ({ label: g.name, sub: `${g.clips} clip`, value: g.views, color: GROUP_COLOR[i] }))} center={String(cl.accounts)} caption="akun" />
-        </Fig>
+        {cl.perEpisode ? (
+          <Fig title="Jumlah clip per episode" desc={`Batang abu-abu adalah target ${cl.perEpisode} clip per episode.`}>
+            <TargetBars rows={cl.episodes.map((e) => ({ label: e.name, value: e.clips, href: `https://youtu.be/${e.ytId}` }))} target={cl.perEpisode} unit="clip" />
+          </Fig>
+        ) : null}
+        {cl.groups && cl.groups.length > 1 && (
+          <Fig title="Siapa yang meng-clip" desc="Clipper Geromball, clipper lain yang ikut, dan akun organik yang ditemukan lewat pencarian TikTok.">
+            <Donut data={cl.groups.map((g, i) => ({ label: g.name, sub: `${g.clips} clip`, value: g.views, color: GROUP_COLOR[i] }))} center={String(cl.accounts)} caption="akun" />
+          </Fig>
+        )}
         <Fig title="Akun clipper dengan views terbanyak" desc="Klik nama akun untuk membuka profil TikTok-nya.">
           <RankBars rows={cl.accountsTop.slice(0, 8).map((a) => ({ label: `@${a.account}`, value: a.views, sub: `${a.clips} clip`, href: `https://www.tiktok.com/@${a.account}` }))} />
         </Fig>
@@ -422,7 +429,7 @@ export default function ReportView({ r }: { r: Report }) {
       })()}
 
       {r.nobar && r.nobar.length > 0 && (
-        <Sec id="nobar" title={r.nobar.length > 1 ? `Nobar: ${r.nobar.length} acara di Geromball Grounds.` : r.nobar[0].title} lead={r.nobar.length > 1 ? undefined : r.nobar[0].lead}>
+        <Sec id="nobar" title={r.nobar.length > 1 ? "Nobar dan live reaction di Geromball Grounds." : r.nobar[0].title} lead={r.nobar.length > 1 ? undefined : r.nobar[0].lead}>
           {r.nobar.map((n) => (
             <div key={n.title} className="rp-nobar">
               {r.nobar!.length > 1 && (
@@ -440,6 +447,34 @@ export default function ReportView({ r }: { r: Report }) {
                   </li>
                 ))}
               </ul>
+              {n.content && (
+                <Fig title={n.content.title} desc={n.content.desc}>
+                  <RankBars rows={n.content.rows.map((c) => ({ label: c.label, value: c.views, sub: c.sub, href: c.href }))} />
+                </Fig>
+              )}
+              {n.clips && (
+                <Fig plain title={n.clips.title} desc={n.clips.desc}>
+                  <div className="rp-top">
+                    {n.clips.list.map((c, i) => (
+                      <a key={c.url} className="rp-top-card" href={c.url} target="_blank" rel="noopener noreferrer">
+                        <div className="rp-top-img">
+                          {c.thumb ? (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img src={c.thumb} alt={`Clip @${c.account}`} loading="lazy" />
+                          ) : (
+                            <span>TikTok</span>
+                          )}
+                          <em>{i + 1}</em>
+                        </div>
+                        <b>{short(c.views)}</b>
+                        <span className="rp-link-like">@{c.account}</span>
+                        <small>{c.date}</small>
+                      </a>
+                    ))}
+                  </div>
+                </Fig>
+              )}
+              {n.photos.length > 0 && (
               <Fig plain title="Dokumentasi acara" desc="Foto dan video dari Geromball Grounds.">
                 <div className="rp-nobar-shots">
                   {n.photos.map((ph) =>
@@ -458,6 +493,7 @@ export default function ReportView({ r }: { r: Report }) {
                   )}
                 </div>
               </Fig>
+              )}
             </div>
           ))}
         </Sec>
