@@ -1241,7 +1241,7 @@ html:has(.rp-gate) body {
   font-weight: 600;
 }
 .rp-gate .btn-light:hover {
-  background: #006f75;
+  background: color-mix(in srgb, var(--rx) 86%, #000000);
 }
 .rp-gate .gate-err {
   color: #c4372c;
@@ -1351,4 +1351,39 @@ html:has(.rp-gate) body {
 }
 .rp .rp-tbl tbody tr:last-child td {
   border-bottom: 0;
+}
+
+/* nobar: event photos and videos, portrait phone shots in a row */
+.rp .rp-h3 {
+  font: 600 22px/1.25 var(--display);
+  letter-spacing: -0.02em;
+  margin: 40px 0 8px;
+}
+.rp .rp-nobar-shots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.rp .rp-nobar-shot {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+.rp .rp-nobar-shots :is(img, video) {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 14px;
+  background: var(--panel);
+  display: block;
+}
+.rp .rp-nobar-shot span {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--mute);
+}
+@media (max-width: 640px) {
+  .rp .rp-nobar-shots {
+    grid-template-columns: 1fr 1fr;
+  }
 }

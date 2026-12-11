@@ -9,6 +9,8 @@ export type Report = {
   agency: string;
   codeSha256: string; // sha256 of the access code (dashed form XXXX-XXXX-XXXX)
   clientColor: { fill: string; onDark: string };
+  // five chart shades, darkest first; defaults to the Rexona tosca in report.css
+  palette?: [string, string, string, string, string];
   clientLogo?: string; // shown on the access-code page instead of the client's name
   title: string;
   period: string;
@@ -19,7 +21,7 @@ export type Report = {
     format: string;
     date: string;
     ytId: string;
-    kpi: number;
+    kpi?: number; // views KPI per episode; left out when the contract has none
     views: number;
     likes: number;
     comments: string;
@@ -35,7 +37,7 @@ export type Report = {
   }[];
   // share of all views by channel, for the composition chart
   channels: { name: string; views: number }[];
-  clippers: {
+  clippers?: {
     clips: number;
     views: number;
     accounts: number;
@@ -50,7 +52,7 @@ export type Report = {
     groups: { name: string; clips: number; views: number }[];
   };
   // clips that pinned the Rexona product in TikTok's yellow basket
-  basket: {
+  basket?: {
     clips: number;
     views: number;
     accounts: { account: string; clips: number; views: number }[];
@@ -62,6 +64,13 @@ export type Report = {
       rows: { label: string; period: string; impressions?: number; clicks?: number; videoViews?: number; videos?: number; sold: number; gmv: number }[];
     };
   };
+  // an offline nobar at Geromball Grounds
+  nobar?: {
+    title: string;
+    lead: string;
+    stats: { value: string; label: string; note?: string }[];
+    photos: { label: string; src: string; video?: string }[];
+  }[];
   sow: { name: string; done: number; target: number; note?: string }[];
   next: { date: string; what: string; status: string }[];
   // Monday-to-Sunday weeks: what went live, and the clips posted that week with their views now
