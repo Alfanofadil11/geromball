@@ -22,14 +22,14 @@ export const djarumReport: Report = {
   "updated": "11 Desember 2026",
   "summary": [
     {
-      "value": "15,06 jt",
+      "value": "15,16 jt",
       "label": "total views semua konten",
       "note": "long form YouTube, short form, dan clip clipper TikTok"
     },
     {
-      "value": "1,47 jt",
+      "value": "1,51 jt",
       "label": "views long form",
-      "note": "13 episode, rata-rata 113 rb"
+      "note": "14 episode, rata-rata 108 rb"
     },
     {
       "value": "4,39 jt",
@@ -37,9 +37,9 @@ export const djarumReport: Report = {
       "note": "16 reels di TikTok, IG, dan YT Shorts"
     },
     {
-      "value": "9,20 jt",
+      "value": "9,26 jt",
       "label": "views clip clipper TikTok",
-      "note": "399 clip dari 17 akun"
+      "note": "408 clip dari 17 akun"
     },
     {
       "value": "105",
@@ -56,6 +56,15 @@ export const djarumReport: Report = {
       "views": 108589,
       "likes": 1669,
       "comments": "358"
+    },
+    {
+      "title": "Menuju King Indo versus Malaysia (DERBY ASEAN)",
+      "format": "Pojok Debat",
+      "date": "27 Sep",
+      "ytId": "vMTQ1wwcW1o",
+      "views": 37118,
+      "likes": 380,
+      "comments": "66"
     },
     {
       "title": "Rombak Skuad Liverpool 26/27",
@@ -531,7 +540,7 @@ export const djarumReport: Report = {
   "channels": [
     {
       "name": "Long form YouTube",
-      "views": 1470794
+      "views": 1507912
     },
     {
       "name": "Short form",
@@ -539,12 +548,12 @@ export const djarumReport: Report = {
     },
     {
       "name": "Clip clipper TikTok",
-      "views": 9195741
+      "views": 9263326
     }
   ],
   "clippers": {
-    "clips": 399,
-    "views": 9195741,
+    "clips": 408,
+    "views": 9263326,
     "accounts": 17,
     "episodes": [
       {
@@ -552,6 +561,13 @@ export const djarumReport: Report = {
         "ytId": "dRuQ_sOIT-E",
         "clips": 13,
         "views": 326162,
+        "basket": 0
+      },
+      {
+        "name": "Pojok Debat 27 Sep",
+        "ytId": "vMTQ1wwcW1o",
+        "clips": 9,
+        "views": 67585,
         "basket": 0
       },
       {
@@ -724,13 +740,13 @@ export const djarumReport: Report = {
     "daily": [
       {
         "date": "21 Sep",
-        "clips": 12,
-        "views": 227945
+        "clips": 18,
+        "views": 239766
       },
       {
         "date": "28 Sep",
-        "clips": 0,
-        "views": 0
+        "clips": 3,
+        "views": 55764
       },
       {
         "date": "5 Okt",
@@ -792,8 +808,8 @@ export const djarumReport: Report = {
       },
       {
         "account": "clipsbola4",
-        "clips": 54,
-        "views": 1603896
+        "clips": 58,
+        "views": 1665189
       },
       {
         "account": "clipeerss.._",
@@ -802,13 +818,13 @@ export const djarumReport: Report = {
       },
       {
         "account": "finestfansemyu_",
-        "clips": 31,
-        "views": 1287492
+        "clips": 32,
+        "views": 1290373
       },
       {
         "account": "elmbun_clip",
-        "clips": 30,
-        "views": 752559
+        "clips": 31,
+        "views": 753299
       },
       {
         "account": "clipst44",
@@ -817,8 +833,8 @@ export const djarumReport: Report = {
       },
       {
         "account": "clippers_bola",
-        "clips": 22,
-        "views": 385144
+        "clips": 24,
+        "views": 386238
       },
       {
         "account": "theatclipper",
@@ -832,8 +848,8 @@ export const djarumReport: Report = {
       },
       {
         "account": "d20nnmn",
-        "clips": 4,
-        "views": 54513
+        "clips": 5,
+        "views": 56090
       },
       {
         "account": "just4you3185",
@@ -1009,9 +1025,9 @@ export const djarumReport: Report = {
   "sow": [
     {
       "name": "Pojok Debat",
-      "done": 10,
+      "done": 11,
       "target": 11,
-      "note": "10 episode + 1 bonus. Rata-rata 89.573 views per episode. Sisa 1 episode."
+      "note": "Selesai: 10 episode + 1 bonus. Rata-rata 84.805 views per episode."
     },
     {
       "name": "Menjadi Manajer",
@@ -1038,13 +1054,7 @@ export const djarumReport: Report = {
       "note": "Chelsea vs Liverpool, 5 Des. 80,8 rb views, CCU puncak 2,4 rb."
     }
   ],
-  "next": [
-    {
-      "date": "Menyusul",
-      "what": "Pojok Debat ke-11",
-      "status": "Belum tayang"
-    }
-  ],
+  "next": [],
   "weekly": [],
   "refs": [
     {
@@ -1053,6 +1063,10 @@ export const djarumReport: Report = {
         {
           "label": "21 Sep · Pojok Debat: Madrid Kalah, Mourinho Makin Marah! Lanjut Debat Soal EPL",
           "url": "https://youtu.be/dRuQ_sOIT-E"
+        },
+        {
+          "label": "27 Sep · Pojok Debat: Menuju King Indo versus Malaysia (DERBY ASEAN)",
+          "url": "https://youtu.be/vMTQ1wwcW1o"
         },
         {
           "label": "8 Okt · Menjadi Manajer: Rombak Skuad Liverpool 26/27",
