@@ -41,15 +41,16 @@ export type Report = {
     clips: number;
     views: number;
     accounts: number;
-    basket: number;
-    target: number;
-    perEpisode: number;
+    basket?: number;
+    target?: number;
+    perEpisode?: number; // clip target per episode; left out when the contract has none
     episodes: { name: string; ytId: string; clips: number; views: number; basket: number }[];
     top: { account: string; episode: string; ytId: string; views: number; url: string; thumb?: string }[];
     // clips posted per day, with the views those clips have now
     daily: { date: string; clips: number; views: number }[];
+    dailyUnit?: "week"; // daily rows are Monday-to-Sunday weeks, for long campaigns
     accountsTop: { account: string; clips: number; views: number }[];
-    groups: { name: string; clips: number; views: number }[];
+    groups?: { name: string; clips: number; views: number }[];
   };
   // clips that pinned the Rexona product in TikTok's yellow basket
   basket?: {
@@ -70,6 +71,9 @@ export type Report = {
     lead: string;
     stats: { value: string; label: string; note?: string }[];
     photos: { label: string; src: string; video?: string }[];
+    // supporting posts (posters, stories) with views from the platform's own insights
+    content?: { title: string; desc: string; rows: { label: string; sub?: string; views: number; href?: string }[] };
+    clips?: { title: string; desc: string; list: { account: string; views: number; url: string; thumb?: string; date: string }[] };
   }[];
   sow: { name: string; done: number; target: number; note?: string }[];
   next: { date: string; what: string; status: string }[];

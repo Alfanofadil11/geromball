@@ -22,9 +22,9 @@ export const djarumReport: Report = {
   "updated": "11 Desember 2026",
   "summary": [
     {
-      "value": "5,86 jt",
+      "value": "15,06 jt",
       "label": "total views semua konten",
-      "note": "long form YouTube dan short form"
+      "note": "long form YouTube, short form, dan clip clipper TikTok"
     },
     {
       "value": "1,47 jt",
@@ -37,9 +37,14 @@ export const djarumReport: Report = {
       "note": "16 reels di TikTok, IG, dan YT Shorts"
     },
     {
+      "value": "9,20 jt",
+      "label": "views clip clipper TikTok",
+      "note": "399 clip dari 17 akun"
+    },
+    {
       "value": "105",
       "label": "kursi nobar terisi penuh",
-      "note": "Nobar Chelsea vs MU 31 Okt, ditambah nobar 5 Des"
+      "note": "Chelsea vs Liverpool 5 Des, sold out. Live reaction 80,8 rb views"
     }
   ],
   "longForm": [
@@ -531,66 +536,464 @@ export const djarumReport: Report = {
     {
       "name": "Short form",
       "views": 4391385
-    }
-  ],
-  "nobar": [
-    {
-      "title": "Nobar Chelsea vs MU: 105 kursi terisi penuh.",
-      "lead": "Nobar offair bersama Djarum Super di Geromball Grounds, Sabtu 31 Oktober 2026, sekaligus soft opening venue. Semua kursi reserved terisi, dan banyak penonton lain ikut menonton sambil berdiri di belakang.",
-      "stats": [
-        {
-          "value": "105",
-          "label": "kursi reserved terisi",
-          "note": "ditambah penonton berdiri"
-        },
-        {
-          "value": "4",
-          "label": "segmen ber-CTA Djarum Super",
-          "note": "Fun Session, ngobrol pre-match, half time"
-        },
-        {
-          "value": "31 Okt",
-          "label": "Chelsea vs MU",
-          "note": "Geromball Grounds, Tebet"
-        }
-      ],
-      "photos": [
-        {
-          "label": "Penonton berdatangan sebelum kick off",
-          "src": "/deck/grounds/penonton-datang.webp",
-          "video": "/deck/grounds/penonton-datang.mp4"
-        },
-        {
-          "label": "Game football.games Hexagon bersama penonton",
-          "src": "/deck/grounds/gamifikasi-host.webp"
-        },
-        {
-          "label": "Keramaian saat nobar Chelsea vs MU",
-          "src": "/deck/grounds/nobar-keramaian.webp",
-          "video": "/deck/grounds/nobar-keramaian.mp4"
-        }
-      ]
     },
     {
-      "title": "Nobar Chelsea vs Liverpool, 5 Desember 2026.",
-      "lead": "Nobar kedua bersama Djarum Super di Geromball Grounds, Sabtu 5 Desember 2026. Venue penuh, dan keseruannya diunggah ulang di Instagram dengan tag #SUPERLIVE #SUPERSOCCER.",
+      "name": "Clip clipper TikTok",
+      "views": 9195741
+    }
+  ],
+  "clippers": {
+    "clips": 399,
+    "views": 9195741,
+    "accounts": 17,
+    "episodes": [
+      {
+        "name": "Pojok Debat 21 Sep",
+        "ytId": "dRuQ_sOIT-E",
+        "clips": 13,
+        "views": 326162,
+        "basket": 0
+      },
+      {
+        "name": "Menjadi Manajer: Liverpool",
+        "ytId": "sdYH__Ltoi8",
+        "clips": 1,
+        "views": 4945,
+        "basket": 0
+      },
+      {
+        "name": "Pojok Debat 12 Okt",
+        "ytId": "pHrNiePa7wg",
+        "clips": 27,
+        "views": 556672,
+        "basket": 0
+      },
+      {
+        "name": "Pojok Debat 19 Okt",
+        "ytId": "1CRwxGaSL3c",
+        "clips": 37,
+        "views": 853682,
+        "basket": 0
+      },
+      {
+        "name": "Pojok Debat 22 Okt",
+        "ytId": "3CCZtbLJHYY",
+        "clips": 40,
+        "views": 974032,
+        "basket": 0
+      },
+      {
+        "name": "Pojok Debat 26 Okt",
+        "ytId": "-P5nvkcZXWM",
+        "clips": 45,
+        "views": 1138463,
+        "basket": 0
+      },
+      {
+        "name": "Pojok Debat 30 Okt",
+        "ytId": "7kIYJj-tPu0",
+        "clips": 53,
+        "views": 1693361,
+        "basket": 0
+      },
+      {
+        "name": "Pojok Debat 2 Nov",
+        "ytId": "V73Wlwjmkh4",
+        "clips": 50,
+        "views": 979235,
+        "basket": 0
+      },
+      {
+        "name": "Menjadi Manajer: Como",
+        "ytId": "YjlMz-UuGlE",
+        "clips": 3,
+        "views": 105261,
+        "basket": 0
+      },
+      {
+        "name": "Pojok Debat 5 Nov",
+        "ytId": "88czLQ9VKOc",
+        "clips": 43,
+        "views": 756602,
+        "basket": 0
+      },
+      {
+        "name": "Pojok Debat 9 Nov",
+        "ytId": "ohgirJyyuG0",
+        "clips": 43,
+        "views": 1192432,
+        "basket": 0
+      },
+      {
+        "name": "Menjadi Manajer: Chelsea",
+        "ytId": "ZIQSqbeGPA8",
+        "clips": 7,
+        "views": 26234,
+        "basket": 0
+      },
+      {
+        "name": "Pojok Debat 27 Nov",
+        "ytId": "Uq3IWNQFI3c",
+        "clips": 37,
+        "views": 588660,
+        "basket": 0
+      }
+    ],
+    "top": [
+      {
+        "account": "clipsbola4",
+        "episode": "Pojok Debat 22 Okt",
+        "ytId": "3CCZtbLJHYY",
+        "views": 284553,
+        "url": "https://www.tiktok.com/@clipsbola4/video/7699456606995582228",
+        "thumb": "/report/djarum/clip-7699456606995582228.webp"
+      },
+      {
+        "account": "finestfansemyu_",
+        "episode": "Pojok Debat 5 Nov",
+        "ytId": "88czLQ9VKOc",
+        "views": 214581,
+        "url": "https://www.tiktok.com/@finestfansemyu_/video/7704709958616583442",
+        "thumb": "/report/djarum/clip-7704709958616583442.webp"
+      },
+      {
+        "account": "elmbun_clip",
+        "episode": "Pojok Debat 9 Nov",
+        "ytId": "ohgirJyyuG0",
+        "views": 202401,
+        "url": "https://www.tiktok.com/@elmbun_clip/video/7706334555149585672",
+        "thumb": "/report/djarum/clip-7706334555149585672.webp"
+      },
+      {
+        "account": "finestfansemyu_",
+        "episode": "Pojok Debat 9 Nov",
+        "ytId": "ohgirJyyuG0",
+        "views": 184494,
+        "url": "https://www.tiktok.com/@finestfansemyu_/video/7706173223041273096",
+        "thumb": "/report/djarum/clip-7706173223041273096.webp"
+      },
+      {
+        "account": "clipst44",
+        "episode": "Pojok Debat 30 Okt",
+        "ytId": "7kIYJj-tPu0",
+        "views": 154907,
+        "url": "https://www.tiktok.com/@clipst44/video/7702485065942568199",
+        "thumb": "/report/djarum/clip-7702485065942568199.webp"
+      },
+      {
+        "account": "midoriyaizk1",
+        "episode": "Pojok Debat 30 Okt",
+        "ytId": "7kIYJj-tPu0",
+        "views": 144978,
+        "url": "https://www.tiktok.com/@midoriyaizk1/video/7702841426035379464",
+        "thumb": "/report/djarum/clip-7702841426035379464.webp"
+      },
+      {
+        "account": "elmbun_clip",
+        "episode": "Pojok Debat 27 Nov",
+        "ytId": "Uq3IWNQFI3c",
+        "views": 136843,
+        "url": "https://www.tiktok.com/@elmbun_clip/video/7713022943084809480",
+        "thumb": "/report/djarum/clip-7713022943084809480.webp"
+      },
+      {
+        "account": "clipeerss.._",
+        "episode": "Pojok Debat 30 Okt",
+        "ytId": "7kIYJj-tPu0",
+        "views": 134538,
+        "url": "https://www.tiktok.com/@clipeerss.._/video/7702644273656646930",
+        "thumb": "/report/djarum/clip-7702644273656646930.webp"
+      },
+      {
+        "account": "clipsbola4",
+        "episode": "Pojok Debat 2 Nov",
+        "ytId": "V73Wlwjmkh4",
+        "views": 118809,
+        "url": "https://www.tiktok.com/@clipsbola4/video/7703538445838339348",
+        "thumb": "/report/djarum/clip-7703538445838339348.webp"
+      },
+      {
+        "account": "midoriyaizk1",
+        "episode": "Pojok Debat 19 Okt",
+        "ytId": "1CRwxGaSL3c",
+        "views": 116613,
+        "url": "https://www.tiktok.com/@midoriyaizk1/video/7698387598418513170",
+        "thumb": "/report/djarum/clip-7698387598418513170.webp"
+      }
+    ],
+    "daily": [
+      {
+        "date": "21 Sep",
+        "clips": 12,
+        "views": 227945
+      },
+      {
+        "date": "28 Sep",
+        "clips": 0,
+        "views": 0
+      },
+      {
+        "date": "5 Okt",
+        "clips": 1,
+        "views": 4945
+      },
+      {
+        "date": "12 Okt",
+        "clips": 28,
+        "views": 654889
+      },
+      {
+        "date": "19 Okt",
+        "clips": 76,
+        "views": 1825939
+      },
+      {
+        "date": "26 Okt",
+        "clips": 94,
+        "views": 2762724
+      },
+      {
+        "date": "2 Nov",
+        "clips": 100,
+        "views": 1898284
+      },
+      {
+        "date": "9 Nov",
+        "clips": 44,
+        "views": 1206121
+      },
+      {
+        "date": "16 Nov",
+        "clips": 0,
+        "views": 0
+      },
+      {
+        "date": "23 Nov",
+        "clips": 43,
+        "views": 613933
+      },
+      {
+        "date": "30 Nov",
+        "clips": 1,
+        "views": 961
+      },
+      {
+        "date": "7 Des",
+        "clips": 0,
+        "views": 0
+      }
+    ],
+    "dailyUnit": "week",
+    "accountsTop": [
+      {
+        "account": "midoriyaizk1",
+        "clips": 95,
+        "views": 2743230
+      },
+      {
+        "account": "clipsbola4",
+        "clips": 54,
+        "views": 1603896
+      },
+      {
+        "account": "clipeerss.._",
+        "clips": 99,
+        "views": 1407819
+      },
+      {
+        "account": "finestfansemyu_",
+        "clips": 31,
+        "views": 1287492
+      },
+      {
+        "account": "elmbun_clip",
+        "clips": 30,
+        "views": 752559
+      },
+      {
+        "account": "clipst44",
+        "clips": 30,
+        "views": 538155
+      },
+      {
+        "account": "clippers_bola",
+        "clips": 22,
+        "views": 385144
+      },
+      {
+        "account": "theatclipper",
+        "clips": 6,
+        "views": 164910
+      },
+      {
+        "account": "kliptonyte_",
+        "clips": 6,
+        "views": 156887
+      },
+      {
+        "account": "d20nnmn",
+        "clips": 4,
+        "views": 54513
+      },
+      {
+        "account": "just4you3185",
+        "clips": 4,
+        "views": 40198
+      },
+      {
+        "account": "ahmad.fahrudin47",
+        "clips": 5,
+        "views": 24131
+      },
+      {
+        "account": "user4750912427578",
+        "clips": 3,
+        "views": 18909
+      },
+      {
+        "account": "csltclip2",
+        "clips": 6,
+        "views": 13896
+      },
+      {
+        "account": "foofballframe.id",
+        "clips": 2,
+        "views": 2653
+      },
+      {
+        "account": "tik.bol3",
+        "clips": 1,
+        "views": 802
+      },
+      {
+        "account": "clipnoob61",
+        "clips": 1,
+        "views": 547
+      }
+    ]
+  },
+  "nobar": [
+    {
+      "title": "Nobar Chelsea vs Liverpool: 105 kursi penuh, live reaction 80,8 rb views.",
+      "lead": "Nobar bersama Djarum Super (Super Soccer) di Geromball Grounds, Sabtu 5 Desember 2026, disiarkan langsung sebagai live reaction di YouTube Geromball selama 2 jam 6 menit. Tiket sold out dan 105 kursi terisi penuh. Semua konten acara ini ditonton 682 rb kali di YouTube, TikTok, dan Instagram.",
       "stats": [
         {
-          "value": "Full pack",
-          "label": "venue penuh",
-          "note": "unggahan IG @geromball"
+          "value": "80,8 rb",
+          "label": "views live reaction YouTube",
+          "note": "31,6 rb penonton unik, 4,2 rb jam ditonton"
         },
         {
-          "value": "25.457",
-          "label": "views 2 reels recap di IG",
-          "note": "13.639 + 11.818, per 11 Des"
+          "value": "2,4 rb",
+          "label": "penonton bersamaan (puncak)",
+          "note": "rata-rata 1,4 rb, naik terus sampai akhir laga"
         },
         {
-          "value": "5 Des",
-          "label": "Chelsea vs Liverpool",
-          "note": "Geromball Grounds, Tebet"
+          "value": "15,8%",
+          "label": "CTR thumbnail",
+          "note": "dari 234,5 rb impressions"
+        },
+        {
+          "value": "430 rb",
+          "label": "views konten Instagram",
+          "note": "3 poster, 7 story, 2 reels"
+        },
+        {
+          "value": "171 rb",
+          "label": "views 13 clip TikTok",
+          "note": "dari clipper Geromball"
+        },
+        {
+          "value": "105",
+          "label": "kursi terisi penuh",
+          "note": "tiket sold out"
         }
       ],
+      "content": {
+        "title": "Views per konten acara 5 Desember",
+        "desc": "YouTube dari YouTube Studio, Instagram dari Instagram Insights @geromball, TikTok dari data clip. Semua per 11 Desember 2026. Poster nobar dan sold out adalah collab post dengan akun partner.",
+        "rows": [
+          {
+            "label": "13 clip TikTok dari clipper",
+            "sub": "clip live reaction",
+            "views": 170921
+          },
+          {
+            "label": "Poster nobar (collab)",
+            "sub": "4K likes · 369 share",
+            "views": 161603
+          },
+          {
+            "label": "Poster sold out (collab)",
+            "sub": "1,5K likes · 49 share",
+            "views": 132430
+          },
+          {
+            "label": "Live reaction di YouTube",
+            "sub": "CCU puncak 2,4 rb",
+            "views": 80800,
+            "href": "https://youtu.be/ThTy5MpUDAQ"
+          },
+          {
+            "label": "IG story poster live reaction",
+            "sub": "81 profile activity",
+            "views": 50160
+          },
+          {
+            "label": "6 IG story promo dan event",
+            "sub": "pre-match games, preview, suasana nobar",
+            "views": 42255
+          },
+          {
+            "label": "Poster live reaction di IG feed",
+            "sub": "721 likes",
+            "views": 18357
+          },
+          {
+            "label": "Reels \"full pack\"",
+            "views": 13639,
+            "href": "https://www.instagram.com/reel/DgkYfAWhSdA/"
+          },
+          {
+            "label": "Reels recap keseruan",
+            "views": 11818,
+            "href": "https://www.instagram.com/reel/Dgko4tOicy1/"
+          }
+        ]
+      },
+      "clips": {
+        "title": "Clip live reaction dengan views tertinggi",
+        "desc": "Satu clip per akun. Klik untuk membuka clip di TikTok.",
+        "list": [
+          {
+            "account": "clipeerss.._",
+            "views": 41500,
+            "url": "https://www.tiktok.com/@clipeerss.._/video/7715909001363361032",
+            "thumb": "/report/djarum/clip-7715909001363361032.webp",
+            "date": "6 Des"
+          },
+          {
+            "account": "kliptonyte_",
+            "views": 26228,
+            "url": "https://www.tiktok.com/@kliptonyte_/video/7715878908519877908",
+            "thumb": "/report/djarum/clip-7715878908519877908.webp",
+            "date": "6 Des"
+          },
+          {
+            "account": "storybola17_fc",
+            "views": 10998,
+            "url": "https://www.tiktok.com/@storybola17_fc/video/7715872737381698824",
+            "thumb": "/report/djarum/clip-7715872737381698824.webp",
+            "date": "6 Des"
+          },
+          {
+            "account": "midoriyaizk1",
+            "views": 7933,
+            "url": "https://www.tiktok.com/@midoriyaizk1/video/7715829224283884807",
+            "thumb": "/report/djarum/clip-7715829224283884807.webp",
+            "date": "5 Des"
+          }
+        ]
+      },
       "photos": [
         {
           "label": "Selebrasi penonton saat nobar Chelsea vs Liverpool",
@@ -599,11 +1002,6 @@ export const djarumReport: Report = {
         {
           "label": "Penonton nobar di area outdoor",
           "src": "/report/djarum/nobar-5des-recap.webp"
-        },
-        {
-          "label": "Branding Djarum Super di Geromball Grounds",
-          "src": "/deck/grounds/nobar-walkthrough.webp",
-          "video": "/deck/grounds/nobar-walkthrough.mp4"
         }
       ]
     }
@@ -629,15 +1027,15 @@ export const djarumReport: Report = {
     },
     {
       "name": "Nobar offair",
-      "done": 2,
+      "done": 1,
       "target": 1,
-      "note": "Chelsea vs MU (31 Okt) dan Chelsea vs Liverpool (5 Des). Nobar kedua di luar SOW."
+      "note": "Chelsea vs Liverpool, 5 Des, di Geromball Grounds. Sold out, 105 kursi terisi penuh."
     },
     {
       "name": "Live Reaction nobar (YouTube)",
       "done": 1,
       "target": 1,
-      "note": "Sudah tayang. Data views menyusul."
+      "note": "Chelsea vs Liverpool, 5 Des. 80,8 rb views, CCU puncak 2,4 rb."
     }
   ],
   "next": [
@@ -703,6 +1101,15 @@ export const djarumReport: Report = {
         {
           "label": "27 Nov · Pojok Debat: Penentuan 3 Besar Liga Inggris! Pochettino MU Debut di Old Trafford!",
           "url": "https://youtu.be/Uq3IWNQFI3c"
+        }
+      ]
+    },
+    {
+      "title": "Live reaction",
+      "links": [
+        {
+          "label": "5 Des · Live Reaction Chelsea vs Liverpool",
+          "url": "https://youtu.be/ThTy5MpUDAQ"
         }
       ]
     },
