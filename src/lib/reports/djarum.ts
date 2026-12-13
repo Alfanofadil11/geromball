@@ -891,8 +891,13 @@ export const djarumReport: Report = {
   "nobar": [
     {
       "title": "Nobar Chelsea vs Liverpool: 105 kursi penuh, live reaction 80,8 rb views.",
-      "lead": "Nobar bersama Djarum Super (Super Soccer) di Geromball Grounds, Sabtu 5 Desember 2026, disiarkan langsung sebagai live reaction di YouTube Geromball selama 2 jam 6 menit. Tiket sold out dan 105 kursi terisi penuh. Semua konten acara ini ditonton 682 rb kali di YouTube, TikTok, dan Instagram.",
+      "lead": "Nobar bersama Djarum Super (Super Soccer) di Geromball Grounds, Sabtu 5 Desember 2026, disiarkan langsung sebagai live reaction di YouTube Geromball selama 2 jam 6 menit. Tiket sold out dan 105 pengunjung datang. Semua konten acara ini ditonton 682 rb kali di YouTube, TikTok, dan Instagram.",
       "stats": [
+        {
+          "value": "105",
+          "label": "pengunjung datang",
+          "note": "tiket sold out, kapasitas penuh"
+        },
         {
           "value": "80,8 rb",
           "label": "views live reaction YouTube",
@@ -904,9 +909,9 @@ export const djarumReport: Report = {
           "note": "rata-rata 1,4 rb, naik terus sampai akhir laga"
         },
         {
-          "value": "15,8%",
-          "label": "CTR thumbnail",
-          "note": "dari 234,5 rb impressions"
+          "value": "1,6 rb",
+          "label": "pesan chat saat live",
+          "note": "selama live 2 jam 6 menit"
         },
         {
           "value": "430 rb",
@@ -917,11 +922,6 @@ export const djarumReport: Report = {
           "value": "171 rb",
           "label": "views 13 clip TikTok",
           "note": "dari clipper Geromball"
-        },
-        {
-          "value": "105",
-          "label": "kursi terisi penuh",
-          "note": "tiket sold out"
         }
       ],
       "content": {
