@@ -15,7 +15,7 @@ const SECTIONS = [
   { id: "program", label: "Program dan harga" },
   { id: "jadwal", label: "Jadwal" },
   { id: "paket", label: "Pilihan paket" },
-  { id: "free", label: "Free" },
+  { id: "gratis", label: "Gratis" },
   { id: "addon", label: "Add-on" },
   { id: "bukti", label: "Contoh episode" },
 ];
@@ -48,9 +48,6 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
       <ReportNav agency={p.agency} client={p.client} sections={SECTIONS} />
 
       <header className="rp-hero">
-        <p className="rp-lockup-line">
-          {p.agency} × <span className="rp-hl">{p.client}</span>
-        </p>
         <h1 className="rp-h1">
           <span className="rp-hl">{p.client}</span> × Geromball 2027
         </h1>
@@ -84,7 +81,7 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
             <div key={x.name} className={x.free ? "is-free" : undefined}>
               <b>
                 {x.qty} {x.name}
-                {x.free && <i className="cp-free">Free</i>}
+                {x.free && <i className="cp-free">Gratis</i>}
               </b>
               <span>{x.detail}</span>
             </div>
@@ -92,7 +89,7 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
         </div>
       </Sec>
 
-      <Sec id="program" title="Program dan harga" lead="Harga per episode long form. Reels creative dihitung terpisah, reels highlight gratis.">
+      <Sec id="program" title="Program dan harga" lead="Harga di bawah berlaku per episode long form. Reels creative dihitung terpisah dan reels highlight gratis.">
         <div className="cp-formats">
           {p.formats.map((f) => (
             <article key={f.name}>
@@ -121,7 +118,7 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
           <p>
             <b>Reels highlight</b>
             <span>
-              Free <s>{rp(p.highlightValue)}</s>
+              Gratis <s>{rp(p.highlightValue)}</s>
             </span>
           </p>
         </div>
@@ -133,9 +130,9 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
             <thead>
               <tr>
                 <th>Bulan</th>
-                <th>PD Review</th>
-                <th>Manajer</th>
-                <th>Piramida</th>
+                <th>Pojok Debat Review</th>
+                <th>Menjadi Manajer</th>
+                <th>Piramida Sepakbola</th>
               </tr>
             </thead>
             <tbody>
@@ -183,19 +180,19 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
                 </li>
                 <li className="is-hl">
                   <i>{episodes(k.qty)}</i>
-                  <span>Reels highlight (free)</span>
+                  <span>Reels highlight (gratis)</span>
                 </li>
                 <li className="is-hl">
                   <i>+{k.bonusReview}</i>
-                  <span>Bonus Pojok Debat Review (free)</span>
+                  <span>Bonus Pojok Debat Review (gratis)</span>
                 </li>
                 <li className="is-hl">
                   <i>✓</i>
-                  <span>Clipping organik komunitas (free)</span>
+                  <span>Clipping organik komunitas (gratis)</span>
                 </li>
               </ul>
               <p className="cp-target">
-                Target views long form: <b>{views(target(k.qty))}</b>
+                Target <b>{views(target(k.qty))} views</b> untuk long form
               </p>
               <div className="sp-pkg-total">
                 <span>
@@ -210,7 +207,7 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
         <p className="sp-note">Nilai normal dihitung dari harga satuan long form dan reels creative, ditambah reels highlight senilai {rp(p.highlightValue)} per reels.</p>
       </Sec>
 
-      <Sec id="free" title="Free" lead="Termasuk di kedua paket tanpa biaya tambahan.">
+      <Sec id="gratis" title="Gratis" lead="Konten berikut sudah termasuk di kedua paket.">
         <div className="sp-ideas">
           {p.free.map((x) => (
             <div key={x.name}>
@@ -221,7 +218,7 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
         </div>
       </Sec>
 
-      <Sec id="addon" title="Add-on" lead="Bisa ditambahkan ke kedua paket dengan biaya terpisah.">
+      <Sec id="addon" title="Add-on" lead="Add-on bisa ditambahkan ke kedua paket dengan biaya terpisah.">
         <div className="cp-addons">
           {p.addons.map((a) => (
             <article key={a.name}>
@@ -234,7 +231,7 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
         </div>
       </Sec>
 
-      <Sec id="bukti" title="Contoh episode" lead="Beberapa episode Geromball dari ketiga program di atas.">
+      <Sec id="bukti" title="Contoh episode" lead="Berikut beberapa episode Geromball dari ketiga program.">
         <div className="sp-refs cp-refs">
           {p.references.map((r) => (
             <a key={r.url} className="sp-ref" href={r.url} target="_blank" rel="noopener noreferrer">
@@ -254,7 +251,7 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
             </a>
           ))}
         </div>
-        <p className="sp-note">Yang masih perlu disepakati: {p.tbc.join(", ")}.</p>
+        <p className="sp-note">Beberapa hal masih perlu disepakati bersama, yaitu {p.tbc.slice(0, -1).join(", ")}, serta {p.tbc[p.tbc.length - 1]}.</p>
         <div className="sp-contact">
           {p.contacts.map((c) => (
             <p key={c.name}>
