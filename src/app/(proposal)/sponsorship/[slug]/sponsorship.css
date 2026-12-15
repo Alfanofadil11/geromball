@@ -755,3 +755,9 @@
   padding-left: 12px;
   padding-right: 12px;
 }
+.rp .cp-sched th {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 13px;
+  vertical-align: bottom;
+}
