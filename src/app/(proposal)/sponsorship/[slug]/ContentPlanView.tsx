@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import type { ContentPlan } from "@/lib/sponsorships/types";
 import { inter, interTight } from "../../report/[slug]/fonts";
 import ReportNav from "../../report/[slug]/ReportNav";
+import PlanCalculator from "./PlanCalculator";
 
 // Content-program proposal in the same article layout as the mini soccer sponsorship:
 // last phase's results, what one episode is, the three formats, schedule, packages, free items, add-ons.
@@ -17,6 +18,7 @@ const SECTIONS = [
   { id: "paket", label: "Pilihan paket" },
   { id: "gratis", label: "Gratis" },
   { id: "addon", label: "Add-on" },
+  { id: "rewards", label: "Geromball Rewards" },
   { id: "bukti", label: "Contoh episode" },
 ];
 
@@ -229,7 +231,41 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
             </article>
           ))}
         </div>
+        {p.calculator && (
+          <>
+            <h3 className="sp-sub cp-calc-title">Hitung paket</h3>
+            <p className="sp-note">Pilih paket, lalu tambahkan add-on atau konten lain untuk melihat total biayanya. Angka di kalkulator ini tidak tersimpan.</p>
+            <PlanCalculator p={p} />
+          </>
+        )}
       </Sec>
+
+      {p.rewards && (
+        <Sec id="rewards" title="Contoh Geromball Rewards" lead={p.rewards.lead}>
+          <ol className="cp-steps">
+            {p.rewards.steps.map((s, i) => (
+              <li key={s.name}>
+                <i>{i + 1}</i>
+                <b>{s.name}</b>
+                <span>{s.detail}</span>
+              </li>
+            ))}
+          </ol>
+          <div className="cp-example">
+            <h3>{p.rewards.example.title}</h3>
+            <dl>
+              {p.rewards.example.rows.map((r) => (
+                <div key={r.label}>
+                  <dt>{r.label}</dt>
+                  <dd>{r.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <p>{p.rewards.example.result}</p>
+          </div>
+          <p className="sp-note">{p.rewards.example.note}</p>
+        </Sec>
+      )}
 
       <Sec id="bukti" title="Contoh episode" lead="Berikut beberapa episode Geromball dari ketiga program.">
         <div className="sp-refs cp-refs">
