@@ -119,6 +119,38 @@ export const djarum2027: ContentPlan = {
       detail: "Seluruh budget dari Djarum Super dibagikan ke clipper yang mengunggah potongan konten Djarum Super.",
     },
   ],
+  calculator: {
+    addons: [
+      { id: "lr", name: "Live Reaction", unitPrice: 50_000_000, unit: "pertandingan" },
+      { id: "nobar", name: "Nobar Geromball Grounds", unitPrice: 65_000_000, unit: "pertandingan" },
+    ],
+    rewards: { name: "Geromball Rewards", minBudget: 5_000_000, step: 5_000_000 },
+  },
+  // Geromball Rewards = the Clip Rewards portal (geromball.com/clip, src/app/(clip)). Steps follow the portal code:
+  // campaign per YouTube video, bio-code account verification, one submission per video id, views locked
+  // after lock_days (default 14), paid per 1K views from the budget. The rates, minimum and cap are the
+  // portal's trial-campaign values (DB, 15 Dec 2026: "Budget dan tarif masih angka contoh"); no clips submitted yet.
+  rewards: {
+    lead: "Geromball Rewards adalah portal clipper Geromball di geromball.com/clip. Clipper dibayar per 1.000 views dari klip yang mereka unggah, dan seluruh bayarannya diambil dari budget campaign Djarum Super.",
+    steps: [
+      { name: "Geromball membuat campaign", detail: "Satu campaign dibuat dari satu video YouTube Djarum Super, lengkap dengan brief, aturan klip, budget, dan tarif per 1.000 views." },
+      { name: "Clipper mendaftar", detail: "Clipper mendaftar di portal dan memverifikasi akun TikTok atau Instagram-nya dengan menaruh kode dari Geromball di bio." },
+      { name: "Clipper mengirim klip", detail: "Clipper memotong video, mengunggah klip di akun yang sudah terverifikasi, lalu mengirim link-nya. Satu klip hanya bisa dikirim sekali." },
+      { name: "Geromball membayar", detail: "Tim Geromball mereview setiap klip. Views dihitung sampai 14 hari setelah klip diunggah, lalu clipper dibayar dari budget campaign." },
+    ],
+    example: {
+      title: "Contoh satu campaign Djarum Super",
+      rows: [
+        { label: "Video sumber", value: "1 episode Pojok Debat Review" },
+        { label: "Budget dari Djarum Super", value: "Rp5 jt" },
+        { label: "Tarif TikTok", value: "Rp10.000 per 1.000 views" },
+        { label: "Tarif Instagram", value: "Rp8.000 per 1.000 views" },
+        { label: "Bayaran per klip", value: "Minimal Rp10.000, maksimal Rp250.000" },
+      ],
+      result: "Dengan budget Rp5 jt dan tarif TikTok Rp10.000, budget habis setelah klip para clipper mencapai 500 rb views di TikTok. Karena satu klip dibayar paling banyak Rp250.000, budget itu terbagi ke paling sedikit 20 klip.",
+      note: "Tarif di atas adalah tarif uji coba di portal. Tarif final kami sepakati bersama Djarum Super sebelum campaign dimulai.",
+    },
+  },
   references: [
     { title: "Rombak Skuad Liverpool 26/27", format: "Menjadi Manajer", url: "https://www.youtube.com/watch?v=sdYH__Ltoi8", views: 216_749, date: "8 Okt 2026", cover: "https://i.ytimg.com/vi/sdYH__Ltoi8/mqdefault.jpg" },
     { title: "Rombak Skuad COMO 26/27", format: "Menjadi Manajer", url: "https://www.youtube.com/watch?v=YjlMz-UuGlE", views: 179_898, date: "4 Nov 2026", cover: "https://i.ytimg.com/vi/YjlMz-UuGlE/mqdefault.jpg" },

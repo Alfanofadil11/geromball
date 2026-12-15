@@ -64,6 +64,16 @@ export type ContentPlan = {
   }[];
   free: { name: string; detail: string }[];
   addons: { name: string; price: string; detail: string; proof?: string }[];
+  // Live calculator under the add-ons: package + add-ons + content proposed during the pitch.
+  calculator?: {
+    addons: { id: string; name: string; unitPrice: number; unit: string }[];
+    rewards: { name: string; minBudget: number; step: number };
+  };
+  rewards?: {
+    lead: string;
+    steps: { name: string; detail: string }[];
+    example: { title: string; rows: { label: string; value: string }[]; result: string; note: string };
+  };
   references: { title: string; format: string; url: string; views: number; approx?: boolean; date: string; cover: string }[];
   tbc: string[];
   contacts: { name: string; role?: string; email?: string }[];
