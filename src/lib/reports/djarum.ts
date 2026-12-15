@@ -22,7 +22,7 @@ export const djarumReport: Report = {
   "updated": "11 Desember 2026",
   "summary": [
     {
-      "value": "14,79 jt",
+      "value": "14,98 jt",
       "label": "total views semua konten",
       "note": "long form YouTube, short form, dan clip clipper TikTok"
     },
@@ -32,14 +32,14 @@ export const djarumReport: Report = {
       "note": "14 episode, rata-rata 108 rb"
     },
     {
-      "value": "4,02 jt",
+      "value": "4,08 jt",
       "label": "views short form",
-      "note": "15 reels di TikTok, IG, dan YT Shorts"
+      "note": "17 reels di TikTok, IG, dan YT Shorts"
     },
     {
-      "value": "9,26 jt",
+      "value": "9,40 jt",
       "label": "views clip clipper TikTok",
-      "note": "408 clip dari 17 akun"
+      "note": "451 clip dari 19 akun"
     },
     {
       "value": "105",
@@ -261,7 +261,9 @@ export const djarumReport: Report = {
           "views": 35670
         },
         {
-          "platform": "YT Shorts"
+          "platform": "YT Shorts",
+          "url": "https://www.youtube.com/shorts/URyiQK-QR-A",
+          "views": 1167
         }
       ],
       "thumb": "/report/djarum/sf-nongkrong.webp"
@@ -443,7 +445,9 @@ export const djarumReport: Report = {
           "views": 28017
         },
         {
-          "platform": "YT Shorts"
+          "platform": "YT Shorts",
+          "url": "https://www.youtube.com/shorts/UXZY2HO7wKI",
+          "views": 3016
         }
       ],
       "thumb": "/report/djarum/sf-song.webp"
@@ -516,6 +520,48 @@ export const djarumReport: Report = {
         }
       ],
       "thumb": "/report/djarum/sf-02uku_6qyBw.webp"
+    },
+    {
+      "sow": "Reels",
+      "title": "Fermin Lopez lebih baik dari Bruno Fernandes??",
+      "date": "14 Des",
+      "posts": [
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@geromball/video/7719060194034044168",
+          "views": 22000
+        },
+        {
+          "platform": "IG Reels"
+        },
+        {
+          "platform": "YT Shorts",
+          "url": "https://www.youtube.com/shorts/j4IkubDXqIg",
+          "views": 4442
+        }
+      ],
+      "thumb": "/report/djarum/sf-j4IkubDXqIg.webp"
+    },
+    {
+      "sow": "Reels",
+      "title": "Cole Palmer ternyata bukan pemain yang nggak bisa dijual!",
+      "date": "14 Des",
+      "posts": [
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@geromball/video/7719145819852590344",
+          "views": 15500
+        },
+        {
+          "platform": "IG Reels"
+        },
+        {
+          "platform": "YT Shorts",
+          "url": "https://www.youtube.com/shorts/ZyhKwiEemRM",
+          "views": 7091
+        }
+      ],
+      "thumb": "/report/djarum/sf-ZyhKwiEemRM.webp"
     }
   ],
   "channels": [
@@ -525,30 +571,30 @@ export const djarumReport: Report = {
     },
     {
       "name": "Short form",
-      "views": 4023637
+      "views": 4076853
     },
     {
       "name": "Clip clipper TikTok",
-      "views": 9263326
+      "views": 9398255
     }
   ],
   "clippers": {
-    "clips": 408,
-    "views": 9263326,
-    "accounts": 17,
+    "clips": 451,
+    "views": 9398255,
+    "accounts": 19,
     "episodes": [
       {
         "name": "Pojok Debat 21 Sep",
         "ytId": "dRuQ_sOIT-E",
-        "clips": 13,
-        "views": 326162,
+        "clips": 15,
+        "views": 369411,
         "basket": 0
       },
       {
         "name": "Pojok Debat 27 Sep",
         "ytId": "vMTQ1wwcW1o",
-        "clips": 9,
-        "views": 67585,
+        "clips": 10,
+        "views": 75677,
         "basket": 0
       },
       {
@@ -568,8 +614,8 @@ export const djarumReport: Report = {
       {
         "name": "Pojok Debat 19 Okt",
         "ytId": "1CRwxGaSL3c",
-        "clips": 37,
-        "views": 853682,
+        "clips": 39,
+        "views": 858725,
         "basket": 0
       },
       {
@@ -582,22 +628,22 @@ export const djarumReport: Report = {
       {
         "name": "Pojok Debat 26 Okt",
         "ytId": "-P5nvkcZXWM",
-        "clips": 45,
-        "views": 1138463,
+        "clips": 47,
+        "views": 1144038,
         "basket": 0
       },
       {
         "name": "Pojok Debat 30 Okt",
         "ytId": "7kIYJj-tPu0",
-        "clips": 53,
-        "views": 1693361,
+        "clips": 55,
+        "views": 1739722,
         "basket": 0
       },
       {
         "name": "Pojok Debat 2 Nov",
         "ytId": "V73Wlwjmkh4",
-        "clips": 50,
-        "views": 979235,
+        "clips": 57,
+        "views": 983166,
         "basket": 0
       },
       {
@@ -610,29 +656,29 @@ export const djarumReport: Report = {
       {
         "name": "Pojok Debat 5 Nov",
         "ytId": "88czLQ9VKOc",
-        "clips": 43,
-        "views": 756602,
+        "clips": 55,
+        "views": 761753,
         "basket": 0
       },
       {
         "name": "Pojok Debat 9 Nov",
         "ytId": "ohgirJyyuG0",
-        "clips": 43,
-        "views": 1192432,
+        "clips": 50,
+        "views": 1194316,
         "basket": 0
       },
       {
         "name": "Menjadi Manajer: Chelsea",
         "ytId": "ZIQSqbeGPA8",
-        "clips": 7,
-        "views": 26234,
+        "clips": 9,
+        "views": 27144,
         "basket": 0
       },
       {
         "name": "Pojok Debat 27 Nov",
         "ytId": "Uq3IWNQFI3c",
-        "clips": 37,
-        "views": 588660,
+        "clips": 43,
+        "views": 603393,
         "basket": 0
       }
     ],
@@ -721,8 +767,8 @@ export const djarumReport: Report = {
     "daily": [
       {
         "date": "21 Sep",
-        "clips": 18,
-        "views": 239766
+        "clips": 21,
+        "views": 291107
       },
       {
         "date": "28 Sep",
@@ -741,33 +787,33 @@ export const djarumReport: Report = {
       },
       {
         "date": "19 Okt",
-        "clips": 76,
-        "views": 1825939
+        "clips": 77,
+        "views": 1830618
       },
       {
         "date": "26 Okt",
-        "clips": 94,
-        "views": 2762724
+        "clips": 98,
+        "views": 2814660
       },
       {
         "date": "2 Nov",
-        "clips": 100,
-        "views": 1898284
+        "clips": 119,
+        "views": 1907366
       },
       {
         "date": "9 Nov",
-        "clips": 44,
-        "views": 1206121
+        "clips": 50,
+        "views": 1207545
       },
       {
         "date": "16 Nov",
-        "clips": 0,
-        "views": 0
+        "clips": 2,
+        "views": 824
       },
       {
         "date": "23 Nov",
-        "clips": 43,
-        "views": 613933
+        "clips": 51,
+        "views": 629576
       },
       {
         "date": "30 Nov",
@@ -784,8 +830,8 @@ export const djarumReport: Report = {
     "accountsTop": [
       {
         "account": "midoriyaizk1",
-        "clips": 95,
-        "views": 2743230
+        "clips": 99,
+        "views": 2797203
       },
       {
         "account": "clipsbola4",
@@ -794,8 +840,8 @@ export const djarumReport: Report = {
       },
       {
         "account": "clipeerss.._",
-        "clips": 99,
-        "views": 1407819
+        "clips": 102,
+        "views": 1458161
       },
       {
         "account": "finestfansemyu_",
@@ -809,8 +855,8 @@ export const djarumReport: Report = {
       },
       {
         "account": "clipst44",
-        "clips": 30,
-        "views": 538155
+        "clips": 49,
+        "views": 544237
       },
       {
         "account": "clippers_bola",
@@ -839,8 +885,8 @@ export const djarumReport: Report = {
       },
       {
         "account": "ahmad.fahrudin47",
-        "clips": 5,
-        "views": 24131
+        "clips": 9,
+        "views": 24919
       },
       {
         "account": "user4750912427578",
@@ -849,8 +895,23 @@ export const djarumReport: Report = {
       },
       {
         "account": "csltclip2",
-        "clips": 6,
-        "views": 13896
+        "clips": 8,
+        "views": 14720
+      },
+      {
+        "account": "stoneball88",
+        "clips": 1,
+        "views": 12787
+      },
+      {
+        "account": "akbarhungkul3",
+        "clips": 4,
+        "views": 7957
+      },
+      {
+        "account": "clipnoob61",
+        "clips": 7,
+        "views": 2723
       },
       {
         "account": "foofballframe.id",
@@ -861,11 +922,6 @@ export const djarumReport: Report = {
         "account": "tik.bol3",
         "clips": 1,
         "views": 802
-      },
-      {
-        "account": "clipnoob61",
-        "clips": 1,
-        "views": 547
       }
     ]
   },
@@ -1018,7 +1074,7 @@ export const djarumReport: Report = {
     },
     {
       "name": "Creative Reels dan Highlight Reels",
-      "done": 15,
+      "done": 17,
       "target": 26,
       "note": "13 creative + 13 highlight, mirror ke IG, TikTok, dan YT Shorts."
     },
@@ -1170,6 +1226,14 @@ export const djarumReport: Report = {
         {
           "label": "25 Nov: Kasih paham sannn",
           "url": "https://www.tiktok.com/@geromball/video/7712093646371228936"
+        },
+        {
+          "label": "14 Des: Fermin Lopez lebih baik dari Bruno Fernandes??",
+          "url": "https://www.tiktok.com/@geromball/video/7719060194034044168"
+        },
+        {
+          "label": "14 Des: Cole Palmer ternyata bukan pemain yang nggak bisa dijual!",
+          "url": "https://www.tiktok.com/@geromball/video/7719145819852590344"
         }
       ]
     }
