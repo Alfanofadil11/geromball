@@ -138,6 +138,12 @@ export const djarum2027: ContentPlan = {
       { name: "Clipper mengirim klip", detail: "Clipper memotong video, mengunggah klip di akun yang sudah terverifikasi, lalu mengirim link-nya. Satu klip hanya bisa dikirim sekali." },
       { name: "Geromball membayar", detail: "Tim Geromball mereview setiap klip. Views dihitung sampai 14 hari setelah klip diunggah, lalu clipper dibayar dari budget campaign." },
     ],
+    // Screenshots of the real portal components (src/app/(clip)) rendered with example Djarum data, 15 Dec 2026.
+    screens: [
+      { src: "/sponsorship/djarum-super-2027/rewards-home.webp", label: "Halaman utama clipper", detail: "Clipper melihat campaign Djarum Super yang sedang berjalan, tarif per 1.000 views, sisa budget, dan penghasilannya sendiri." },
+      { src: "/sponsorship/djarum-super-2027/rewards-campaign.webp", label: "Halaman satu campaign", detail: "Clipper membaca brief dan aturan Djarum Super, melihat video sumbernya, lalu mengirim link klip dari halaman ini." },
+    ],
+    screensNote: "Tampilan portal Geromball Rewards dengan data contoh. Angka penghasilan, budget terpakai, dan jumlah clipper di gambar ini bukan hasil campaign sungguhan.",
     example: {
       title: "Contoh satu campaign Djarum Super",
       rows: [
