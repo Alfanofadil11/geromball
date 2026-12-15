@@ -4,6 +4,7 @@
 export type Photo = { src: string; label: string };
 
 export type Sponsorship = {
+  kind?: "match";
   slug: string;
   client: string;
   agency: string;
@@ -27,6 +28,43 @@ export type Sponsorship = {
   /** Per-match SOW totals shown in each package: qty per match, multiplied by the package's match count. */
   packageSow: { per: number; text: string; times?: boolean; highlight?: boolean }[];
   packages: { name: string; matches: number; schedule: string; normal: number; price: number; recommended?: boolean }[];
+  tbc: string[];
+  contacts: { name: string; role?: string; email?: string }[];
+};
+
+// A content-program proposal (long form + reels per episode) with yearly packages, in the same
+// article style as the sponsorship page. `kind` tells the page which view to render.
+export type ContentPlan = {
+  kind: "content";
+  slug: string;
+  client: string;
+  agency: string;
+  codeSha256: string;
+  clientColor: { fill: string; onDark: string };
+  palette?: [string, string, string, string, string]; // --t1 darkest … --t5 lightest
+  clientLogo?: string;
+  title: string;
+  dated: string;
+  lede: string;
+  photos: Photo[];
+  recap: { title: string; lead: string; stats: { value: string; label: string; note: string }[] };
+  episode: { line: string; parts: { qty: string; name: string; detail: string; free?: boolean }[] };
+  formats: { name: string; price: number; target: number; slot: string; detail: string; proof: string }[];
+  reelsPrice: number;
+  highlightValue: number;
+  schedule: { note: string; rows: { month: string; review: number; mm: number; piramida: number }[] };
+  packages: {
+    name: string;
+    period: string;
+    qty: { review: number; mm: number; piramida: number };
+    bonusReview: number;
+    normal: number;
+    price: number;
+    recommended?: boolean;
+  }[];
+  free: { name: string; detail: string }[];
+  addons: { name: string; price: string; detail: string; proof?: string }[];
+  references: { title: string; format: string; url: string; views: number; approx?: boolean; date: string; cover: string }[];
   tbc: string[];
   contacts: { name: string; role?: string; email?: string }[];
 };
