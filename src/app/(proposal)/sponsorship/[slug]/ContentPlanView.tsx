@@ -220,7 +220,7 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
         </div>
       </Sec>
 
-      <Sec id="addon" title="Add-on" lead="Add-on bisa ditambahkan ke kedua paket dengan biaya terpisah.">
+      <Sec id="addon" title="Add-on" lead="Add-on bisa ditambahkan ke kedua paket dengan biaya terpisah. Live Reaction dan Nobar yang diambil bersama paket mendapat diskon yang sama dengan paketnya, yaitu 30,3% untuk Setengah Musim dan 37,5% untuk 1 Tahun. Geromball Rewards tidak didiskon karena seluruh budget-nya dibayarkan ke clipper.">
         <div className="cp-addons">
           {p.addons.map((a) => (
             <article key={a.name}>
@@ -251,6 +251,19 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
               </li>
             ))}
           </ol>
+          <div className="cp-screens">
+            {p.rewards.screens.map((x) => (
+              <figure key={x.src}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={x.src} alt={`Tampilan portal Geromball Rewards: ${x.label}`} loading="lazy" />
+                <figcaption>
+                  <b>{x.label}</b>
+                  <span>{x.detail}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <p className="sp-note">{p.rewards.screensNote}</p>
           <div className="cp-example">
             <h3>{p.rewards.example.title}</h3>
             <dl>

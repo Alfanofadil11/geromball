@@ -10,6 +10,10 @@ type Extra = { key: number; name: string; price: number; qty: number };
 
 const rp = (n: number) =>
   n === 0 ? "Rp0" : n >= 1e9 ? `Rp${(n / 1e9).toLocaleString("id-ID", { maximumFractionDigits: 3 })} M` : `Rp${(n / 1e6).toLocaleString("id-ID", { maximumFractionDigits: 1 })} jt`;
+// Live Reaction and Nobar taken with a package get the package's own discount (price / normal),
+// rounded to the nearest Rp100.000 per unit (what the jt display shows). Geromball Rewards is never discounted: it all goes to clippers.
+const discounted = (unit: number, factor: number) => Math.round((unit * factor) / 100_000) * 100_000;
+const pct = (f: number) => `${(Math.round((1 - f) * 1000) / 10).toLocaleString("id-ID")}%`;
 const jt = (s: string) => Math.max(0, Math.round((Number(s.replace(",", ".")) || 0) * 1e6));
 
 function Stepper({ label, value, onChange, min = 0 }: { label: string; value: number; onChange: (n: number) => void; min?: number }) {
@@ -36,7 +40,10 @@ export default function PlanCalculator({ p }: { p: ContentPlan }) {
   const [nextKey, setNextKey] = useState(1);
 
   const chosen = pkg >= 0 ? p.packages[pkg] : null;
-  const addonTotal = calc.addons.reduce((s, a) => s + (addons[a.id] ?? 0) * a.unitPrice, 0);
+  const factor = chosen ? chosen.price / chosen.normal : 1;
+  const unitOf = (a: { unitPrice: number }) => discounted(a.unitPrice, factor);
+  const addonTotal = calc.addons.reduce((s, a) => s + (addons[a.id] ?? 0) * unitOf(a), 0);
+  const addonNormal = calc.addons.reduce((s, a) => s + (addons[a.id] ?? 0) * a.unitPrice, 0);
   const rewardsTotal = campaigns * budget;
   const extraTotal = extras.reduce((s, e) => s + e.price * e.qty, 0);
   const total = (chosen?.price ?? 0) + addonTotal + rewardsTotal + extraTotal;
@@ -67,18 +74,26 @@ export default function PlanCalculator({ p }: { p: ContentPlan }) {
               <span>
                 <b>{a.name}</b>
                 <small>
-                  {rp(a.unitPrice)} per {a.unit}
+                  {chosen ? (
+                    <>
+                      <s>{rp(a.unitPrice)}</s> {rp(unitOf(a))} per {a.unit}, diskon {pct(factor)}
+                    </>
+                  ) : (
+                    <>
+                      {rp(a.unitPrice)} per {a.unit}
+                    </>
+                  )}
                 </small>
               </span>
               <Stepper label={a.name} value={addons[a.id] ?? 0} onChange={(n) => setAddons((s) => ({ ...s, [a.id]: n }))} />
-              <em>{rp((addons[a.id] ?? 0) * a.unitPrice)}</em>
+              <em>{rp((addons[a.id] ?? 0) * unitOf(a))}</em>
             </li>
           ))}
           <li>
             <span>
               <b>{calc.rewards.name}</b>
               <label className="cp-inline">
-                Budget per campaign Rp
+                Tanpa diskon. Budget per campaign Rp
                 <input
                   type="number"
                   inputMode="decimal"
@@ -138,8 +153,10 @@ export default function PlanCalculator({ p }: { p: ContentPlan }) {
             <dd>{rp(chosen?.price ?? 0)}</dd>
           </div>
           <div>
-            <dt>Add-on</dt>
-            <dd>{rp(addonTotal)}</dd>
+            <dt>{chosen && addonTotal > 0 ? `Add-on (diskon ${pct(factor)})` : "Add-on"}</dt>
+            <dd>
+              {chosen && addonTotal > 0 && <s>{rp(addonNormal)}</s>} {rp(addonTotal)}
+            </dd>
           </div>
           <div>
             <dt>{calc.rewards.name}</dt>

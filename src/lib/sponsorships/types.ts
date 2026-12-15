@@ -72,6 +72,8 @@ export type ContentPlan = {
   rewards?: {
     lead: string;
     steps: { name: string; detail: string }[];
+    screens: { src: string; label: string; detail: string }[];
+    screensNote: string;
     example: { title: string; rows: { label: string; value: string }[]; result: string; note: string };
   };
   references: { title: string; format: string; url: string; views: number; approx?: boolean; date: string; cover: string }[];
