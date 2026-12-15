@@ -11,10 +11,10 @@ const rp = (n: number) => (n >= 1e9 ? `Rp${(n / 1e9).toLocaleString("id-ID", { m
 
 const SECTIONS = [
   { id: "fase-2", label: "Hasil Fase 2" },
-  { id: "episode", label: "Satu episode" },
+  { id: "episode", label: "Isi episode" },
   { id: "program", label: "Program dan harga" },
   { id: "jadwal", label: "Jadwal" },
-  { id: "paket", label: "Paket 2027" },
+  { id: "paket", label: "Pilihan paket" },
   { id: "free", label: "Free" },
   { id: "addon", label: "Add-on" },
   { id: "bukti", label: "Contoh episode" },
@@ -70,7 +70,6 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
         <ul className="sp-promises">
           {p.recap.stats.map((s) => (
             <li key={s.label}>
-              <small>Fase 2</small>
               <b>{s.value}</b>
               <span>{s.label}</span>
               <em>{s.note}</em>
@@ -79,7 +78,7 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
         </ul>
       </Sec>
 
-      <Sec id="episode" title="Satu episode, tiga konten." lead={p.episode.line}>
+      <Sec id="episode" title="Isi setiap episode" lead={p.episode.line}>
         <div className="sp-ideas">
           {p.episode.parts.map((x) => (
             <div key={x.name} className={x.free ? "is-free" : undefined}>
@@ -93,7 +92,7 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
         </div>
       </Sec>
 
-      <Sec id="program" title="Program dan harga satuan." lead="Harga per episode long form. Setiap episode ditambah 1 reels creative dan 1 reels highlight.">
+      <Sec id="program" title="Program dan harga" lead="Harga per episode long form. Reels creative dihitung terpisah, reels highlight gratis.">
         <div className="cp-formats">
           {p.formats.map((f) => (
             <article key={f.name}>
@@ -128,7 +127,7 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
         </div>
       </Sec>
 
-      <Sec id="jadwal" title="Jadwal tayang." lead={p.schedule.note}>
+      <Sec id="jadwal" title="Jadwal tayang" lead={p.schedule.note}>
         <div className="sp-rundown cp-sched">
           <table>
             <thead>
@@ -153,14 +152,14 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
             </tbody>
           </table>
         </div>
-        <p className="sp-note">Contoh untuk Setengah Musim. Paket 1 Tahun melanjutkan pola yang sama sampai Desember: Menjadi Manajer dan Piramida Sepakbola 1 per bulan, Pojok Debat Review mengikuti jadwal liga.</p>
+        <p className="sp-note">Tabel di atas adalah perkiraan untuk paket Setengah Musim. Di paket 1 Tahun, Menjadi Manajer dan Piramida Sepakbola tetap 1 episode per bulan sampai Desember.</p>
       </Sec>
 
-      <Sec id="paket" title="Paket 2027.">
+      <Sec id="paket" title="Pilihan paket">
         <div className="sp-pkgs">
           {p.packages.map((k) => (
             <article key={k.name} className={`sp-pkg ${k.recommended ? "is-rec" : ""}`}>
-              {k.recommended && <p className="sp-tag">Paling hemat</p>}
+              {k.recommended && <p className="sp-tag">Rekomendasi</p>}
               <h3>{k.name}</h3>
               <p className="sp-pkg-sched">
                 {k.period} · {episodes(k.qty)} episode
@@ -196,7 +195,7 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
                 </li>
               </ul>
               <p className="cp-target">
-                Target total <b>{views(target(k.qty))} views</b> long form
+                Target views long form: <b>{views(target(k.qty))}</b>
               </p>
               <div className="sp-pkg-total">
                 <span>
@@ -211,7 +210,7 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
         <p className="sp-note">Nilai normal dihitung dari harga satuan long form dan reels creative, ditambah reels highlight senilai {rp(p.highlightValue)} per reels.</p>
       </Sec>
 
-      <Sec id="free" title="Free di semua paket.">
+      <Sec id="free" title="Free" lead="Termasuk di kedua paket tanpa biaya tambahan.">
         <div className="sp-ideas">
           {p.free.map((x) => (
             <div key={x.name}>
@@ -222,7 +221,7 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
         </div>
       </Sec>
 
-      <Sec id="addon" title="Add-on." lead="Bisa ditambahkan ke paket mana saja, dihitung terpisah.">
+      <Sec id="addon" title="Add-on" lead="Bisa ditambahkan ke kedua paket dengan biaya terpisah.">
         <div className="cp-addons">
           {p.addons.map((a) => (
             <article key={a.name}>
@@ -235,7 +234,7 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
         </div>
       </Sec>
 
-      <Sec id="bukti" title="Contoh episode." lead="Episode Geromball dengan views tertinggi dari tiga program yang ditawarkan.">
+      <Sec id="bukti" title="Contoh episode" lead="Beberapa episode Geromball dari ketiga program di atas.">
         <div className="sp-refs cp-refs">
           {p.references.map((r) => (
             <a key={r.url} className="sp-ref" href={r.url} target="_blank" rel="noopener noreferrer">
@@ -255,7 +254,7 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
             </a>
           ))}
         </div>
-        <p className="sp-note">Masih kita sepakati bersama: {p.tbc.join(", ")}.</p>
+        <p className="sp-note">Yang masih perlu disepakati: {p.tbc.join(", ")}.</p>
         <div className="sp-contact">
           {p.contacts.map((c) => (
             <p key={c.name}>

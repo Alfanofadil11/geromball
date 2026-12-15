@@ -15,15 +15,15 @@ export const djarum2027: ContentPlan = {
   palette: ["#1d1d1f", "#c8102e", "#e4505f", "#f19aa3", "#fadadd"], // same as the Fase 2 report
   title: "Proposal Djarum Super × Geromball 2027",
   dated: "Desember 2026",
-  lede: "Lanjutan kerja sama Fase 2: Pojok Debat Review setiap Senin, Menjadi Manajer, dan IP baru Piramida Sepakbola, masing-masing dengan reels creative dan reels highlight. Dua pilihan: setengah musim (Jan–Mei) atau satu tahun penuh (Jan–Des).",
+  lede: "Lanjutan kerja sama dari Fase 2, dengan dua pilihan paket: Setengah Musim (Januari–Mei) dan 1 Tahun (Januari–Desember).",
   photos: [
     { src: "/report/djarum/sf-mhx-SLcl2hY.webp", label: "Reels Djarum Super × Geromball" },
     { src: "/report/djarum/nobar-5des-recap.webp", label: "Nobar Chelsea vs Liverpool, 5 Des 2026" },
     { src: "/report/djarum/sf-v3FYufqz5Lw.webp", label: "Reels Djarum Super × Geromball" },
   ],
   recap: {
-    title: "Fase 2 sudah jalan: 14,79 jt views.",
-    lead: "Hasil kerja sama Djarum Super × Geromball, 21 September sampai 11 Desember 2026.",
+    title: "Hasil Fase 2",
+    lead: "Periode 21 September sampai 11 Desember 2026.",
     stats: [
       { value: "14,79 jt", label: "total views semua konten", note: "Long form YouTube, short form, dan clip clipper TikTok" },
       { value: "1,51 jt", label: "views long form", note: "14 episode, rata-rata 108 rb" },
@@ -32,11 +32,11 @@ export const djarum2027: ContentPlan = {
     ],
   },
   episode: {
-    line: "Setiap episode terdiri dari tiga konten.",
+    line: "Setiap episode berisi tiga konten berikut.",
     parts: [
-      { qty: "1", name: "Long form", detail: "Episode utama di YouTube Geromball dengan integrasi Djarum Super." },
-      { qty: "1", name: "Reels creative", detail: "Short video original dengan Djarum Super di dalam konsepnya. TikTok, IG Reels, YouTube Shorts." },
-      { qty: "1", name: "Reels highlight", detail: "Potongan momen terbaik dari episode. TikTok, IG Reels, YouTube Shorts.", free: true },
+      { qty: "1", name: "Long form", detail: "Video di YouTube Geromball dengan integrasi Djarum Super." },
+      { qty: "1", name: "Reels creative", detail: "Video pendek dengan konsep khusus untuk Djarum Super. Tayang di TikTok, IG Reels, dan YouTube Shorts." },
+      { qty: "1", name: "Reels highlight", detail: "Potongan dari episode long form. Tayang di TikTok, IG Reels, dan YouTube Shorts.", free: true },
     ],
   },
   formats: [
@@ -44,31 +44,31 @@ export const djarum2027: ContentPlan = {
       name: "Pojok Debat Review",
       price: 35_000_000,
       target: 50_000,
-      slot: "Setiap Senin di pekan ada match",
-      detail: "Talk show review pertandingan akhir pekan. Tidak tayang saat jeda internasional.",
-      proof: "Fase 2: rata-rata 84,8 rb views dari 11 episode",
+      slot: "Tayang Senin setelah pekan pertandingan",
+      detail: "Talk show yang membahas pertandingan akhir pekan. Libur saat jeda internasional.",
+      proof: "Rata-rata Fase 2: 84,8 rb views per episode (11 episode)",
     },
     {
       name: "Menjadi Manajer",
       price: 50_000_000,
       target: 100_000,
       slot: "1 episode per bulan",
-      detail: "Talent Geromball merombak skuad satu klub seperti manajer sungguhan.",
-      proof: "Fase 2: rata-rata 191,7 rb views dari 3 episode",
+      detail: "Talent Geromball menyusun ulang skuad satu klub sebagai manajer.",
+      proof: "Rata-rata Fase 2: 191,7 rb views per episode (3 episode)",
     },
     {
       name: "Piramida Sepakbola",
       price: 50_000_000,
       target: 100_000,
       slot: "1 episode per bulan",
-      detail: "IP baru Geromball: challenge menyusun piramida tim legendaris, dari pemain terbaik sampai paling bawah.",
-      proof: "2 episode pertama: masing-masing ±136 rb views",
+      detail: "Format baru Geromball. Talent menyusun tim legendaris sebuah klub dalam bentuk piramida.",
+      proof: "Dua episode pertama: sekitar 136 rb views per episode",
     },
   ],
   reelsPrice: 10_000_000,
   highlightValue: 5_000_000,
   schedule: {
-    note: "Pojok Debat Review hanya tayang di Senin setelah pekan ada match, jadi jumlah per bulan mengikuti kalender liga. Jadwal detail disusun bersama setelah kalender 2026/27 dan 2027/28 final.",
+    note: "Pojok Debat Review tayang setiap Senin setelah pekan pertandingan dan libur saat jeda internasional, jadi jumlahnya per bulan bisa berbeda. Jadwal lengkap kami kirim setelah kalender liga keluar.",
     rows: [
       { month: "Januari", review: 4, mm: 1, piramida: 1 },
       { month: "Februari", review: 4, mm: 1, piramida: 1 },
@@ -98,25 +98,25 @@ export const djarum2027: ContentPlan = {
   ],
   free: [
     { name: "Reels highlight", detail: "1 reels highlight untuk setiap episode, senilai Rp5 jt per reels." },
-    { name: "Clipping organik komunitas", detail: "Clipper komunitas Geromball memotong episode Djarum Super. Di Fase 2: 408 clip, 9,26 jt views di TikTok." },
-    { name: "Bonus Pojok Debat Review", detail: "+1 episode untuk Setengah Musim, +2 episode untuk 1 Tahun." },
+    { name: "Clipping organik komunitas", detail: "Komunitas clipper Geromball ikut mengunggah potongan episode Djarum Super. Di Fase 2 ada 408 clip dengan total 9,26 jt views di TikTok." },
+    { name: "Bonus Pojok Debat Review", detail: "Tambahan 1 episode untuk paket Setengah Musim dan 2 episode untuk paket 1 Tahun." },
   ],
   addons: [
     {
       name: "Live Reaction",
       price: "Rp50 jt / match",
-      detail: "Nonton bareng live di YouTube Geromball untuk big match pilihan Djarum Super.",
+      detail: "Talent Geromball menonton dan bereaksi secara live di YouTube Geromball saat big match pilihan Djarum Super.",
     },
     {
       name: "Nobar Geromball Grounds",
       price: "Rp65 jt / match",
       detail: "Nobar offline di Geromball Grounds dengan branding Djarum Super.",
-      proof: "5 Des 2026 Chelsea vs Liverpool: 105 kursi sold out, live reaction 80,8 rb views",
+      proof: "Nobar Chelsea vs Liverpool pada 5 Desember 2026 terisi penuh, 105 kursi.",
     },
     {
       name: "Clippers Campaign Rewards Geromball",
       price: "Mulai Rp5 jt / campaign",
-      detail: "Budget dari Djarum Super, 100% dibagikan ke clippers yang memotong dan mengunggah konten Djarum Super.",
+      detail: "Seluruh budget dari Djarum Super dibagikan ke clipper yang mengunggah potongan konten Djarum Super.",
     },
   ],
   references: [
