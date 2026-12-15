@@ -14,6 +14,8 @@ const SECTIONS = [
   { id: "fase-2", label: "Hasil Fase 2" },
   { id: "episode", label: "Isi episode" },
   { id: "program", label: "Program dan harga" },
+  { id: "creative", label: "Long form creative" },
+  { id: "baru", label: "Program baru" },
   { id: "jadwal", label: "Jadwal" },
   { id: "paket", label: "Pilihan paket" },
   { id: "gratis", label: "Gratis" },
@@ -21,6 +23,8 @@ const SECTIONS = [
   { id: "rewards", label: "Geromball Rewards" },
   { id: "bukti", label: "Contoh episode" },
 ];
+
+const discountPct = (k: { price: number; normal: number }) => `${(Math.round((1 - k.price / k.normal) * 1000) / 10).toLocaleString("id-ID")}%`;
 
 function Sec({ id, title, lead, children }: { id: string; title: string; lead?: ReactNode; children: ReactNode }) {
   return (
@@ -43,7 +47,7 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
   } as CSSProperties;
   const [review, mm, piramida] = p.formats;
   const episodes = (q: ContentPlan["packages"][number]["qty"]) => q.review + q.mm + q.piramida;
-  const target = (q: ContentPlan["packages"][number]["qty"]) => q.review * review.target + q.mm * mm.target + q.piramida * piramida.target;
+  const target = (q: ContentPlan["packages"][number]["qty"]) => q.review * review.guarantee + q.mm * mm.guarantee + q.piramida * piramida.guarantee;
 
   return (
     <main className={`rp sp cp ${inter.variable} ${interTight.variable}`} style={vars} id="top">
@@ -104,8 +108,8 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
                   <dd>{rp(f.price)}</dd>
                 </div>
                 <div>
-                  <dt>Target views</dt>
-                  <dd>{views(f.target)}</dd>
+                  <dt>Jaminan views</dt>
+                  <dd>{views(f.guarantee)}</dd>
                 </div>
               </dl>
               <em>{f.proof}</em>
@@ -125,6 +129,54 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
           </p>
         </div>
       </Sec>
+
+      {p.creatives && (
+        <Sec id="creative" title="Long form creative lainnya" lead={p.creatives.lead}>
+          <div className="cp-creatives">
+            {p.creatives.items.map((c) => (
+              <article key={c.name}>
+                <a href={c.top.url} target="_blank" rel="noopener noreferrer" className="cp-creative-top">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={c.top.cover} alt={`Thumbnail: ${c.top.title}`} loading="lazy" />
+                  <small>
+                    Tertinggi di 2026: {views(c.top.views)} views
+                  </small>
+                </a>
+                <h3>{c.name}</h3>
+                <p>{c.detail}</p>
+                <dl>
+                  <div>
+                    <dt>Harga</dt>
+                    <dd>{rp(c.price)}</dd>
+                  </div>
+                  <div>
+                    <dt>Jaminan views</dt>
+                    <dd>{views(c.guarantee)}</dd>
+                  </div>
+                </dl>
+                <em>
+                  Rata-rata {views(c.avg)} views dari {c.episodes} episode di 2026.
+                </em>
+              </article>
+            ))}
+          </div>
+          <p className="sp-note">{p.creatives.note}</p>
+        </Sec>
+      )}
+
+      {p.ideas && (
+        <Sec id="baru" title="Program baru" lead={p.ideas.lead}>
+          <div className="cp-ideas">
+            {p.ideas.items.map((x) => (
+              <article key={x.name}>
+                <h3>{x.name}</h3>
+                <p>{x.detail}</p>
+                <em>{x.basis}</em>
+              </article>
+            ))}
+          </div>
+        </Sec>
+      )}
 
       <Sec id="jadwal" title="Jadwal tayang" lead={p.schedule.note}>
         <div className="sp-rundown cp-sched">
@@ -194,7 +246,7 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
                 </li>
               </ul>
               <p className="cp-target">
-                Target <b>{views(target(k.qty))} views</b> untuk long form
+                Jaminan <b>{views(target(k.qty))} views</b> untuk long form
               </p>
               <div className="sp-pkg-total">
                 <span>
@@ -220,7 +272,7 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
         </div>
       </Sec>
 
-      <Sec id="addon" title="Add-on" lead="Add-on bisa ditambahkan ke kedua paket dengan biaya terpisah. Live Reaction dan Nobar yang diambil bersama paket mendapat diskon yang sama dengan paketnya, yaitu 30,3% untuk Setengah Musim dan 37,5% untuk 1 Tahun. Geromball Rewards tidak didiskon karena seluruh budget-nya dibayarkan ke clipper.">
+      <Sec id="addon" title="Add-on" lead={`Add-on bisa ditambahkan ke kedua paket dengan biaya terpisah. Live Reaction, Nobar, dan long form creative yang diambil bersama paket mendapat diskon yang sama dengan paketnya, yaitu ${p.packages.map((k) => `${discountPct(k)} untuk ${k.name}`).join(" dan ")}. Geromball Rewards tidak didiskon karena seluruh budget-nya dibayarkan ke clipper.`}>
         <div className="cp-addons">
           {p.addons.map((a) => (
             <article key={a.name}>
@@ -234,7 +286,7 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
         {p.calculator && (
           <>
             <h3 className="sp-sub cp-calc-title">Hitung paket</h3>
-            <p className="sp-note">Pilih paket, lalu tambahkan add-on atau konten lain untuk melihat total biayanya. Angka di kalkulator ini tidak tersimpan.</p>
+            <p className="sp-note">Pilih paket, lalu tambahkan add-on atau long form creative untuk melihat total biayanya. Angka di kalkulator ini tidak tersimpan.</p>
             <PlanCalculator p={p} />
           </>
         )}

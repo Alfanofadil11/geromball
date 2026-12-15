@@ -49,7 +49,15 @@ export type ContentPlan = {
   photos: Photo[];
   recap: { title: string; lead: string; stats: { value: string; label: string; note: string }[] };
   episode: { line: string; parts: { qty: string; name: string; detail: string; free?: boolean }[] };
-  formats: { name: string; price: number; target: number; slot: string; detail: string; proof: string }[];
+  formats: { name: string; price: number; guarantee: number; slot: string; detail: string; proof: string }[];
+  // Other long-form creative series, priced from their 2026 average views; guarantee = average rounded down to 5 rb.
+  creatives?: {
+    lead: string;
+    note: string;
+    items: { name: string; price: number; guarantee: number; avg: number; episodes: number; detail: string; top: { title: string; url: string; views: number; date: string; cover: string } }[];
+  };
+  // New programs Geromball can make for the client; no track record yet, so no guarantee.
+  ideas?: { lead: string; items: { name: string; detail: string; basis: string }[] };
   reelsPrice: number;
   highlightValue: number;
   schedule: { note: string; rows: { month: string; review: number; mm: number; piramida: number }[] };
