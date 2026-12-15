@@ -43,7 +43,7 @@ export const djarum2027: ContentPlan = {
     {
       name: "Pojok Debat Review",
       price: 35_000_000,
-      target: 50_000,
+      guarantee: 50_000,
       slot: "Tayang Senin setelah pekan pertandingan",
       detail: "Talent Geromball membahas pertandingan akhir pekan.",
       proof: "Di Fase 2, 11 episode ditonton rata-rata 84,8 rb kali.",
@@ -51,20 +51,71 @@ export const djarum2027: ContentPlan = {
     {
       name: "Menjadi Manajer",
       price: 50_000_000,
-      target: 100_000,
+      guarantee: 100_000,
       slot: "1 episode per bulan",
       detail: "Talent Geromball menyusun ulang skuad satu klub sebagai manajernya.",
       proof: "Di Fase 2, 3 episode ditonton rata-rata 191,7 rb kali.",
     },
     {
       name: "Piramida Sepakbola",
-      price: 50_000_000,
-      target: 100_000,
+      price: 45_000_000,
+      guarantee: 100_000,
       slot: "1 episode per bulan",
       detail: "Talent Geromball menyusun pemain terbaik sepanjang masa dari satu klub dalam bentuk piramida. Program ini mulai tayang Oktober 2026.",
       proof: "Dua episode pertama masing-masing ditonton sekitar 136 rb kali.",
     },
   ],
+  // 2026 long-form non-live uploads (YouTube API, 15 Dec 2026), grouped by playlist and title. Price follows
+  // Piramida's ratio (Rp45 jt for a 139.876 average) rounded to Rp5 jt; guarantee = average rounded down to 5 rb.
+  // User picked these three series on 15 Dec 2026. Sikat Balik is reserved for Rexona and left out.
+  creatives: {
+    lead: "Selain Menjadi Manajer dan Piramida Sepakbola, Geromball punya seri long form creative lain di luar Pojok Debat. Harga dan jaminan views di bawah dihitung dari rata-rata views setiap seri sepanjang 2026.",
+    note: "Rata-rata dihitung dari semua episode seri tersebut yang tayang di YouTube Geromball dari Januari sampai 15 Desember 2026. Jaminan views adalah rata-rata itu yang dibulatkan ke bawah.",
+    items: [
+      {
+        name: "Football Imposter",
+        price: 30_000_000,
+        guarantee: 85_000,
+        avg: 87_090,
+        episodes: 8,
+        detail: "Talent Geromball menebak siapa di antara mereka yang tidak tahu pemain rahasianya. Pemain yang tidak tahu harus berpura-pura tahu supaya tidak ketahuan.",
+        top: { title: "SEMUA ORANG MANIPULATIF | Football Imposter", url: "https://www.youtube.com/watch?v=FKxJ98JxI7Q", views: 100_053, date: "6 Mar 2026", cover: "https://i.ytimg.com/vi/FKxJ98JxI7Q/mqdefault.jpg" },
+      },
+      {
+        name: "Susun Line-up",
+        price: 25_000_000,
+        guarantee: 75_000,
+        avg: 79_640,
+        episodes: 16,
+        detail: "Talent Geromball menyusun Best XI dari satu tema, misalnya 11 pemain terbaik dunia 2026, skuad wonderkid, atau pemain dengan tinggi di bawah 180 cm.",
+        top: { title: "Kita Bangun Skuad Bola Terbaik dari Topik Arisan", url: "https://www.youtube.com/watch?v=6GOSktYB4LA", views: 131_746, date: "15 Okt 2026", cover: "https://i.ytimg.com/vi/6GOSktYB4LA/mqdefault.jpg" },
+      },
+      {
+        name: "Football Quiz",
+        price: 25_000_000,
+        guarantee: 75_000,
+        avg: 78_202,
+        episodes: 12,
+        detail: "Talent Geromball adu pengetahuan bola lewat kuis dan game bola. Beberapa episode mengundang tamu dari channel lain sebagai lawan.",
+        top: { title: "Tanding Game Bola Ter-Viral di Eropa selain GTA VI", url: "https://www.youtube.com/watch?v=GiNZdXHnuVM", views: 115_262, date: "18 Nov 2026", cover: "https://i.ytimg.com/vi/GiNZdXHnuVM/mqdefault.jpg" },
+      },
+    ],
+  },
+  ideas: {
+    lead: "Geromball juga bisa membuat program baru untuk Djarum Super. Kedua program di bawah belum pernah tayang, jadi harga dan jaminan views-nya kami tentukan bersama setelah konsepnya disepakati.",
+    items: [
+      {
+        name: "Draft Legenda",
+        detail: "Dua talent Geromball bergantian memilih pemain legenda untuk membangun tim masing-masing. Di akhir episode, penonton memilih tim terbaik lewat kolom komentar.",
+        basis: "Format membangun tim adalah yang paling banyak ditonton di 2026: Menjadi Manajer rata-rata 212 rb views dan Piramida Sepakbola 140 rb views.",
+      },
+      {
+        name: "Imposter Fans",
+        detail: "Football Imposter yang dimainkan bersama fans dari dua klub rival. Setiap fans harus membuktikan dirinya bukan imposter di depan fans klub lawan.",
+        basis: "Football Imposter ditonton rata-rata 87 rb kali per episode di 2026, tertinggi di antara tiga seri creative di atas.",
+      },
+    ],
+  },
   reelsPrice: 10_000_000,
   highlightValue: 5_000_000,
   schedule: {
@@ -83,7 +134,7 @@ export const djarum2027: ContentPlan = {
       period: "Januari–Mei 2027",
       qty: { review: 20, mm: 5, piramida: 5 },
       bonusReview: 1,
-      normal: 1_650_000_000,
+      normal: 1_625_000_000,
       price: 1_150_000_000,
     },
     {
@@ -91,14 +142,14 @@ export const djarum2027: ContentPlan = {
       period: "Januari–Desember 2027",
       qty: { review: 36, mm: 12, piramida: 12 },
       bonusReview: 2,
-      normal: 3_360_000_000,
+      normal: 3_300_000_000,
       price: 2_100_000_000,
       recommended: true,
     },
   ],
   free: [
-    { name: "Reels highlight", detail: "Setiap episode mendapat 1 reels highlight senilai Rp5 jt." },
-    { name: "Clipping organik komunitas", detail: "Komunitas clipper Geromball ikut mengunggah potongan episode Djarum Super. Di Fase 2 ada 408 clip dengan total 9,26 jt views di TikTok." },
+    { name: "Reels highlight", detail: "Setiap episode di dalam paket mendapat 1 reels highlight. Di luar paket, reels highlight dihargai Rp5 jt per reels." },
+    { name: "Clipping organik komunitas", detail: "Komunitas clipper Geromball ikut mengunggah potongan episode Djarum Super dari paket. Di Fase 2 ada 408 clip dengan total 9,26 jt views di TikTok." },
     { name: "Bonus Pojok Debat Review", detail: "Paket Setengah Musim mendapat 1 episode tambahan, dan paket 1 Tahun mendapat 2 episode tambahan." },
   ],
   addons: [

@@ -6,7 +6,7 @@ import type { ContentPlan } from "@/lib/sponsorships/types";
 // Live calculator for the pitch: pick a package, add add-ons, Geromball Rewards campaigns, and any
 // other content proposed in the meeting (name, price per episode, episodes). Nothing is saved.
 
-type Extra = { key: number; name: string; price: number; qty: number };
+type Extra = { key: number; pick: string; name: string; price: number; qty: number };
 
 const rp = (n: number) =>
   n === 0 ? "Rp0" : n >= 1e9 ? `Rp${(n / 1e9).toLocaleString("id-ID", { maximumFractionDigits: 3 })} M` : `Rp${(n / 1e6).toLocaleString("id-ID", { maximumFractionDigits: 1 })} jt`;
@@ -45,7 +45,9 @@ export default function PlanCalculator({ p }: { p: ContentPlan }) {
   const addonTotal = calc.addons.reduce((s, a) => s + (addons[a.id] ?? 0) * unitOf(a), 0);
   const addonNormal = calc.addons.reduce((s, a) => s + (addons[a.id] ?? 0) * a.unitPrice, 0);
   const rewardsTotal = campaigns * budget;
-  const extraTotal = extras.reduce((s, e) => s + e.price * e.qty, 0);
+  const catalog = p.creatives?.items ?? [];
+  const extraTotal = extras.reduce((s, e) => s + discounted(e.price, factor) * e.qty, 0);
+  const extraNormal = extras.reduce((s, e) => s + e.price * e.qty, 0);
   const total = (chosen?.price ?? 0) + addonTotal + rewardsTotal + extraTotal;
 
   const editExtra = (key: number, patch: Partial<Extra>) => setExtras((xs) => xs.map((x) => (x.key === key ? { ...x, ...patch } : x)));
@@ -110,22 +112,40 @@ export default function PlanCalculator({ p }: { p: ContentPlan }) {
           </li>
         </ul>
 
-        <h3 className="sp-sub">Konten lain</h3>
+        <h3 className="sp-sub">Long form creative</h3>
         {extras.length > 0 && (
           <ul className="cp-lines">
             {extras.map((x) => (
               <li key={x.key} className="is-extra">
                 <span>
-                  <input className="cp-name" value={x.name} placeholder="Nama konten" aria-label="Nama konten" onChange={(e) => editExtra(x.key, { name: e.target.value })} />
+                  <select
+                    className="cp-name"
+                    value={x.pick}
+                    aria-label="Pilih konten"
+                    onChange={(e) => {
+                      const c = catalog.find((y) => y.name === e.target.value);
+                      editExtra(x.key, c ? { pick: c.name, name: c.name, price: c.price } : { pick: "", name: "" });
+                    }}
+                  >
+                    {catalog.map((c) => (
+                      <option key={c.name} value={c.name}>
+                        {c.name} ({rp(c.price)})
+                      </option>
+                    ))}
+                    <option value="">Program baru (isi sendiri)</option>
+                  </select>
+                  {x.pick === "" && <input className="cp-name" value={x.name} placeholder="Nama program" aria-label="Nama program" onChange={(e) => editExtra(x.key, { name: e.target.value })} />}
                   <label className="cp-inline">
+                    {chosen && <s>{rp(x.price)}</s>}
                     Harga per episode Rp
                     <input type="number" inputMode="decimal" min={0} step={5} value={x.price / 1e6} onChange={(e) => editExtra(x.key, { price: jt(e.target.value) })} />
                     jt
                   </label>
+                  {chosen && <small>Setelah diskon {pct(factor)}: {rp(discounted(x.price, factor))} per episode</small>}
                 </span>
                 <Stepper label={x.name || "konten"} value={x.qty} min={1} onChange={(n) => editExtra(x.key, { qty: n })} />
                 <em>
-                  {rp(x.price * x.qty)}
+                  {rp(discounted(x.price, factor) * x.qty)}
                   <button type="button" className="cp-remove" onClick={() => setExtras((xs) => xs.filter((y) => y.key !== x.key))} aria-label={`Hapus ${x.name || "konten"}`}>
                     Hapus
                   </button>
@@ -138,11 +158,11 @@ export default function PlanCalculator({ p }: { p: ContentPlan }) {
           type="button"
           className="cp-add"
           onClick={() => {
-            setExtras((xs) => [...xs, { key: nextKey, name: "", price: 50_000_000, qty: 1 }]);
+            setExtras((xs) => [...xs, catalog[0] ? { key: nextKey, pick: catalog[0].name, name: catalog[0].name, price: catalog[0].price, qty: 1 } : { key: nextKey, pick: "", name: "", price: 25_000_000, qty: 1 }]);
             setNextKey((k) => k + 1);
           }}
         >
-          + Tambah konten
+          + Tambah long form creative
         </button>
       </div>
 
@@ -163,8 +183,10 @@ export default function PlanCalculator({ p }: { p: ContentPlan }) {
             <dd>{rp(rewardsTotal)}</dd>
           </div>
           <div>
-            <dt>Konten lain</dt>
-            <dd>{rp(extraTotal)}</dd>
+            <dt>{chosen && extraTotal > 0 ? `Long form creative (diskon ${pct(factor)})` : "Long form creative"}</dt>
+            <dd>
+              {chosen && extraTotal > 0 && <s>{rp(extraNormal)}</s>} {rp(extraTotal)}
+            </dd>
           </div>
         </dl>
         <span className="cp-calc-k">Total</span>
