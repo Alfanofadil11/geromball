@@ -22,7 +22,7 @@ export const djarumReport: Report = {
   "updated": "11 Desember 2026",
   "summary": [
     {
-      "value": "15,16 jt",
+      "value": "14,79 jt",
       "label": "total views semua konten",
       "note": "long form YouTube, short form, dan clip clipper TikTok"
     },
@@ -32,9 +32,9 @@ export const djarumReport: Report = {
       "note": "14 episode, rata-rata 108 rb"
     },
     {
-      "value": "4,39 jt",
+      "value": "4,02 jt",
       "label": "views short form",
-      "note": "16 reels di TikTok, IG, dan YT Shorts"
+      "note": "15 reels di TikTok, IG, dan YT Shorts"
     },
     {
       "value": "9,26 jt",
@@ -383,25 +383,6 @@ export const djarumReport: Report = {
     },
     {
       "sow": "Reels",
-      "title": "Yang sabar ya Karim",
-      "date": "22 Okt",
-      "posts": [
-        {
-          "platform": "TikTok"
-        },
-        {
-          "platform": "IG Reels",
-          "url": "https://www.instagram.com/reel/DexMKs8zFz_/",
-          "views": 367748
-        },
-        {
-          "platform": "YT Shorts"
-        }
-      ],
-      "thumb": "/report/djarum/sf-sabar.webp"
-    },
-    {
-      "sow": "Reels",
       "title": "Yamal harus banyak sabar",
       "date": "27 Okt",
       "posts": [
@@ -544,7 +525,7 @@ export const djarumReport: Report = {
     },
     {
       "name": "Short form",
-      "views": 4391385
+      "views": 4023637
     },
     {
       "name": "Clip clipper TikTok",
@@ -891,7 +872,7 @@ export const djarumReport: Report = {
   "nobar": [
     {
       "title": "Nobar Chelsea vs Liverpool: 105 kursi penuh, live reaction 80,8 rb views.",
-      "lead": "Nobar bersama Djarum Super (Super Soccer) di Geromball Grounds, Sabtu 5 Desember 2026, disiarkan langsung sebagai live reaction di YouTube Geromball selama 2 jam 6 menit. Tiket sold out dan 105 pengunjung datang. Semua konten acara ini ditonton 682 rb kali di YouTube, TikTok, dan Instagram.",
+      "lead": "Nobar bersama Djarum Super (Super Soccer) di Geromball Grounds, Sabtu 5 Desember 2026, disiarkan langsung sebagai live reaction di YouTube Geromball selama 2 jam 6 menit. Tiket sold out dan 105 pengunjung datang. Semua konten acara ini ditonton 697 rb kali di YouTube, TikTok, dan Instagram.",
       "stats": [
         {
           "value": "105",
@@ -914,9 +895,9 @@ export const djarumReport: Report = {
           "note": "selama live 2 jam 6 menit"
         },
         {
-          "value": "430 rb",
+          "value": "445 rb",
           "label": "views konten Instagram",
-          "note": "3 poster, 7 story, 2 reels"
+          "note": "3 poster, 9 story, 2 reels"
         },
         {
           "value": "171 rb",
@@ -950,14 +931,14 @@ export const djarumReport: Report = {
             "href": "https://youtu.be/ThTy5MpUDAQ"
           },
           {
+            "label": "8 IG story promo dan event",
+            "sub": "pre-match games, preview, suasana nobar",
+            "views": 57453
+          },
+          {
             "label": "IG story poster live reaction",
             "sub": "81 profile activity",
             "views": 50160
-          },
-          {
-            "label": "6 IG story promo dan event",
-            "sub": "pre-match games, preview, suasana nobar",
-            "views": 42255
           },
           {
             "label": "Poster live reaction di IG feed",
@@ -1037,7 +1018,7 @@ export const djarumReport: Report = {
     },
     {
       "name": "Creative Reels dan Highlight Reels",
-      "done": 16,
+      "done": 15,
       "target": 26,
       "note": "13 creative + 13 highlight, mirror ke IG, TikTok, dan YT Shorts."
     },
@@ -1165,10 +1146,6 @@ export const djarumReport: Report = {
         {
           "label": "20 Okt: Sabar rimmmm",
           "url": "https://www.tiktok.com/@geromball/video/7698710538850815240"
-        },
-        {
-          "label": "22 Okt: Yang sabar ya Karim",
-          "url": "https://www.instagram.com/reel/DexMKs8zFz_/"
         },
         {
           "label": "27 Okt: Yamal harus banyak sabar",
