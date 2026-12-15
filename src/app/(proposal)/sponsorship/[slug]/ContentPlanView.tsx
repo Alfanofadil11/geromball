@@ -5,7 +5,8 @@ import ReportNav from "../../report/[slug]/ReportNav";
 import PlanCalculator from "./PlanCalculator";
 
 // Content-program proposal in the same article layout as the mini soccer sponsorship:
-// last phase's results, what one episode is, the three formats, schedule, packages, free items, add-ons.
+// content first (last phase's results, episode, new programs, schedule, examples), then every price at the
+// bottom: formats, creative series, packages, package bonuses, add-ons.
 
 const views = (n: number) => (n >= 1e6 ? `${(n / 1e6).toLocaleString("id-ID", { maximumFractionDigits: 2 })} jt` : `${(n / 1e3).toLocaleString("id-ID", { maximumFractionDigits: 1 })} rb`);
 const rp = (n: number) => (n >= 1e9 ? `Rp${(n / 1e9).toLocaleString("id-ID", { maximumFractionDigits: 2 })} M` : `Rp${(n / 1e6).toLocaleString("id-ID")} jt`);
@@ -13,15 +14,16 @@ const rp = (n: number) => (n >= 1e9 ? `Rp${(n / 1e9).toLocaleString("id-ID", { m
 const SECTIONS = [
   { id: "fase-2", label: "Hasil Fase 2" },
   { id: "episode", label: "Isi episode" },
-  { id: "program", label: "Program dan harga" },
-  { id: "creative", label: "Long form creative" },
   { id: "baru", label: "Program baru" },
   { id: "jadwal", label: "Jadwal" },
+  { id: "bukti", label: "Contoh episode" },
+  { id: "program", label: "Harga program" },
+  { id: "creative", label: "Long form creative" },
   { id: "paket", label: "Pilihan paket" },
-  { id: "gratis", label: "Gratis" },
+  { id: "bonus", label: "Bonus paket" },
   { id: "addon", label: "Add-on" },
   { id: "rewards", label: "Geromball Rewards" },
-  { id: "bukti", label: "Contoh episode" },
+  { id: "kontak", label: "Kontak" },
 ];
 
 const discountPct = (k: { price: number; normal: number }) => `${(Math.round((1 - k.price / k.normal) * 1000) / 10).toLocaleString("id-ID")}%`;
@@ -87,82 +89,13 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
             <div key={x.name} className={x.free ? "is-free" : undefined}>
               <b>
                 {x.qty} {x.name}
-                {x.free && <i className="cp-free">Gratis</i>}
+                {x.free && <i className="cp-free">Bonus paket</i>}
               </b>
               <span>{x.detail}</span>
             </div>
           ))}
         </div>
       </Sec>
-
-      <Sec id="program" title="Program dan harga" lead="Harga di bawah berlaku per episode long form. Reels creative dihitung terpisah dan reels highlight gratis.">
-        <div className="cp-formats">
-          {p.formats.map((f) => (
-            <article key={f.name}>
-              <small>{f.slot}</small>
-              <h3>{f.name}</h3>
-              <p>{f.detail}</p>
-              <dl>
-                <div>
-                  <dt>Harga</dt>
-                  <dd>{rp(f.price)}</dd>
-                </div>
-                <div>
-                  <dt>Jaminan views</dt>
-                  <dd>{views(f.guarantee)}</dd>
-                </div>
-              </dl>
-              <em>{f.proof}</em>
-            </article>
-          ))}
-        </div>
-        <div className="cp-unit">
-          <p>
-            <b>Reels creative</b>
-            <span>{rp(p.reelsPrice)} per reels</span>
-          </p>
-          <p>
-            <b>Reels highlight</b>
-            <span>
-              Gratis <s>{rp(p.highlightValue)}</s>
-            </span>
-          </p>
-        </div>
-      </Sec>
-
-      {p.creatives && (
-        <Sec id="creative" title="Long form creative lainnya" lead={p.creatives.lead}>
-          <div className="cp-creatives">
-            {p.creatives.items.map((c) => (
-              <article key={c.name}>
-                <a href={c.top.url} target="_blank" rel="noopener noreferrer" className="cp-creative-top">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={c.top.cover} alt={`Thumbnail: ${c.top.title}`} loading="lazy" />
-                  <small>
-                    Tertinggi di 2026: {views(c.top.views)} views
-                  </small>
-                </a>
-                <h3>{c.name}</h3>
-                <p>{c.detail}</p>
-                <dl>
-                  <div>
-                    <dt>Harga</dt>
-                    <dd>{rp(c.price)}</dd>
-                  </div>
-                  <div>
-                    <dt>Jaminan views</dt>
-                    <dd>{views(c.guarantee)}</dd>
-                  </div>
-                </dl>
-                <em>
-                  Rata-rata {views(c.avg)} views dari {c.episodes} episode di 2026.
-                </em>
-              </article>
-            ))}
-          </div>
-          <p className="sp-note">{p.creatives.note}</p>
-        </Sec>
-      )}
 
       {p.ideas && (
         <Sec id="baru" title="Program baru" lead={p.ideas.lead}>
@@ -206,6 +139,97 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
         <p className="sp-note">Tabel di atas adalah perkiraan untuk paket Setengah Musim. Di paket 1 Tahun, Menjadi Manajer dan Piramida Sepakbola tetap 1 episode per bulan sampai Desember.</p>
       </Sec>
 
+      <Sec id="bukti" title="Contoh episode" lead="Berikut beberapa episode Geromball dari ketiga program.">
+        <div className="sp-refs cp-refs">
+          {p.references.map((r) => (
+            <a key={r.url} className="sp-ref" href={r.url} target="_blank" rel="noopener noreferrer">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={r.cover} alt={`Thumbnail: ${r.title}`} loading="lazy" />
+              <div>
+                <small>
+                  {r.format} · {r.date}
+                </small>
+                <b>{r.title}</b>
+                <strong>
+                  {r.approx ? "±" : ""}
+                  {views(r.views)} views
+                </strong>
+                <em>Tonton →</em>
+              </div>
+            </a>
+          ))}
+        </div>
+      </Sec>
+
+      <Sec id="program" title="Harga program" lead="Harga di bawah berlaku per episode long form. Reels creative dihitung terpisah. Reels highlight menjadi bonus kalau Djarum Super mengambil paket.">
+        <div className="cp-formats">
+          {p.formats.map((f) => (
+            <article key={f.name}>
+              <small>{f.slot}</small>
+              <h3>{f.name}</h3>
+              <p>{f.detail}</p>
+              <dl>
+                <div>
+                  <dt>Harga</dt>
+                  <dd>{rp(f.price)}</dd>
+                </div>
+                <div>
+                  <dt>Jaminan views</dt>
+                  <dd>{views(f.guarantee)}</dd>
+                </div>
+              </dl>
+              <em>{f.proof}</em>
+            </article>
+          ))}
+        </div>
+        <div className="cp-unit">
+          <p>
+            <b>Reels creative</b>
+            <span>{rp(p.reelsPrice)} per reels</span>
+          </p>
+          <p>
+            <b>Reels highlight</b>
+            <span>
+              {rp(p.highlightValue)} per reels, bonus untuk paket
+            </span>
+          </p>
+        </div>
+      </Sec>
+
+      {p.creatives && (
+        <Sec id="creative" title="Long form creative lainnya" lead={p.creatives.lead}>
+          <div className="cp-creatives">
+            {p.creatives.items.map((c) => (
+              <article key={c.name}>
+                <a href={c.top.url} target="_blank" rel="noopener noreferrer" className="cp-creative-top">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={c.top.cover} alt={`Thumbnail: ${c.top.title}`} loading="lazy" />
+                  <small>
+                    Tertinggi di 2026: {views(c.top.views)} views
+                  </small>
+                </a>
+                <h3>{c.name}</h3>
+                <p>{c.detail}</p>
+                <dl>
+                  <div>
+                    <dt>Harga</dt>
+                    <dd>{rp(c.price)}</dd>
+                  </div>
+                  <div>
+                    <dt>Jaminan views</dt>
+                    <dd>{views(c.guarantee)}</dd>
+                  </div>
+                </dl>
+                <em>
+                  Rata-rata {views(c.avg)} views dari {c.episodes} episode di 2026.
+                </em>
+              </article>
+            ))}
+          </div>
+          <p className="sp-note">{p.creatives.note}</p>
+        </Sec>
+      )}
+
       <Sec id="paket" title="Pilihan paket">
         <div className="sp-pkgs">
           {p.packages.map((k) => (
@@ -234,15 +258,15 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
                 </li>
                 <li className="is-hl">
                   <i>{episodes(k.qty)}</i>
-                  <span>Reels highlight (gratis)</span>
+                  <span>Reels highlight (bonus paket)</span>
                 </li>
                 <li className="is-hl">
                   <i>+{k.bonusReview}</i>
-                  <span>Bonus Pojok Debat Review (gratis)</span>
+                  <span>Pojok Debat Review (bonus paket)</span>
                 </li>
                 <li className="is-hl">
                   <i>✓</i>
-                  <span>Clipping organik komunitas (gratis)</span>
+                  <span>Clipping organik komunitas (bonus paket)</span>
                 </li>
               </ul>
               <p className="cp-target">
@@ -261,7 +285,7 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
         <p className="sp-note">Nilai normal dihitung dari harga satuan long form dan reels creative, ditambah reels highlight senilai {rp(p.highlightValue)} per reels.</p>
       </Sec>
 
-      <Sec id="gratis" title="Gratis" lead="Konten berikut sudah termasuk di kedua paket.">
+      <Sec id="bonus" title="Bonus karena mengambil paket" lead="Tiga hal berikut didapat Djarum Super tanpa biaya tambahan karena mengambil paket Setengah Musim atau 1 Tahun. Konten yang dibeli satuan tidak mendapatkannya.">
         <div className="sp-ideas">
           {p.free.map((x) => (
             <div key={x.name}>
@@ -332,26 +356,7 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
         </Sec>
       )}
 
-      <Sec id="bukti" title="Contoh episode" lead="Berikut beberapa episode Geromball dari ketiga program.">
-        <div className="sp-refs cp-refs">
-          {p.references.map((r) => (
-            <a key={r.url} className="sp-ref" href={r.url} target="_blank" rel="noopener noreferrer">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={r.cover} alt={`Thumbnail: ${r.title}`} loading="lazy" />
-              <div>
-                <small>
-                  {r.format} · {r.date}
-                </small>
-                <b>{r.title}</b>
-                <strong>
-                  {r.approx ? "±" : ""}
-                  {views(r.views)} views
-                </strong>
-                <em>Tonton →</em>
-              </div>
-            </a>
-          ))}
-        </div>
+      <Sec id="kontak" title="Kontak">
         <p className="sp-note">Beberapa hal masih perlu disepakati bersama, yaitu {p.tbc.slice(0, -1).join(", ")}, serta {p.tbc[p.tbc.length - 1]}.</p>
         <div className="sp-contact">
           {p.contacts.map((c) => (
