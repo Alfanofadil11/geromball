@@ -1,0 +1,271 @@
+import type { CSSProperties, ReactNode } from "react";
+import type { ContentPlan } from "@/lib/sponsorships/types";
+import { inter, interTight } from "../../report/[slug]/fonts";
+import ReportNav from "../../report/[slug]/ReportNav";
+
+// Content-program proposal in the same article layout as the mini soccer sponsorship:
+// last phase's results, what one episode is, the three formats, schedule, packages, free items, add-ons.
+
+const views = (n: number) => (n >= 1e6 ? `${(n / 1e6).toLocaleString("id-ID", { maximumFractionDigits: 2 })} jt` : `${(n / 1e3).toLocaleString("id-ID", { maximumFractionDigits: 1 })} rb`);
+const rp = (n: number) => (n >= 1e9 ? `Rp${(n / 1e9).toLocaleString("id-ID", { maximumFractionDigits: 2 })} M` : `Rp${(n / 1e6).toLocaleString("id-ID")} jt`);
+
+const SECTIONS = [
+  { id: "fase-2", label: "Hasil Fase 2" },
+  { id: "episode", label: "Satu episode" },
+  { id: "program", label: "Program dan harga" },
+  { id: "jadwal", label: "Jadwal" },
+  { id: "paket", label: "Paket 2027" },
+  { id: "free", label: "Free" },
+  { id: "addon", label: "Add-on" },
+  { id: "bukti", label: "Contoh episode" },
+];
+
+function Sec({ id, title, lead, children }: { id: string; title: string; lead?: ReactNode; children: ReactNode }) {
+  return (
+    <section id={id} className="rp-sec" aria-labelledby={`${id}-t`}>
+      <h2 id={`${id}-t`} className="rp-h2">
+        {title}
+      </h2>
+      {lead && <p className="rp-lead">{lead}</p>}
+      {children}
+    </section>
+  );
+}
+
+export default function ContentPlanView({ p }: { p: ContentPlan }) {
+  const pal = p.palette;
+  const vars = {
+    "--rx": p.clientColor.fill,
+    "--rx-bar": p.clientColor.onDark,
+    ...(pal ? { "--t1": pal[0], "--t2": pal[1], "--t3": pal[2], "--t4": pal[3], "--t5": pal[4], "--ok": pal[0] } : {}),
+  } as CSSProperties;
+  const [review, mm, piramida] = p.formats;
+  const episodes = (q: ContentPlan["packages"][number]["qty"]) => q.review + q.mm + q.piramida;
+  const target = (q: ContentPlan["packages"][number]["qty"]) => q.review * review.target + q.mm * mm.target + q.piramida * piramida.target;
+
+  return (
+    <main className={`rp sp cp ${inter.variable} ${interTight.variable}`} style={vars} id="top">
+      <ReportNav agency={p.agency} client={p.client} sections={SECTIONS} />
+
+      <header className="rp-hero">
+        <p className="rp-lockup-line">
+          {p.agency} × <span className="rp-hl">{p.client}</span>
+        </p>
+        <h1 className="rp-h1">
+          <span className="rp-hl">{p.client}</span> × Geromball 2027
+        </h1>
+        <p className="rp-lead">{p.lede}</p>
+        <p className="rp-byline">
+          Oleh {p.agency} · {p.dated}
+        </p>
+        <div className="sp-strip">
+          {p.photos.map((x) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img key={x.src} src={x.src} alt={x.label} />
+          ))}
+        </div>
+      </header>
+
+      <Sec id="fase-2" title={p.recap.title} lead={p.recap.lead}>
+        <ul className="sp-promises">
+          {p.recap.stats.map((s) => (
+            <li key={s.label}>
+              <small>Fase 2</small>
+              <b>{s.value}</b>
+              <span>{s.label}</span>
+              <em>{s.note}</em>
+            </li>
+          ))}
+        </ul>
+      </Sec>
+
+      <Sec id="episode" title="Satu episode, tiga konten." lead={p.episode.line}>
+        <div className="sp-ideas">
+          {p.episode.parts.map((x) => (
+            <div key={x.name} className={x.free ? "is-free" : undefined}>
+              <b>
+                {x.qty} {x.name}
+                {x.free && <i className="cp-free">Free</i>}
+              </b>
+              <span>{x.detail}</span>
+            </div>
+          ))}
+        </div>
+      </Sec>
+
+      <Sec id="program" title="Program dan harga satuan." lead="Harga per episode long form. Setiap episode ditambah 1 reels creative dan 1 reels highlight.">
+        <div className="cp-formats">
+          {p.formats.map((f) => (
+            <article key={f.name}>
+              <small>{f.slot}</small>
+              <h3>{f.name}</h3>
+              <p>{f.detail}</p>
+              <dl>
+                <div>
+                  <dt>Harga</dt>
+                  <dd>{rp(f.price)}</dd>
+                </div>
+                <div>
+                  <dt>Target views</dt>
+                  <dd>{views(f.target)}</dd>
+                </div>
+              </dl>
+              <em>{f.proof}</em>
+            </article>
+          ))}
+        </div>
+        <div className="cp-unit">
+          <p>
+            <b>Reels creative</b>
+            <span>{rp(p.reelsPrice)} per reels</span>
+          </p>
+          <p>
+            <b>Reels highlight</b>
+            <span>
+              Free <s>{rp(p.highlightValue)}</s>
+            </span>
+          </p>
+        </div>
+      </Sec>
+
+      <Sec id="jadwal" title="Jadwal tayang." lead={p.schedule.note}>
+        <div className="sp-rundown cp-sched">
+          <table>
+            <thead>
+              <tr>
+                <th>Bulan</th>
+                <th>PD Review</th>
+                <th>Manajer</th>
+                <th>Piramida</th>
+              </tr>
+            </thead>
+            <tbody>
+              {p.schedule.rows.map((r) => (
+                <tr key={r.month}>
+                  <td>
+                    <b>{r.month}</b>
+                  </td>
+                  <td>{r.review}</td>
+                  <td>{r.mm}</td>
+                  <td>{r.piramida}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="sp-note">Contoh untuk Setengah Musim. Paket 1 Tahun melanjutkan pola yang sama sampai Desember: Menjadi Manajer dan Piramida Sepakbola 1 per bulan, Pojok Debat Review mengikuti jadwal liga.</p>
+      </Sec>
+
+      <Sec id="paket" title="Paket 2027.">
+        <div className="sp-pkgs">
+          {p.packages.map((k) => (
+            <article key={k.name} className={`sp-pkg ${k.recommended ? "is-rec" : ""}`}>
+              {k.recommended && <p className="sp-tag">Paling hemat</p>}
+              <h3>{k.name}</h3>
+              <p className="sp-pkg-sched">
+                {k.period} · {episodes(k.qty)} episode
+              </p>
+              <ul>
+                <li>
+                  <i>{k.qty.review}</i>
+                  <span>Pojok Debat Review</span>
+                </li>
+                <li>
+                  <i>{k.qty.mm}</i>
+                  <span>Menjadi Manajer</span>
+                </li>
+                <li>
+                  <i>{k.qty.piramida}</i>
+                  <span>Piramida Sepakbola</span>
+                </li>
+                <li>
+                  <i>{episodes(k.qty)}</i>
+                  <span>Reels creative</span>
+                </li>
+                <li className="is-hl">
+                  <i>{episodes(k.qty)}</i>
+                  <span>Reels highlight (free)</span>
+                </li>
+                <li className="is-hl">
+                  <i>+{k.bonusReview}</i>
+                  <span>Bonus Pojok Debat Review (free)</span>
+                </li>
+                <li className="is-hl">
+                  <i>✓</i>
+                  <span>Clipping organik komunitas (free)</span>
+                </li>
+              </ul>
+              <p className="cp-target">
+                Target total <b>{views(target(k.qty))} views</b> long form
+              </p>
+              <div className="sp-pkg-total">
+                <span>
+                  Nilai normal <s>{rp(k.normal)}</s>
+                </span>
+                <b>{rp(k.price)}</b>
+                <small>Hemat {rp(k.normal - k.price)}</small>
+              </div>
+            </article>
+          ))}
+        </div>
+        <p className="sp-note">Nilai normal dihitung dari harga satuan long form dan reels creative, ditambah reels highlight senilai {rp(p.highlightValue)} per reels.</p>
+      </Sec>
+
+      <Sec id="free" title="Free di semua paket.">
+        <div className="sp-ideas">
+          {p.free.map((x) => (
+            <div key={x.name}>
+              <b>{x.name}</b>
+              <span>{x.detail}</span>
+            </div>
+          ))}
+        </div>
+      </Sec>
+
+      <Sec id="addon" title="Add-on." lead="Bisa ditambahkan ke paket mana saja, dihitung terpisah.">
+        <div className="cp-addons">
+          {p.addons.map((a) => (
+            <article key={a.name}>
+              <h3>{a.name}</h3>
+              <b>{a.price}</b>
+              <p>{a.detail}</p>
+              {a.proof && <em>{a.proof}</em>}
+            </article>
+          ))}
+        </div>
+      </Sec>
+
+      <Sec id="bukti" title="Contoh episode." lead="Episode Geromball dengan views tertinggi dari tiga program yang ditawarkan.">
+        <div className="sp-refs cp-refs">
+          {p.references.map((r) => (
+            <a key={r.url} className="sp-ref" href={r.url} target="_blank" rel="noopener noreferrer">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={r.cover} alt={`Thumbnail: ${r.title}`} loading="lazy" />
+              <div>
+                <small>
+                  {r.format} · {r.date}
+                </small>
+                <b>{r.title}</b>
+                <strong>
+                  {r.approx ? "±" : ""}
+                  {views(r.views)} views
+                </strong>
+                <em>Tonton →</em>
+              </div>
+            </a>
+          ))}
+        </div>
+        <p className="sp-note">Masih kita sepakati bersama: {p.tbc.join(", ")}.</p>
+        <div className="sp-contact">
+          {p.contacts.map((c) => (
+            <p key={c.name}>
+              <b>{c.name}</b>
+              {c.role && <span>{c.role}</span>}
+              {c.email && <a href={`mailto:${c.email}`}>{c.email}</a>}
+            </p>
+          ))}
+        </div>
+      </Sec>
+    </main>
+  );
+}

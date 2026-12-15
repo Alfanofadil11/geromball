@@ -610,3 +610,148 @@
   width: auto;
   display: block;
 }
+
+/* content-program proposal (ContentPlanView) */
+.rp .cp-free {
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--t2);
+  color: #fff;
+  font-family: var(--body, inherit);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 600;
+  vertical-align: middle;
+}
+.rp .cp-formats,
+.rp .cp-addons {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.rp .cp-formats article,
+.rp .cp-addons article {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px;
+  border: 1px solid var(--line-2);
+  border-radius: 18px;
+}
+.rp .cp-formats small {
+  font-size: 13px;
+  color: var(--mute);
+}
+.rp .cp-formats h3,
+.rp .cp-addons h3 {
+  margin: 0;
+}
+.rp .cp-formats p,
+.rp .cp-addons p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--soft);
+}
+.rp .cp-formats dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: auto 0 0;
+  padding-top: 12px;
+}
+.rp .cp-formats dl div {
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--panel);
+}
+.rp .cp-formats dt {
+  font-size: 12px;
+  color: var(--mute);
+}
+.rp .cp-formats dd {
+  margin: 2px 0 0;
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--t1);
+}
+.rp .cp-formats em,
+.rp .cp-addons em {
+  font-style: normal;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--t2);
+}
+.rp .cp-addons b {
+  font-family: var(--display);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--t2);
+}
+.rp .cp-unit {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+.rp .cp-unit p {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 0;
+  padding: 16px 20px;
+  border-radius: 14px;
+  background: var(--panel);
+}
+.rp .cp-unit span {
+  font-weight: 600;
+  color: var(--t2);
+}
+.rp .cp-unit s {
+  margin-left: 6px;
+  font-weight: 400;
+  color: var(--mute);
+}
+.rp .cp-target {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--soft);
+}
+.rp .cp-target b {
+  color: var(--t1);
+}
+.rp .cp-sched td:not(:first-child),
+.rp .cp-sched th:not(:first-child) {
+  text-align: center;
+}
+.rp .cp-refs .sp-ref {
+  grid-template-columns: 180px minmax(0, 1fr);
+}
+.rp .cp-refs .sp-ref img {
+  aspect-ratio: 16 / 9;
+}
+@media (max-width: 760px) {
+  .rp .cp-formats,
+  .rp .cp-addons,
+  .rp .cp-unit {
+    grid-template-columns: 1fr;
+  }
+  .rp .cp-refs .sp-ref {
+    grid-template-columns: 120px minmax(0, 1fr);
+  }
+}
+.rp .cp-refs .sp-ref strong {
+  font-size: 24px;
+}
+.rp .cp-sched table {
+  min-width: 0;
+}
+.rp .cp-sched th,
+.rp .cp-sched td {
+  padding-left: 12px;
+  padding-right: 12px;
+}

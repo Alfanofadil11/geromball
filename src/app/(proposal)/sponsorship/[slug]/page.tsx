@@ -10,6 +10,7 @@ import "../../report/[slug]/report.css";
 import "./sponsorship.css";
 import { unlockSponsorship } from "./actions";
 import SponsorshipView from "./SponsorshipView";
+import ContentPlanView from "./ContentPlanView";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -29,7 +30,7 @@ export default async function SponsorshipPage({ params }: Props) {
   const key = `sponsorship-${slug}`;
   const open = hasAccess(key, (await cookies()).get(accessCookie(key))?.value);
   return open ? (
-    <SponsorshipView s={s} />
+    s.kind === "content" ? <ContentPlanView p={s} /> : <SponsorshipView s={s} />
   ) : (
     <Gate
       client={s.client}
