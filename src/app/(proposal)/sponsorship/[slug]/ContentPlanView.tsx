@@ -16,7 +16,6 @@ const SECTIONS = [
   { id: "fase-2", label: "Hasil Fase 2" },
   { id: "bukti", label: "Program yang Diajukan" },
   { id: "program", label: "Harga Program" },
-  { id: "creative", label: "Long Form Creative" },
   { id: "paket", label: "Pilihan Paket" },
   { id: "jadwal", label: "Jadwal Tayang" },
   { id: "addon", label: "Add-On" },
@@ -76,7 +75,7 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
           {p.formats.map((f) => (
             <div key={f.name} className="cp-proof-row">
               <div className="cp-proof-stat">
-                <h3>{f.name}</h3>
+                <h3>{f.label ?? f.name}</h3>
                 <strong>{views(f.avg)}</strong>
                 <span>
                   Rata-rata views per episode
@@ -141,41 +140,6 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
           ))}
         </div>
       </Sec>
-
-      {p.creatives && (
-        <Sec id="creative" title="Long Form Creative Lainnya" lead={p.creatives.lead}>
-          <div className="cp-creatives">
-            {p.creatives.items.map((c) => (
-              <article key={c.name}>
-                <a href={c.top.url} target="_blank" rel="noopener noreferrer" className="cp-creative-top">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={c.top.cover} alt={`Thumbnail: ${c.top.title}`} loading="lazy" />
-                  <small>
-                    Tertinggi di 2026: {views(c.top.views)} views
-                  </small>
-                </a>
-                <h3>{c.name}</h3>
-                <p>{c.detail}</p>
-                <p className="cp-avg">
-                  <em>Rata-rata {views(c.avg)} views per episode</em>
-                  <small>Dari {c.episodes} episode di 2026</small>
-                </p>
-                <dl className="cp-kv">
-                  <div>
-                    <dt>Harga per episode</dt>
-                    <dd>{rp(c.price)}</dd>
-                  </div>
-                  <div>
-                    <dt>Jaminan views</dt>
-                    <dd>{views(c.guarantee)}</dd>
-                  </div>
-                </dl>
-              </article>
-            ))}
-          </div>
-          <p className="sp-note">{p.creatives.note}</p>
-        </Sec>
-      )}
 
       <Sec id="paket" title="Pilihan Paket">
         <div className="sp-pkgs">
@@ -256,6 +220,42 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
             </article>
           ))}
         </div>
+        {p.creatives && (
+          <>
+            <h3 className="sp-sub cp-calc-title">Long Form Creative</h3>
+            <p className="sp-note">{p.creatives.lead}</p>
+          <div className="cp-creatives">
+            {p.creatives.items.map((c) => (
+              <article key={c.name}>
+                <a href={c.top.url} target="_blank" rel="noopener noreferrer" className="cp-creative-top">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={c.top.cover} alt={`Thumbnail: ${c.top.title}`} loading="lazy" />
+                  <small>
+                    Tertinggi di 2026: {views(c.top.views)} views
+                  </small>
+                </a>
+                <h3>{c.name}</h3>
+                <p>{c.detail}</p>
+                <p className="cp-avg">
+                  <em>Rata-rata {views(c.avg)} views per episode</em>
+                  <small>Dari {c.episodes} episode di 2026</small>
+                </p>
+                <dl className="cp-kv">
+                  <div>
+                    <dt>Harga per episode</dt>
+                    <dd>{rp(c.price)}</dd>
+                  </div>
+                  <div>
+                    <dt>Jaminan views</dt>
+                    <dd>{views(c.guarantee)}</dd>
+                  </div>
+                </dl>
+              </article>
+            ))}
+          </div>
+          <p className="sp-note">{p.creatives.note}</p>
+          </>
+        )}
         {p.calculator && (
           <>
             <h3 className="sp-sub cp-calc-title">Hitung Paket</h3>
@@ -267,6 +267,21 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
 
       {p.rewards && (
         <Sec id="rewards" title="Geromball Rewards" lead={p.rewards.lead}>
+          {p.rewards.scale && (
+            <>
+              <h3 className="sp-sub">{p.rewards.scale.title}</h3>
+              <ul className="sp-promises cp-scale">
+                {p.rewards.scale.budgets.map((b) => (
+                  <li key={b}>
+                    <b>{views((b / p.rewards!.scale!.rate) * 1000)}</b>
+                    <span>views</span>
+                    <em>Budget {rp(b)}</em>
+                  </li>
+                ))}
+              </ul>
+              <p className="sp-note">{p.rewards.scale.note}</p>
+            </>
+          )}
           <ol className="cp-steps">
             {p.rewards.steps.map((s, i) => (
               <li key={s.name}>

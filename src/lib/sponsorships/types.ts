@@ -46,7 +46,7 @@ export type ContentPlan = {
   title: string;
   recap: { title: string; lead?: string; stats: { value: string; label: string; note: string }[] };
   // avg: average YouTube views per episode; avgFrom names the episodes it covers. Shown as two lines, no comma sentence.
-  formats: { name: string; price: number; guarantee: number; avg: number; avgFrom: string; slot: string; detail: string }[];
+  formats: { name: string; label?: string /* name in Program yang Diajukan, when shorter */; price: number; guarantee: number; avg: number; avgFrom: string; slot: string; detail: string }[];
   // Other long-form creative series, priced from their 2026 average views; guarantee = average rounded down to 5 rb.
   creatives?: {
     lead: string;
@@ -82,10 +82,12 @@ export type ContentPlan = {
   // Live calculator under the add-ons: package + add-ons + content proposed during the pitch.
   calculator?: {
     addons: { id: string; name: string; unitPrice: number; unit: string }[];
-    rewards: { name: string; minBudget: number; step: number };
+    rewards: { name: string; minBudget: number; step: number; ratePer1k?: number };
   };
   rewards?: {
     lead: string;
+    // budget tiers shown as estimated views at one rate per 1.000 views
+    scale?: { title: string; rate: number; budgets: number[]; note: string };
     steps: { name: string; detail: string }[];
     screens: { src: string; label: string; detail: string }[];
     screensNote: string;

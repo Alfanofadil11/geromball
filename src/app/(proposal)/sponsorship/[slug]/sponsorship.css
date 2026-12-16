@@ -1593,3 +1593,25 @@
   display: grid;
   gap: 2px;
 }
+/* Rewards budget tiers: four across on desktop */
+.rp .cp-scale {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (max-width: 900px) {
+  .rp .cp-scale {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.rp .cp-est {
+  color: var(--rx);
+  font-weight: 600;
+}
+/* four creative series: two per row */
+.rp .cp-creatives {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 560px) {
+  .rp .cp-creatives {
+    grid-template-columns: 1fr;
+  }
+}

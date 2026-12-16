@@ -37,6 +37,7 @@ export const djarum2027: ContentPlan = {
   formats: [
     {
       name: "Pojok Debat Review",
+      label: "Pojok Debat",
       price: PD,
       guarantee: 50_000,
       avg: 84_805,
@@ -63,17 +64,27 @@ export const djarum2027: ContentPlan = {
       detail: "Talent Geromball menyusun pemain terbaik sepanjang masa dari satu klub dalam bentuk piramida.",
     },
   ],
-  // 2026 long-form non-live uploads (YouTube API, 15 Dec 2026), grouped by playlist and title. Price follows
-  // Piramida's ratio (Rp45 jt for a 139.876 average) rounded to Rp5 jt; guarantee = average rounded down to 5 rb.
-  // User picked these three series on 15 Dec 2026. Sikat Balik is reserved for Rexona and left out.
+  // Long form creative series, offered as add-ons (user + Pak Ole, 17 Dec 2026): every series has Pojok Debat's price and
+  // guarantee, so a higher guarantee never costs less. Averages: 2026 uploads (YouTube API), Imposter and Susun Line-Up read
+  // 15 Dec, Hex Game and Football Quiz 17 Dec. Hex Game = the three "Game Bola Ter-Viral" episodes (user confirmed), now
+  // split from Football Quiz (8 episodes left). Sikat Balik is reserved for Rexona and left out.
   creatives: {
-    lead: "Selain Menjadi Manajer dan Piramida Sepakbola, Geromball punya seri long form creative lain di luar Pojok Debat.",
-    note: "Rata-rata dihitung dari episode yang tayang di YouTube Geromball dari Januari sampai 15 Desember 2026. Jaminan views adalah rata-rata itu yang dibulatkan ke bawah.",
+    lead: "Seri long form creative Geromball di luar program utama. Semua seri memakai harga dan jaminan views yang sama dengan Pojok Debat.",
+    note: "Rata-rata dihitung dari episode yang tayang di YouTube Geromball sepanjang 2026.",
     items: [
       {
+        name: "Hex Game",
+        price: PD,
+        guarantee: 50_000,
+        avg: 101_305,
+        episodes: 3,
+        detail: "Talent Geromball adu football knowledge di game bola hexagon yang sedang viral di Eropa.",
+        top: { title: "Tanding Game Bola Ter-Viral di Eropa selain GTA VI", url: "https://www.youtube.com/watch?v=GiNZdXHnuVM", views: 115_755, date: "18 Nov 2026", cover: "https://i.ytimg.com/vi/GiNZdXHnuVM/mqdefault.jpg" },
+      },
+      {
         name: "Football Imposter",
-        price: 30_000_000,
-        guarantee: 85_000,
+        price: PD,
+        guarantee: 50_000,
         avg: 87_090,
         episodes: 8,
         detail: "Talent Geromball menebak siapa di antara mereka yang tidak tahu pemain rahasianya. Pemain yang tidak tahu harus berpura-pura tahu supaya tidak ketahuan.",
@@ -81,8 +92,8 @@ export const djarum2027: ContentPlan = {
       },
       {
         name: "Susun Line-Up",
-        price: 25_000_000,
-        guarantee: 75_000,
+        price: PD,
+        guarantee: 50_000,
         avg: 79_640,
         episodes: 16,
         detail: "Talent Geromball menyusun Best XI dari satu tema, misalnya 11 pemain terbaik dunia 2026 atau pemain dengan tinggi di bawah 180 cm.",
@@ -90,12 +101,12 @@ export const djarum2027: ContentPlan = {
       },
       {
         name: "Football Quiz",
-        price: 25_000_000,
-        guarantee: 75_000,
-        avg: 78_202,
-        episodes: 12,
-        detail: "Talent Geromball adu pengetahuan bola lewat kuis dan game bola. Beberapa episode mengundang tamu dari channel lain sebagai lawan.",
-        top: { title: "Tanding Game Bola Ter-Viral di Eropa selain GTA VI", url: "https://www.youtube.com/watch?v=GiNZdXHnuVM", views: 115_262, date: "18 Nov 2026", cover: "https://i.ytimg.com/vi/GiNZdXHnuVM/mqdefault.jpg" },
+        price: PD,
+        guarantee: 50_000,
+        avg: 68_817,
+        episodes: 8,
+        detail: "Talent Geromball adu pengetahuan bola lewat kuis. Beberapa episode mengundang tamu dari channel lain sebagai lawan.",
+        top: { title: "Tebak Pemain Bola Level IMPOSSIBLE", url: "https://www.youtube.com/watch?v=0SJwFjvtN0c", views: 99_529, date: "19 Agu 2026", cover: "https://i.ytimg.com/vi/0SJwFjvtN0c/mqdefault.jpg" },
       },
     ],
   },
@@ -171,14 +182,21 @@ export const djarum2027: ContentPlan = {
       { id: "pd", name: "Pojok Debat", unitPrice: PD, unit: "episode" },
       { id: "lr", name: "Live Reaction", unitPrice: 50_000_000, unit: "pertandingan" },
     ],
-    rewards: { name: "Geromball Rewards", minBudget: 5_000_000, step: 5_000_000 },
+    rewards: { name: "Geromball Rewards", minBudget: 5_000_000, step: 5_000_000, ratePer1k: 10_000 },
   },
   // Geromball Rewards = the Clip Rewards portal (geromball.com/clip, src/app/(clip)). Steps follow the portal code:
   // campaign per YouTube video, bio-code account verification, one submission per video id, views locked
   // after lock_days (default 14), paid per 1K views from the budget. The rates, minimum and cap are the
   // portal's trial-campaign values (DB, 15 Dec 2026: "Budget dan tarif masih angka contoh"); no clips submitted yet.
   rewards: {
-    lead: "Geromball Rewards adalah portal clipper Geromball di geromball.com/clip. Clipper dibayar per 1.000 views dari klip yang mereka unggah.",
+    lead: "Geromball Rewards adalah portal clipper Geromball di geromball.com/clip. Clipper dibayar per 1.000 views dari klip yang mereka unggah, jadi semakin besar budget-nya, semakin banyak views yang Djarum Super dapat.",
+    // Budget → views at the trial TikTok rate (Rp10.000 per 1.000 views). Pak Ole (17 Dec 2026): show clipping big, lead with total views.
+    scale: {
+      title: "Budget dan Perkiraan Views",
+      rate: 10_000,
+      budgets: [50_000_000, 100_000_000, 250_000_000, 500_000_000],
+      note: "Perkiraan memakai tarif TikTok Rp10.000 per 1.000 views. Di Fase 2, clipping organik dari komunitas sudah menghasilkan 9,26 jt views tanpa budget clipper, dan angka itu di luar perkiraan di atas.",
+    },
     steps: [
       { name: "Geromball Membuat Campaign", detail: "Satu campaign dibuat dari satu video YouTube Djarum Super, lengkap dengan brief, aturan klip, budget, dan tarif per 1.000 views." },
       { name: "Clipper Mendaftar", detail: "Clipper mendaftar di portal dan memverifikasi akun TikTok atau Instagram-nya dengan menaruh kode dari Geromball di bio." },

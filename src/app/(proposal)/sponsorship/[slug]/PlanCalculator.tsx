@@ -14,6 +14,7 @@ const rp = (n: number) =>
 // rounded to the nearest Rp100.000 per unit (what the jt display shows). Geromball Rewards is never discounted: it all goes to clippers.
 const discounted = (unit: number, factor: number) => Math.round((unit * factor) / 100_000) * 100_000;
 const pct = (f: number) => `${(Math.round((1 - f) * 1000) / 10).toLocaleString("id-ID")}%`;
+const views = (n: number) => (n >= 1e6 ? `${(n / 1e6).toLocaleString("id-ID", { maximumFractionDigits: 2 })} jt` : `${(n / 1e3).toLocaleString("id-ID", { maximumFractionDigits: 1 })} rb`);
 const jt = (s: string) => Math.max(0, Math.round((Number(s.replace(",", ".")) || 0) * 1e6));
 
 function Stepper({ label, value, onChange, min = 0 }: { label: string; value: number; onChange: (n: number) => void; min?: number }) {
@@ -107,6 +108,11 @@ export default function PlanCalculator({ p }: { p: ContentPlan }) {
                 />
                 jt
               </label>
+              {calc.rewards.ratePer1k && rewardsTotal > 0 && (
+                <small className="cp-est">
+                  Perkiraan {views((rewardsTotal / calc.rewards.ratePer1k) * 1000)} views di TikTok
+                </small>
+              )}
             </span>
             <Stepper label="campaign" value={campaigns} onChange={setCampaigns} />
             <em>{rp(rewardsTotal)}</em>
