@@ -89,9 +89,9 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
             <div key={x.name} className={x.free ? "is-free" : undefined}>
               <b>
                 {x.qty} {x.name}
-                {x.free && <i className="cp-free">Bonus paket</i>}
               </b>
               <span>{x.detail}</span>
+              {x.free && <small className="cp-free">Bonus untuk paket Setengah Musim dan 1 Tahun.</small>}
             </div>
           ))}
         </div>
@@ -139,7 +139,7 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
         <p className="sp-note">Tabel di atas adalah perkiraan untuk paket Setengah Musim. Di paket 1 Tahun, Menjadi Manajer dan Piramida Sepakbola tetap 1 episode per bulan sampai Desember.</p>
       </Sec>
 
-      <Sec id="bukti" title="Contoh episode" lead="Berikut beberapa episode Geromball dari ketiga program.">
+      <Sec id="bukti" title="Contoh episode" lead="Episode di bawah ini tayang di YouTube Geromball tahun ini, masing-masing dari Menjadi Manajer, Piramida Sepakbola, dan Pojok Debat Review.">
         <div className="sp-refs cp-refs">
           {p.references.map((r) => (
             <a key={r.url} className="sp-ref" href={r.url} target="_blank" rel="noopener noreferrer">

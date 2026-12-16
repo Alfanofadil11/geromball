@@ -32,7 +32,7 @@ export const djarum2027: ContentPlan = {
     ],
   },
   episode: {
-    line: "Setiap episode berisi tiga konten. Kedua reels tayang di TikTok, IG Reels, dan YouTube Shorts.",
+    line: "Setiap episode Djarum Super terdiri dari 1 long form di YouTube Geromball, 1 reels creative, dan 1 reels highlight. Kedua reels tayang di TikTok, IG Reels, dan YouTube Shorts.",
     parts: [
       { qty: "1", name: "Long form", detail: "Episode utama tayang di YouTube Geromball dengan integrasi Djarum Super." },
       { qty: "1", name: "Reels creative", detail: "Video pendek yang konsepnya dibuat khusus untuk Djarum Super." },
@@ -62,7 +62,7 @@ export const djarum2027: ContentPlan = {
       guarantee: 100_000,
       slot: "1 episode per bulan",
       detail: "Talent Geromball menyusun pemain terbaik sepanjang masa dari satu klub dalam bentuk piramida. Program ini mulai tayang Oktober 2026.",
-      proof: "Dua episode pertama masing-masing ditonton sekitar 136 rb kali.",
+      proof: "Dua episode yang sudah tayang ditonton 137,8 rb dan 141,9 rb kali.",
     },
   ],
   // 2026 long-form non-live uploads (YouTube API, 15 Dec 2026), grouped by playlist and title. Price follows
@@ -87,7 +87,7 @@ export const djarum2027: ContentPlan = {
         guarantee: 75_000,
         avg: 79_640,
         episodes: 16,
-        detail: "Talent Geromball menyusun Best XI dari satu tema, misalnya 11 pemain terbaik dunia 2026, skuad wonderkid, atau pemain dengan tinggi di bawah 180 cm.",
+        detail: "Talent Geromball menyusun Best XI dari satu tema, misalnya 11 pemain terbaik dunia 2026 atau pemain dengan tinggi di bawah 180 cm.",
         top: { title: "Kita Bangun Skuad Bola Terbaik dari Topik Arisan", url: "https://www.youtube.com/watch?v=6GOSktYB4LA", views: 131_746, date: "15 Okt 2026", cover: "https://i.ytimg.com/vi/6GOSktYB4LA/mqdefault.jpg" },
       },
       {
@@ -102,17 +102,17 @@ export const djarum2027: ContentPlan = {
     ],
   },
   ideas: {
-    lead: "Geromball juga bisa membuat program baru untuk Djarum Super. Kedua program di bawah belum pernah tayang, jadi harga dan jaminan views-nya kami tentukan bersama setelah konsepnya disepakati.",
+    lead: "Geromball bisa membuat program baru khusus untuk Djarum Super. Dua program di bawah ini belum pernah tayang, jadi harga dan jaminan views-nya kami tentukan bersama setelah konsepnya disepakati.",
     items: [
       {
         name: "Draft Legenda",
         detail: "Dua talent Geromball bergantian memilih pemain legenda untuk membangun tim masing-masing. Di akhir episode, penonton memilih tim terbaik lewat kolom komentar.",
-        basis: "Format membangun tim adalah yang paling banyak ditonton di 2026: Menjadi Manajer rata-rata 212 rb views dan Piramida Sepakbola 140 rb views.",
+        basis: "Menjadi Manajer dan Piramida Sepakbola juga berisi talent yang membangun tim. Di 2026, Menjadi Manajer ditonton rata-rata 212 rb kali per episode dan Piramida Sepakbola 140 rb kali.",
       },
       {
         name: "Imposter Fans",
         detail: "Football Imposter yang dimainkan bersama fans dari dua klub rival. Setiap fans harus membuktikan dirinya bukan imposter di depan fans klub lawan.",
-        basis: "Football Imposter ditonton rata-rata 87 rb kali per episode di 2026, tertinggi di antara tiga seri creative di atas.",
+        basis: "Di 2026, Football Imposter ditonton rata-rata 87 rb kali per episode, lebih tinggi dari Susun Line-up dan Football Quiz.",
       },
     ],
   },
@@ -194,7 +194,7 @@ export const djarum2027: ContentPlan = {
       { src: "/sponsorship/djarum-super-2027/rewards-home.webp", label: "Halaman utama clipper", detail: "Clipper melihat campaign Djarum Super yang sedang berjalan, tarif per 1.000 views, sisa budget, dan penghasilannya sendiri." },
       { src: "/sponsorship/djarum-super-2027/rewards-campaign.webp", label: "Halaman satu campaign", detail: "Clipper membaca brief dan aturan Djarum Super, melihat video sumbernya, lalu mengirim link klip dari halaman ini." },
     ],
-    screensNote: "Tampilan portal Geromball Rewards dengan data contoh. Angka penghasilan, budget terpakai, dan jumlah clipper di gambar ini bukan hasil campaign sungguhan.",
+    screensNote: "Kedua gambar adalah tampilan portal Geromball Rewards yang diisi data contoh, termasuk angka penghasilan, budget terpakai, dan jumlah clipper.",
     example: {
       title: "Contoh satu campaign Djarum Super",
       rows: [
@@ -211,7 +211,7 @@ export const djarum2027: ContentPlan = {
   references: [
     { title: "Rombak Skuad Liverpool 26/27", format: "Menjadi Manajer", url: "https://www.youtube.com/watch?v=sdYH__Ltoi8", views: 216_749, date: "8 Okt 2026", cover: "https://i.ytimg.com/vi/sdYH__Ltoi8/mqdefault.jpg" },
     { title: "Rombak Skuad COMO 26/27", format: "Menjadi Manajer", url: "https://www.youtube.com/watch?v=YjlMz-UuGlE", views: 179_898, date: "4 Nov 2026", cover: "https://i.ytimg.com/vi/YjlMz-UuGlE/mqdefault.jpg" },
-    { title: "Bangun Team Legendaris AC Milan", format: "Piramida Sepakbola", url: "https://www.youtube.com/watch?v=8qxf1rh_CqI", views: 136_000, approx: true, date: "21 Okt 2026", cover: "https://i.ytimg.com/vi/8qxf1rh_CqI/mqdefault.jpg" },
+    { title: "Bangun Team Legendaris AC Milan", format: "Piramida Sepakbola", url: "https://www.youtube.com/watch?v=8qxf1rh_CqI", views: 137_824, date: "21 Okt 2026", cover: "https://i.ytimg.com/vi/8qxf1rh_CqI/mqdefault.jpg" },
     { title: "Bahas Panasnya EL-CLASICO! Carrick Jadi Dipecat MU?", format: "Pojok Debat Review", url: "https://www.youtube.com/watch?v=-P5nvkcZXWM", views: 119_150, date: "26 Okt 2026", cover: "https://i.ytimg.com/vi/-P5nvkcZXWM/mqdefault.jpg" },
   ],
   tbc: ["jadwal tayang per bulan", "klub untuk Menjadi Manajer dan Piramida Sepakbola", "brief reels creative", "pilihan pertandingan untuk add-on"],
