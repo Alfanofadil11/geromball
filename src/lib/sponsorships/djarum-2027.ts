@@ -182,7 +182,7 @@ export const djarum2027: ContentPlan = {
       { id: "pd", name: "Pojok Debat", unitPrice: PD, unit: "episode" },
       { id: "lr", name: "Live Reaction", unitPrice: 50_000_000, unit: "pertandingan" },
     ],
-    rewards: { name: "Geromball Rewards", minBudget: 5_000_000, step: 5_000_000, ratePer1k: 10_000 },
+    rewards: { name: "Geromball Rewards", minBudget: 5_000_000, step: 5_000_000, ratePer1k: 2_500 },
   },
   // Geromball Rewards = the Clip Rewards portal (geromball.com/clip, src/app/(clip)). Steps follow the portal code:
   // campaign per YouTube video, bio-code account verification, one submission per video id, views locked
@@ -190,12 +190,15 @@ export const djarum2027: ContentPlan = {
   // portal's trial-campaign values (DB, 15 Dec 2026: "Budget dan tarif masih angka contoh"); no clips submitted yet.
   rewards: {
     lead: "Geromball Rewards adalah portal clipper Geromball di geromball.com/clip. Clipper dibayar per 1.000 views dari klip yang mereka unggah, jadi semakin besar budget-nya, semakin banyak views yang Djarum Super dapat.",
-    // Budget → views at the trial TikTok rate (Rp10.000 per 1.000 views). Pak Ole (17 Dec 2026): show clipping big, lead with total views.
+    // Budget → views at Rp2.500 per 1.000 views (user, 17 Dec 2026: Rp10.000 too expensive, Rp5.000 is the ceiling). Pak Ole (17 Dec 2026): show clipping big, lead with total views.
     scale: {
       title: "Budget dan Perkiraan Views",
-      rate: 10_000,
-      budgets: [50_000_000, 100_000_000, 250_000_000, 500_000_000],
-      note: "Perkiraan memakai tarif TikTok Rp10.000 per 1.000 views. Di Fase 2, clipping organik dari komunitas sudah menghasilkan 9,26 jt views tanpa budget clipper, dan angka itu di luar perkiraan di atas.",
+      rate: 2_500,
+      // each tier is split into Rp5 jt campaigns (one source video each); a clip earns at most Rp250.000
+      campaignBudget: 5_000_000,
+      maxPerClip: 250_000,
+      budgets: [25_000_000, 50_000_000, 125_000_000, 250_000_000],
+      note: "Perkiraan memakai tarif Rp2.500 per 1.000 views. Satu campaign dibuat dari satu video Djarum Super. Di Fase 2, clipping organik dari komunitas sudah menghasilkan 9,26 jt views tanpa budget clipper, dan angka itu di luar perkiraan di atas.",
     },
     steps: [
       { name: "Geromball Membuat Campaign", detail: "Satu campaign dibuat dari satu video YouTube Djarum Super, lengkap dengan brief, aturan klip, budget, dan tarif per 1.000 views." },
@@ -214,12 +217,11 @@ export const djarum2027: ContentPlan = {
       rows: [
         { label: "Video sumber", value: "1 episode Pojok Debat Review" },
         { label: "Budget dari Djarum Super", value: "Rp5 jt" },
-        { label: "Tarif TikTok", value: "Rp10.000 per 1.000 views" },
-        { label: "Tarif Instagram", value: "Rp8.000 per 1.000 views" },
+        { label: "Tarif TikTok dan Instagram", value: "Rp2.500 per 1.000 views" },
         { label: "Bayaran per klip", value: "Minimal Rp10.000, maksimal Rp250.000" },
       ],
-      result: "Dengan budget Rp5 jt dan tarif TikTok Rp10.000, budget habis setelah klip para clipper mencapai 500 rb views di TikTok. Karena satu klip dibayar paling banyak Rp250.000, budget itu terbagi ke paling sedikit 20 klip.",
-      note: "Tarif di atas adalah tarif uji coba di portal. Tarif final kami sepakati bersama Djarum Super sebelum campaign dimulai.",
+      result: "Dengan budget Rp5 jt dan tarif Rp2.500 per 1.000 views, budget habis setelah klip para clipper mencapai 2 jt views. Karena satu klip dibayar paling banyak Rp250.000, budget itu terbagi ke paling sedikit 20 klip.",
+      note: "Tarif final kami sepakati bersama Djarum Super sebelum campaign dimulai.",
     },
   },
   references: [

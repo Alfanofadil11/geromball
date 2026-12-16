@@ -273,9 +273,15 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
               <ul className="sp-promises cp-scale">
                 {p.rewards.scale.budgets.map((b) => (
                   <li key={b}>
+                    <small>Budget {rp(b)}</small>
                     <b>{views((b / p.rewards!.scale!.rate) * 1000)}</b>
-                    <span>views</span>
-                    <em>Budget {rp(b)}</em>
+                    <span>perkiraan views</span>
+                    <ul className="cp-scale-plan">
+                      <li>
+                        {b / p.rewards!.scale!.campaignBudget} campaign, masing-masing {rp(p.rewards!.scale!.campaignBudget)}
+                      </li>
+                      <li>Paling sedikit {(b / p.rewards!.scale!.maxPerClip).toLocaleString("id-ID")} klip dari clipper</li>
+                    </ul>
                   </li>
                 ))}
               </ul>

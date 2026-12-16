@@ -110,7 +110,7 @@ export default function PlanCalculator({ p }: { p: ContentPlan }) {
               </label>
               {calc.rewards.ratePer1k && rewardsTotal > 0 && (
                 <small className="cp-est">
-                  Perkiraan {views((rewardsTotal / calc.rewards.ratePer1k) * 1000)} views di TikTok
+                  Perkiraan {views((rewardsTotal / calc.rewards.ratePer1k) * 1000)} views
                 </small>
               )}
             </span>
