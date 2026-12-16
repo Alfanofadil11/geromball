@@ -1349,15 +1349,6 @@
     gap: 16px;
   }
 }
-/* four package bonuses: two per row, no orphan card */
-.rp #bonus .sp-ideas {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-@media (max-width: 560px) {
-  .rp #bonus .sp-ideas {
-    grid-template-columns: 1fr;
-  }
-}
 
 /* two add-ons: two columns, price on one line */
 .rp .cp-addons {
@@ -1384,4 +1375,27 @@
 }
 .rp .cp-addons {
   margin-bottom: 36px;
+}
+
+/* price + guarantee rows: label above value, so nothing can run past the panel at any card width */
+.rp .cp-formats dl.cp-kv,
+.rp .cp-creatives dl.cp-kv {
+  overflow: hidden;
+}
+.rp .cp-formats dl.cp-kv div,
+.rp .cp-creatives dl.cp-kv div {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  padding: 12px 16px;
+}
+.rp .cp-formats dl.cp-kv dt,
+.rp .cp-creatives dl.cp-kv dt {
+  white-space: normal;
+}
+.rp .cp-formats dl.cp-kv dd,
+.rp .cp-creatives dl.cp-kv dd {
+  font-size: 24px;
+  line-height: 1.1;
+  white-space: normal;
 }

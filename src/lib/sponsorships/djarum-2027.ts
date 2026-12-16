@@ -139,12 +139,6 @@ export const djarum2027: ContentPlan = {
       recommended: true,
     },
   ],
-  free: [
-    { name: "Reels creative", detail: "Setiap episode di dalam paket mendapat 1 reels creative. Di luar paket, reels creative dihargai Rp10 jt per reels." },
-    { name: "Reels highlight", detail: "Setiap episode di dalam paket mendapat 1 reels highlight. Di luar paket, reels highlight dihargai Rp5 jt per reels." },
-    { name: "Clipping organik komunitas", detail: "Komunitas clipper Geromball ikut mengunggah potongan episode Djarum Super dari paket. Di Fase 2 ada 408 clip dengan total 9,26 jt views di TikTok." },
-    { name: "Bonus Pojok Debat Review", detail: "Paket Setengah Musim mendapat 1 episode tambahan, dan paket 1 Tahun mendapat 2 episode tambahan." },
-  ],
   addons: [
     {
       name: "Live Reaction",

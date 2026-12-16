@@ -18,7 +18,6 @@ const SECTIONS = [
   { id: "program", label: "Harga program" },
   { id: "creative", label: "Long form creative" },
   { id: "paket", label: "Pilihan paket" },
-  { id: "bonus", label: "Bonus paket" },
   { id: "addon", label: "Add-on" },
   { id: "rewards", label: "Geromball Rewards" },
   { id: "kontak", label: "Kontak" },
@@ -262,17 +261,6 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
           ))}
         </div>
         <p className="sp-note">Nilai normal adalah jumlah harga satuan semua isi paket, termasuk bonus. Clipping organik komunitas tidak dihitung karena tidak dijual satuan.</p>
-      </Sec>
-
-      <Sec id="bonus" title="Bonus karena mengambil paket" lead="Djarum Super mendapat isi berikut tanpa biaya tambahan karena mengambil paket Setengah Musim atau 1 Tahun. Konten yang dibeli satuan tidak mendapatkannya.">
-        <div className="sp-ideas">
-          {p.free.map((x) => (
-            <div key={x.name}>
-              <b>{x.name}</b>
-              <span>{x.detail}</span>
-            </div>
-          ))}
-        </div>
       </Sec>
 
       <Sec id="addon" title="Add-on" lead={`Add-on bisa ditambahkan ke kedua paket dengan biaya terpisah. Live Reaction dan long form creative yang diambil bersama paket mendapat diskon yang sama dengan paketnya, yaitu ${p.packages.map((k) => `${discountPct(k)} untuk ${k.name}`).join(" dan ")}. Geromball Rewards tidak didiskon karena seluruh budget-nya dibayarkan ke clipper.`}>

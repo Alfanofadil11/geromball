@@ -68,7 +68,6 @@ export type ContentPlan = {
     price: number;
     recommended?: boolean;
   }[];
-  free: { name: string; detail: string }[];
   addons: { name: string; price: string; detail: string; proof?: string }[];
   // Live calculator under the add-ons: package + add-ons + content proposed during the pitch.
   calculator?: {
