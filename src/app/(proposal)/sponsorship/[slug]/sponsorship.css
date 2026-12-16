@@ -1640,3 +1640,28 @@
 .rp .cp-scale .cp-scale-plan li::before {
   content: "· ";
 }
+/* special IP: steps beside the reference video */
+.rp .cp-special {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.rp .cp-special .cp-steps {
+  grid-template-columns: 1fr;
+  margin: 0;
+}
+@media (max-width: 900px) {
+  .rp .cp-special {
+    grid-template-columns: 1fr;
+  }
+}
+/* four add-ons: two per row */
+.rp .cp-addons {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 560px) {
+  .rp .cp-addons {
+    grid-template-columns: 1fr;
+  }
+}

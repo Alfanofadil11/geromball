@@ -48,6 +48,13 @@ export type ContentPlan = {
   // avg: average YouTube views per episode; avgFrom names the episodes it covers. Shown as two lines, no comma sentence.
   formats: { name: string; label?: string /* name in Program yang Diajukan, when shorter */; price: number; guarantee: number; avg: number; avgFrom: string; slot: string; detail: string }[];
   // Other long-form creative series, priced from their 2026 average views; guarantee = average rounded down to 5 rb.
+  special?: {
+    title: string;
+    lead: string;
+    points: { name: string; detail: string }[];
+    reference: { title: string; channel: string; url: string; views: number; date: string; cover: string };
+    note: string;
+  };
   creatives?: {
     lead: string;
     note: string;

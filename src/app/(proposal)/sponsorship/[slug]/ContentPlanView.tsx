@@ -15,6 +15,7 @@ const rp = (n: number) => (n >= 1e9 ? `Rp${(n / 1e9).toLocaleString("id-ID", { m
 const SECTIONS = [
   { id: "fase-2", label: "Hasil Fase 2" },
   { id: "bukti", label: "Program yang Diajukan" },
+  { id: "spesial", label: "Guess The Footballer" },
   { id: "program", label: "Harga Program" },
   { id: "paket", label: "Pilihan Paket" },
   { id: "jadwal", label: "Jadwal Tayang" },
@@ -102,6 +103,34 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
           ))}
         </div>
       </Sec>
+
+      {p.special && (
+        <Sec id="spesial" title={p.special.title} lead={p.special.lead}>
+          <div className="cp-special">
+            <ol className="cp-steps">
+              {p.special.points.map((x, i) => (
+                <li key={x.name}>
+                  <i>{i + 1}</i>
+                  <b>{x.name}</b>
+                  <span>{x.detail}</span>
+                </li>
+              ))}
+            </ol>
+            <a className="sp-ref cp-special-ref" href={p.special.reference.url} target="_blank" rel="noopener noreferrer">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={p.special.reference.cover} alt={`Thumbnail: ${p.special.reference.title}`} loading="lazy" />
+              <div>
+                <small>
+                  Referensi format · {p.special.reference.channel} · {p.special.reference.date}
+                </small>
+                <b>{p.special.reference.title}</b>
+                <em>{views(p.special.reference.views)} views</em>
+              </div>
+            </a>
+          </div>
+          <p className="sp-note">{p.special.note}</p>
+        </Sec>
+      )}
 
       <Sec id="program" title="Harga Program" lead="Harga di bawah berlaku per episode long form. Reels creative dan reels highlight dari setiap long form menjadi bonus kalau Djarum Super mengambil paket.">
         <div className="cp-formats">
@@ -259,7 +288,7 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
         {p.calculator && (
           <>
             <h3 className="sp-sub cp-calc-title">Hitung Paket</h3>
-            <p className="sp-note">Pilih paket, lalu tambahkan add-on atau long form creative untuk melihat total biayanya. Angka di kalkulator ini tidak tersimpan.</p>
+            <p className="sp-note">Pilih paket, lalu tambahkan add-on atau konten lain untuk melihat total biayanya. Angka di kalkulator ini tidak tersimpan.</p>
             <PlanCalculator p={p} />
           </>
         )}

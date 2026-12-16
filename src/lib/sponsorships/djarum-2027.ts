@@ -64,51 +64,20 @@ export const djarum2027: ContentPlan = {
       detail: "Talent Geromball menyusun pemain terbaik sepanjang masa dari satu klub dalam bentuk piramida.",
     },
   ],
-  // Long form creative series, offered as add-ons (user + Pak Ole, 17 Dec 2026): every series has Pojok Debat's price and
-  // guarantee, so a higher guarantee never costs less. Averages: 2026 uploads (YouTube API), Imposter and Susun Line-Up read
-  // 15 Dec, Hex Game and Football Quiz 17 Dec. Hex Game = the three "Game Bola Ter-Viral" episodes (user confirmed), now
-  // split from Football Quiz (8 episodes left). Sikat Balik is reserved for Rexona and left out.
-  creatives: {
-    lead: "Seri long form creative Geromball di luar program utama. Semua seri memakai harga dan jaminan views yang sama dengan Pojok Debat.",
-    note: "Rata-rata dihitung dari episode yang tayang di YouTube Geromball sepanjang 2026.",
-    items: [
-      {
-        name: "Hex Game",
-        price: PD,
-        guarantee: 50_000,
-        avg: 101_305,
-        episodes: 3,
-        detail: "Talent Geromball adu football knowledge di game bola hexagon yang sedang viral di Eropa.",
-        top: { title: "Tanding Game Bola Ter-Viral di Eropa selain GTA VI", url: "https://www.youtube.com/watch?v=GiNZdXHnuVM", views: 115_755, date: "18 Nov 2026", cover: "https://i.ytimg.com/vi/GiNZdXHnuVM/mqdefault.jpg" },
-      },
-      {
-        name: "Football Imposter",
-        price: PD,
-        guarantee: 50_000,
-        avg: 87_090,
-        episodes: 8,
-        detail: "Talent Geromball menebak siapa di antara mereka yang tidak tahu pemain rahasianya. Pemain yang tidak tahu harus berpura-pura tahu supaya tidak ketahuan.",
-        top: { title: "SEMUA ORANG MANIPULATIF | Football Imposter", url: "https://www.youtube.com/watch?v=FKxJ98JxI7Q", views: 100_053, date: "6 Mar 2026", cover: "https://i.ytimg.com/vi/FKxJ98JxI7Q/mqdefault.jpg" },
-      },
-      {
-        name: "Susun Line-Up",
-        price: PD,
-        guarantee: 50_000,
-        avg: 79_640,
-        episodes: 16,
-        detail: "Talent Geromball menyusun Best XI dari satu tema, misalnya 11 pemain terbaik dunia 2026 atau pemain dengan tinggi di bawah 180 cm.",
-        top: { title: "Kita Bangun Skuad Bola Terbaik dari Topik Arisan", url: "https://www.youtube.com/watch?v=6GOSktYB4LA", views: 131_746, date: "15 Okt 2026", cover: "https://i.ytimg.com/vi/6GOSktYB4LA/mqdefault.jpg" },
-      },
-      {
-        name: "Football Quiz",
-        price: PD,
-        guarantee: 50_000,
-        avg: 68_817,
-        episodes: 8,
-        detail: "Talent Geromball adu pengetahuan bola lewat kuis. Beberapa episode mengundang tamu dari channel lain sebagai lawan.",
-        top: { title: "Tebak Pemain Bola Level IMPOSSIBLE", url: "https://www.youtube.com/watch?v=0SJwFjvtN0c", views: 99_529, date: "19 Agu 2026", cover: "https://i.ytimg.com/vi/0SJwFjvtN0c/mqdefault.jpg" },
-      },
+  // Long form creative series (Hex Game, Imposter, Susun Line-Up, Football Quiz) were taken out on 17 Dec 2026: Dolly and
+  // Pak Ole judged them filler, not an upsell. Guess The Footballer replaces them as the special IP (Dolly, 17 Dec 2026):
+  // 2–3 episodes, priced at 2x the standard rate (Pojok Debat Rp35 jt), one Indonesian ex-pro among the contestants,
+  // a guest star on the panel when possible. Format reference: Beta Squad, "GUESS THE FOOTBALLER Ft Trent Alexander-Arnold".
+  special: {
+    title: "Program Spesial: Guess The Footballer",
+    lead: "Program spesial untuk Djarum Super sebanyak 2 sampai 3 episode, dengan produksi yang lebih besar dari program reguler.",
+    points: [
+      { name: "Enam Kontestan", detail: "Satu kontestan adalah mantan pemain sepak bola profesional Indonesia. Lima lainnya pemain mini soccer dan futsal yang berpura-pura menjadi pemain profesional." },
+      { name: "Panel Penebak", detail: "Talent Geromball menebak siapa pemain profesionalnya lewat pertanyaan dan tantangan teknik bola." },
+      { name: "Bintang Tamu", detail: "Mantan pemain bintang ikut di panel dan menguji kontestan dengan pertanyaan teknis yang hanya bisa dijawab pemain profesional." },
     ],
+    reference: { title: "GUESS THE FOOTBALLER Ft Trent Alexander-Arnold", channel: "Beta Squad", url: "https://www.youtube.com/watch?v=Hl9iVr3ZXR8", views: 38_265_323, date: "3 Des 2022", cover: "https://i.ytimg.com/vi/Hl9iVr3ZXR8/mqdefault.jpg" },
+    note: "Format ini terinspirasi dari video Beta Squad yang ditonton lebih dari 38 jt kali di YouTube. Nama kontestan dan bintang tamu kami sepakati bersama Djarum Super.",
   },
   reelsPrice: REELS,
   highlightValue: HIGHLIGHT,
@@ -162,6 +131,11 @@ export const djarum2027: ContentPlan = {
   ],
   addons: [
     {
+      name: "Guess The Footballer",
+      price: "Rp70 jt per episode",
+      detail: "Program spesial 2 sampai 3 episode dengan mantan pemain profesional Indonesia sebagai kontestan.",
+    },
+    {
       name: "Pojok Debat",
       price: "Rp35 jt per episode",
       detail: "Episode Pojok Debat tambahan di luar jumlah episode paket, dengan jaminan 50 rb views per episode.",
@@ -179,6 +153,7 @@ export const djarum2027: ContentPlan = {
   ],
   calculator: {
     addons: [
+      { id: "gtf", name: "Guess The Footballer", unitPrice: 2 * PD, unit: "episode" },
       { id: "pd", name: "Pojok Debat", unitPrice: PD, unit: "episode" },
       { id: "lr", name: "Live Reaction", unitPrice: 50_000_000, unit: "pertandingan" },
     ],
