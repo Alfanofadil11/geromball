@@ -76,7 +76,7 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
           {p.formats.map((f) => (
             <div key={f.name} className="cp-proof-row">
               <div className="cp-proof-stat">
-                <h3>{f.name}</h3>
+                <h3>{f.label ?? f.name}</h3>
                 <strong>{views(f.avg)}</strong>
                 <span>
                   Rata-rata views per episode

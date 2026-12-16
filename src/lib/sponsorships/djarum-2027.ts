@@ -37,6 +37,7 @@ export const djarum2027: ContentPlan = {
   formats: [
     {
       name: "Pojok Debat Review",
+      label: "Pojok Debat",
       price: PD,
       guarantee: 50_000,
       avg: 84_805,
