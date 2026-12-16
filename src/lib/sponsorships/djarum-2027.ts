@@ -22,7 +22,7 @@ export const djarum2027: ContentPlan = {
   codeSha256: "5de35821deef440930ea40e592459ec8b47d85f006ba924f2049dbf785fdba60",
   clientColor: { fill: "#c8102e", onDark: "#e4505f" },
   palette: ["#1d1d1f", "#c8102e", "#e4505f", "#f19aa3", "#fadadd"], // same as the Fase 2 report
-  title: "Proposal Djarum Super × Geromball 2027",
+  title: "Proposal Geromball × Djarum Super 2027",
   recap: {
     title: "Hasil Fase 2",
     lead: "Kerja sama Fase 2 berjalan dari 21 September sampai 11 Desember 2026.",
