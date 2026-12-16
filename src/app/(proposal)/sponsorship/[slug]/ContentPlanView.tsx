@@ -56,16 +56,6 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
         <h1 className="rp-h1">
           <span className="rp-hl">{p.client}</span> × Geromball 2027
         </h1>
-        <p className="rp-lead">{p.lede}</p>
-        <p className="rp-byline">
-          Oleh {p.agency} · {p.dated}
-        </p>
-        <div className="sp-strip">
-          {p.photos.map((x) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img key={x.src} src={x.src} alt={x.label} />
-          ))}
-        </div>
       </header>
 
       <Sec id="fase-2" title={p.recap.title} lead={p.recap.lead}>
