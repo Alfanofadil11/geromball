@@ -613,16 +613,14 @@
 
 /* content-program proposal (ContentPlanView) */
 .rp .cp-free {
-  margin-left: 8px;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--t2);
-  color: #fff;
-  font-family: var(--body, inherit);
-  font-size: 12px;
-  font-style: normal;
+  display: block;
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line-2);
+  font-size: 13px;
   font-weight: 600;
-  vertical-align: middle;
+  line-height: 1.4;
+  color: var(--t2);
 }
 .rp .cp-formats,
 .rp .cp-addons {
@@ -1184,4 +1182,7 @@
   .rp .cp-ideas {
     grid-template-columns: 1fr;
   }
+}
+.rp #episode .sp-ideas > div {
+  align-content: start;
 }
