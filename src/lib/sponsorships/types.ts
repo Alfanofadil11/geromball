@@ -56,13 +56,13 @@ export type ContentPlan = {
   reelsPrice: number;
   highlightValue: number;
   // Real-calendar schedule: ISO dates per program, shaded break ranges; months after halfUntil belong to the full year only,
-  // months from estimatedFrom on are an estimate.
+  // from tbaFrom on, Pojok Debat Review dates are TBA (next season's fixtures not out yet).
   schedule: {
     note: string;
     footnote: string;
     year: number;
     halfUntil: number;
-    estimatedFrom: number;
+    tbaFrom: number;
     review: string[];
     mm: string[];
     piramida: string[];

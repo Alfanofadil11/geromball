@@ -1,6 +1,7 @@
 import type { ContentPlan } from "@/lib/sponsorships/types";
 
 // Twelve month grids (Monday first) with each program's air dates marked and break ranges shaded.
+// Pojok Debat Review dates from tbaFrom on are TBA: the count line says so instead of a number.
 // Dates are ISO strings; everything is computed in UTC so the server's timezone never shifts a day.
 
 const MONTHS = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
@@ -47,7 +48,7 @@ export default function ScheduleCalendar({ s, packages }: { s: ContentPlan["sche
         <p>
           <b>{packages[1].name}</b>
           <span>
-            {s.review.length} Pojok Debat Review ({packages[1].qty.review} + {packages[1].bonusReview} bonus), {s.mm.length} Menjadi Manajer, {s.piramida.length} Piramida Sepakbola
+            {packages[1].qty.review + packages[1].bonusReview} Pojok Debat Review ({packages[1].qty.review} + {packages[1].bonusReview} bonus), {s.mm.length} Menjadi Manajer, {s.piramida.length} Piramida Sepakbola. Tanggal Pojok Debat Review mulai Agustus TBA.
           </span>
         </p>
       </div>
@@ -66,7 +67,6 @@ export default function ScheduleCalendar({ s, packages }: { s: ContentPlan["sche
                 <h4>{name}</h4>
                 <small>
                   {tag}
-                  {m >= s.estimatedFrom ? " · perkiraan" : ""}
                 </small>
               </header>
               <div className="cp-cal-grid">
@@ -92,7 +92,7 @@ export default function ScheduleCalendar({ s, packages }: { s: ContentPlan["sche
                 })}
               </div>
               <p className="cp-cal-count">
-                {KINDS.map((k) => `${count(k.key, m)} ${k.short}`).join(" · ")}
+                {KINDS.map((k) => (k.key === "review" && m >= s.tbaFrom ? `${k.short} TBA` : `${count(k.key, m)} ${k.short}`)).join(" · ")}
               </p>
             </section>
           );
