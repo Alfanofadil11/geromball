@@ -48,8 +48,8 @@ export type ContentPlan = {
   lede: string;
   photos: Photo[];
   recap: { title: string; lead: string; stats: { value: string; label: string; note: string }[] };
-  episode: { line: string; parts: { qty: string; name: string; detail: string; free?: boolean }[] };
-  formats: { name: string; price: number; guarantee: number; slot: string; detail: string; proof: string }[];
+  // avg: average YouTube views per episode, avgNote says which episodes it covers; shown in "Contoh episode".
+  formats: { name: string; price: number; guarantee: number; avg: number; avgNote: string; slot: string; detail: string; proof: string }[];
   // Other long-form creative series, priced from their 2026 average views; guarantee = average rounded down to 5 rb.
   creatives?: {
     lead: string;

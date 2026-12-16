@@ -94,8 +94,9 @@ export default function PlanCalculator({ p }: { p: ContentPlan }) {
           <li>
             <span>
               <b>{calc.rewards.name}</b>
+              <small>Tanpa diskon karena seluruh budget dibayarkan ke clipper.</small>
               <label className="cp-inline">
-                Tanpa diskon. Budget per campaign Rp
+                Budget per campaign Rp
                 <input
                   type="number"
                   inputMode="decimal"

@@ -1183,99 +1183,6 @@
     grid-template-columns: 1fr;
   }
 }
-.rp #episode .sp-ideas > div {
-  align-content: start;
-}
-
-/* episode tree: one long form on top, the two bonus reels hang from it */
-.rp .cp-tree {
-  display: grid;
-  justify-items: center;
-}
-.rp .cp-tree b {
-  font-family: var(--display);
-  font-size: 19px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: var(--t1);
-}
-.rp .cp-tree span {
-  font-size: 15px;
-  line-height: 1.5;
-  color: var(--soft);
-}
-.rp .cp-tree-root {
-  position: relative;
-  display: grid;
-  gap: 6px;
-  width: min(100%, 420px);
-  padding: 22px 24px;
-  border-radius: 18px;
-  background: var(--t1);
-  text-align: center;
-}
-.rp .cp-tree-root b {
-  font-size: 24px;
-  color: #fff;
-}
-.rp .cp-tree-root span {
-  color: rgba(255, 255, 255, 0.75);
-}
-/* stem down from the long form */
-.rp .cp-tree-root::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 100%;
-  width: 2px;
-  height: 24px;
-  background: var(--t3);
-}
-.rp .cp-tree-kids {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  width: 100%;
-  margin-top: 48px;
-}
-/* crossbar joining the two branches */
-.rp .cp-tree-kids::before {
-  content: "";
-  position: absolute;
-  top: -24px;
-  left: 25%;
-  right: 25%;
-  height: 2px;
-  background: var(--t3);
-}
-.rp .cp-tree-kids > div {
-  position: relative;
-  display: grid;
-  gap: 6px;
-  align-content: start;
-  padding: 20px 22px;
-  border-radius: 18px;
-  background: var(--panel);
-  border: 1px solid var(--t4);
-}
-/* drop from the crossbar into each reels */
-.rp .cp-tree-kids > div::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: 100%;
-  width: 2px;
-  height: 24px;
-  background: var(--t3);
-}
-.rp .cp-tree-kids small {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--t2);
-}
 
 /* package breakdown: qty, item, value at unit price */
 .rp .sp-pkg ul.cp-rincian li {
@@ -1304,15 +1211,177 @@
   background: var(--t2);
   color: #fff;
 }
-@media (max-width: 560px) {
-  .rp .cp-tree-kids {
+
+/* price + guarantee as two plain rows, pinned to the card bottom so the cards line up */
+.rp .cp-formats dl.cp-kv,
+.rp .cp-creatives dl.cp-kv {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  margin: auto 0 0;
+  padding: 0;
+  border-radius: 14px;
+  background: var(--panel);
+}
+.rp .cp-formats dl.cp-kv div,
+.rp .cp-creatives dl.cp-kv div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 0;
+  background: none;
+}
+.rp .cp-formats dl.cp-kv div + div,
+.rp .cp-creatives dl.cp-kv div + div {
+  border-top: 1px solid var(--line-2);
+}
+.rp .cp-formats dl.cp-kv dt,
+.rp .cp-creatives dl.cp-kv dt {
+  font-size: 13px;
+  color: var(--mute);
+  white-space: nowrap;
+}
+.rp .cp-formats dl.cp-kv dd,
+.rp .cp-creatives dl.cp-kv dd {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  color: var(--t1);
+}
+.rp .cp-formats em {
+  font-size: 14px;
+  line-height: 1.45;
+}
+.rp .cp-formats article {
+  gap: 10px;
+}
+
+/* reels unit prices: name, price, then the bonus note, stacked */
+.rp .cp-unit p {
+  display: grid;
+  gap: 2px;
+  justify-content: start;
+  align-items: start;
+}
+.rp .cp-unit b {
+  font-size: 15px;
+  color: var(--t1);
+}
+.rp .cp-unit span {
+  font-family: var(--display);
+  font-size: 22px;
+  letter-spacing: -0.03em;
+  color: var(--t1);
+}
+.rp .cp-unit small {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--t2);
+}
+
+/* episode examples grouped per program: average on the left, episodes on the right */
+.rp .cp-proof {
+  display: grid;
+  gap: 12px;
+}
+.rp .cp-proof-row {
+  display: grid;
+  grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+  gap: 20px;
+  padding: 20px;
+  border: 1px solid var(--line-2);
+  border-radius: 18px;
+}
+.rp .cp-proof-stat {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+}
+.rp .cp-proof-stat h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+}
+.rp .cp-proof-stat strong {
+  font-family: var(--display);
+  font-size: 40px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--t2);
+}
+.rp .cp-proof-stat span {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--mute);
+}
+.rp .cp-proof-eps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.rp .cp-proof-eps .sp-ref {
+  grid-template-columns: 1fr;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+}
+.rp .cp-proof-eps .sp-ref img {
+  aspect-ratio: 16 / 9;
+}
+.rp .cp-proof-eps .sp-ref > div {
+  padding: 0;
+  gap: 2px;
+}
+.rp .cp-proof-eps .sp-ref b {
+  font-size: 14px;
+}
+.rp .cp-proof-eps .sp-ref em {
+  margin-top: 2px;
+}
+@media (max-width: 760px) {
+  .rp .cp-proof-row {
     grid-template-columns: 1fr;
-    margin-top: 24px;
+    gap: 16px;
   }
-  .rp .cp-tree-kids::before {
-    display: none;
+}
+/* four package bonuses: two per row, no orphan card */
+.rp #bonus .sp-ideas {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 560px) {
+  .rp #bonus .sp-ideas {
+    grid-template-columns: 1fr;
   }
-  .rp .cp-tree-kids > div:not(:first-child)::before {
-    display: none;
+}
+
+/* two add-ons: two columns, price on one line */
+.rp .cp-addons {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.rp .cp-addons b {
+  font-size: 20px;
+  line-height: 1.25;
+}
+/* inputs inside calculator rows wrap instead of squeezing the label */
+.rp .cp-inline {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+/* Rewards steps: two per row so each step has room to read */
+.rp .cp-steps {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 560px) {
+  .rp .cp-addons,
+  .rp .cp-steps {
+    grid-template-columns: 1fr;
   }
+}
+.rp .cp-addons {
+  margin-bottom: 36px;
 }
