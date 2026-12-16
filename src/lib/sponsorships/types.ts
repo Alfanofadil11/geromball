@@ -55,7 +55,19 @@ export type ContentPlan = {
   };
   reelsPrice: number;
   highlightValue: number;
-  schedule: { note: string; rows: { month: string; review: number; mm: number; piramida: number }[] };
+  // Real-calendar schedule: ISO dates per program, shaded break ranges; months after halfUntil belong to the full year only,
+  // months from estimatedFrom on are an estimate.
+  schedule: {
+    note: string;
+    footnote: string;
+    year: number;
+    halfUntil: number;
+    estimatedFrom: number;
+    review: string[];
+    mm: string[];
+    piramida: string[];
+    breaks: { from: string; to: string; label: string }[];
+  };
   packages: {
     name: string;
     period: string;
@@ -80,5 +92,6 @@ export type ContentPlan = {
   };
   references: { title: string; format: string; url: string; views: number; approx?: boolean; date: string; cover: string }[];
   tbc: string[];
+  terms?: string[];
   contacts: { name: string; role?: string; email?: string }[];
 };

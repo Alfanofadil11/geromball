@@ -3,21 +3,22 @@ import type { ContentPlan } from "@/lib/sponsorships/types";
 import { inter, interTight } from "../../report/[slug]/fonts";
 import ReportNav from "../../report/[slug]/ReportNav";
 import PlanCalculator from "./PlanCalculator";
+import ScheduleCalendar from "./ScheduleCalendar";
 
 // Content-program proposal in the same article layout as the mini soccer sponsorship:
-// content first (last phase's results, episode, new programs, schedule, examples), then every price at the
-// bottom: formats, creative series, packages, package bonuses, add-ons.
+// content first (last phase's results, episode examples), then everything with a price;
+// bottom half: formats, creative series, packages and terms, calendar, add-ons.
 
 const views = (n: number) => (n >= 1e6 ? `${(n / 1e6).toLocaleString("id-ID", { maximumFractionDigits: 2 })} jt` : `${(n / 1e3).toLocaleString("id-ID", { maximumFractionDigits: 1 })} rb`);
 const rp = (n: number) => (n >= 1e9 ? `Rp${(n / 1e9).toLocaleString("id-ID", { maximumFractionDigits: 2 })} M` : `Rp${(n / 1e6).toLocaleString("id-ID")} jt`);
 
 const SECTIONS = [
   { id: "fase-2", label: "Hasil Fase 2" },
-  { id: "jadwal", label: "Jadwal" },
   { id: "bukti", label: "Contoh episode" },
   { id: "program", label: "Harga program" },
   { id: "creative", label: "Long form creative" },
   { id: "paket", label: "Pilihan paket" },
+  { id: "jadwal", label: "Jadwal tayang" },
   { id: "addon", label: "Add-on" },
   { id: "rewards", label: "Geromball Rewards" },
   { id: "kontak", label: "Kontak" },
@@ -68,34 +69,6 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
             </li>
           ))}
         </ul>
-      </Sec>
-
-      <Sec id="jadwal" title="Jadwal tayang" lead={p.schedule.note}>
-        <div className="sp-rundown cp-sched">
-          <table>
-            <thead>
-              <tr>
-                <th>Bulan</th>
-                <th>Pojok Debat Review</th>
-                <th>Menjadi Manajer</th>
-                <th>Piramida Sepakbola</th>
-              </tr>
-            </thead>
-            <tbody>
-              {p.schedule.rows.map((r) => (
-                <tr key={r.month}>
-                  <td>
-                    <b>{r.month}</b>
-                  </td>
-                  <td>{r.review}</td>
-                  <td>{r.mm}</td>
-                  <td>{r.piramida}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="sp-note">Tabel di atas adalah perkiraan untuk paket Setengah Musim. Di paket 1 Tahun, Menjadi Manajer dan Piramida Sepakbola tetap 1 episode per bulan sampai Desember.</p>
       </Sec>
 
       <Sec id="bukti" title="Contoh episode" lead="Rata-rata Pojok Debat Review dan Menjadi Manajer dihitung dari episode Djarum Super selama Fase 2. Piramida Sepakbola belum masuk Fase 2, jadi rata-ratanya dihitung dari dua episode yang sudah tayang di YouTube Geromball.">
@@ -259,6 +232,17 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
           ))}
         </div>
         <p className="sp-note">Nilai normal adalah jumlah harga satuan semua isi paket, termasuk bonus. Clipping organik komunitas tidak dihitung karena tidak dijual satuan.</p>
+        {p.terms && (
+          <ul className="cp-terms">
+            {p.terms.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+        )}
+      </Sec>
+
+      <Sec id="jadwal" title="Jadwal tayang 2027" lead={p.schedule.note}>
+        <ScheduleCalendar s={p.schedule} packages={p.packages} />
       </Sec>
 
       <Sec id="addon" title="Add-on" lead={`Add-on bisa ditambahkan ke kedua paket dengan biaya terpisah. Live Reaction dan long form creative yang diambil bersama paket mendapat diskon yang sama dengan paketnya, yaitu ${p.packages.map((k) => `${discountPct(k)} untuk ${k.name}`).join(" dan ")}. Geromball Rewards tidak didiskon karena seluruh budget-nya dibayarkan ke clipper.`}>

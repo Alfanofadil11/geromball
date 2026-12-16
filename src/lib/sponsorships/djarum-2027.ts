@@ -100,14 +100,38 @@ export const djarum2027: ContentPlan = {
   },
   reelsPrice: REELS,
   highlightValue: HIGHLIGHT,
+  // 2027 calendar. Jan–May follows the 2026/27 Premier League fixture list (twentyclubs.com/fixtures, read 16 Dec 2026):
+  // MW19 1–3 Jan, MW20 midweek 5–7 Jan, MW21 16–18 Jan, MW22 23–25 Jan, MW23 30 Jan–1 Feb, MW24 6 Feb, MW25 midweek 10 Feb,
+  // MW26 20 Feb, MW27 27 Feb, MW28 midweek 3 Mar, MW29 13 Mar, MW30 20 Mar, MW31 10 Apr ... MW38 30 May. Weekends without a PL
+  // round (9–10 Jan FA Cup R3, 13–14 Feb, 6–7 Mar, 3–4 Apr) still have La Liga, Serie A and Bundesliga, so they keep a Monday review.
+  // FIFA men's windows 2027 (shaded from the day after the Monday review that closes the weekend before): 22–30 Mar, 7–15 Jun, 20 Sep–5 Oct, 8–16 Nov. Aug–Dec is an estimate: the 2027/28 fixtures come out
+  // in June 2027; assumed start weekend 14–15 Aug. 21 reviews Jan–May = 20 + 1 bonus; 38 in the year = 36 + 2 bonus.
+  // Menjadi Manajer = 2nd Wednesday, Piramida Sepakbola = 4th Tuesday (the days they aired in 2026).
   schedule: {
-    note: "Pojok Debat Review tayang setiap Senin setelah pekan pertandingan dan libur saat jeda internasional, jadi jumlahnya per bulan bisa berbeda. Jadwal lengkap kami kirim setelah kalender liga keluar.",
-    rows: [
-      { month: "Januari", review: 4, mm: 1, piramida: 1 },
-      { month: "Februari", review: 4, mm: 1, piramida: 1 },
-      { month: "Maret", review: 4, mm: 1, piramida: 1 },
-      { month: "April", review: 4, mm: 1, piramida: 1 },
-      { month: "Mei", review: 4, mm: 1, piramida: 1 },
+    note: "Pojok Debat Review tayang setiap Senin setelah akhir pekan pertandingan dan libur saat jeda internasional. Menjadi Manajer tayang setiap Rabu kedua dan Piramida Sepakbola setiap Selasa keempat.",
+    footnote: "Januari sampai Mei mengikuti jadwal Premier League 2026/27 yang sudah keluar. Agustus sampai Desember masih perkiraan karena jadwal musim 2027/28 baru keluar Juni 2027.",
+    year: 2027,
+    halfUntil: 5,
+    estimatedFrom: 8,
+    review: [
+      "2027-01-04", "2027-01-11", "2027-01-18", "2027-01-25",
+      "2027-02-01", "2027-02-08", "2027-02-15", "2027-02-22",
+      "2027-03-01", "2027-03-08", "2027-03-15", "2027-03-22",
+      "2027-04-05", "2027-04-12", "2027-04-19", "2027-04-26",
+      "2027-05-03", "2027-05-10", "2027-05-17", "2027-05-24", "2027-05-31",
+      "2027-08-16", "2027-08-23", "2027-08-30",
+      "2027-09-06", "2027-09-13", "2027-09-20",
+      "2027-10-11", "2027-10-18", "2027-10-25",
+      "2027-11-01", "2027-11-08", "2027-11-22", "2027-11-29",
+      "2027-12-06", "2027-12-13", "2027-12-20", "2027-12-27",
+    ],
+    mm: ["2027-01-13", "2027-02-10", "2027-03-10", "2027-04-14", "2027-05-12", "2027-06-09", "2027-07-14", "2027-08-11", "2027-09-08", "2027-10-13", "2027-11-10", "2027-12-08"],
+    piramida: ["2027-01-26", "2027-02-23", "2027-03-23", "2027-04-27", "2027-05-25", "2027-06-22", "2027-07-27", "2027-08-24", "2027-09-28", "2027-10-26", "2027-11-23", "2027-12-28"],
+    breaks: [
+      { from: "2027-03-23", to: "2027-03-30", label: "Jeda internasional" },
+      { from: "2027-06-01", to: "2027-08-13", label: "Liga libur" },
+      { from: "2027-09-21", to: "2027-10-05", label: "Jeda internasional" },
+      { from: "2027-11-09", to: "2027-11-16", label: "Jeda internasional" },
     ],
   },
   packages: [
@@ -186,6 +210,11 @@ export const djarum2027: ContentPlan = {
     { title: "Madrid Kalah, Mourinho Makin Marah! Lanjut Debat Soal EPL", format: "Pojok Debat Review", url: "https://www.youtube.com/watch?v=dRuQ_sOIT-E", views: 108_637, date: "22 Sep 2026", cover: "https://i.ytimg.com/vi/dRuQ_sOIT-E/mqdefault.jpg" },
     { title: "Bahas Panasnya EL-CLASICO! Carrick Jadi Dipecat MU?", format: "Pojok Debat Review", url: "https://www.youtube.com/watch?v=-P5nvkcZXWM", views: 119_150, date: "26 Okt 2026", cover: "https://i.ytimg.com/vi/-P5nvkcZXWM/mqdefault.jpg" },
   ],
-  tbc: ["jadwal tayang per bulan", "klub untuk Menjadi Manajer dan Piramida Sepakbola", "brief reels creative", "pilihan pertandingan untuk add-on"],
+  tbc: ["tanggal tayang Agustus sampai Desember 2027", "klub untuk Menjadi Manajer dan Piramida Sepakbola", "brief reels creative", "pilihan pertandingan untuk add-on"],
+  terms: [
+    "Jaminan views dihitung 30 hari setelah setiap episode tayang.",
+    "Kalau sebuah episode belum mencapai jaminan views-nya, Geromball memberikan konten kompensasi untuk menutup kekurangan views tersebut.",
+    "Semua harga adalah harga nett yang diterima Geromball.",
+  ],
   contacts: [{ name: "Alfano Fadil", role: "Senior Business Development", email: "alfanofadil@geromball.com" }],
 };
