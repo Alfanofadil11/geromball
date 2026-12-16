@@ -1399,3 +1399,23 @@
   line-height: 1.1;
   white-space: normal;
 }
+
+/* average views: figure on one line, where it comes from on the next */
+.rp .cp-formats p.cp-avg,
+.rp .cp-creatives p.cp-avg {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+}
+.rp .cp-avg em {
+  font-style: normal;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--t2);
+}
+.rp .cp-avg small {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--mute);
+}

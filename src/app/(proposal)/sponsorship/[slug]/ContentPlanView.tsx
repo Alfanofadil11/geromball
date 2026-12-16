@@ -115,7 +115,11 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
               <div className="cp-proof-stat">
                 <h3>{f.name}</h3>
                 <strong>{views(f.avg)}</strong>
-                <span>{f.avgNote}</span>
+                <span>
+                  Rata-rata views per episode
+                  <br />
+                  {f.avgFrom}
+                </span>
               </div>
               <div className="cp-proof-eps">
                 {p.references
@@ -144,7 +148,10 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
               <small>{f.slot}</small>
               <h3>{f.name}</h3>
               <p>{f.detail}</p>
-              <em>{f.proof}</em>
+              <p className="cp-avg">
+                <em>Rata-rata {views(f.avg)} views per episode</em>
+                <small>{f.avgFrom}</small>
+              </p>
               <dl className="cp-kv">
                 <div>
                   <dt>Harga per episode</dt>
@@ -186,6 +193,10 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
                 </a>
                 <h3>{c.name}</h3>
                 <p>{c.detail}</p>
+                <p className="cp-avg">
+                  <em>Rata-rata {views(c.avg)} views per episode</em>
+                  <small>Dari {c.episodes} episode di 2026</small>
+                </p>
                 <dl className="cp-kv">
                   <div>
                     <dt>Harga per episode</dt>
@@ -196,9 +207,6 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
                     <dd>{views(c.guarantee)}</dd>
                   </div>
                 </dl>
-                <em>
-                  Rata-rata {views(c.avg)} views dari {c.episodes} episode di 2026.
-                </em>
               </article>
             ))}
           </div>
@@ -284,7 +292,7 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
       </Sec>
 
       {p.rewards && (
-        <Sec id="rewards" title="Contoh Geromball Rewards" lead={p.rewards.lead}>
+        <Sec id="rewards" title="Geromball Rewards" lead={p.rewards.lead}>
           <ol className="cp-steps">
             {p.rewards.steps.map((s, i) => (
               <li key={s.name}>
