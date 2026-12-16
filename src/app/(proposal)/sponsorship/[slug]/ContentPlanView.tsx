@@ -3,23 +3,22 @@ import type { ContentPlan } from "@/lib/sponsorships/types";
 import { inter, interTight } from "../../report/[slug]/fonts";
 import ReportNav from "../../report/[slug]/ReportNav";
 import PlanCalculator from "./PlanCalculator";
+import ScheduleCalendar from "./ScheduleCalendar";
 
 // Content-program proposal in the same article layout as the mini soccer sponsorship:
-// content first (last phase's results, episode, new programs, schedule, examples), then every price at the
-// bottom: formats, creative series, packages, package bonuses, add-ons.
+// content first (last phase's results, episode examples), then everything with a price;
+// bottom half: formats, creative series, packages and terms, calendar, add-ons.
 
 const views = (n: number) => (n >= 1e6 ? `${(n / 1e6).toLocaleString("id-ID", { maximumFractionDigits: 2 })} jt` : `${(n / 1e3).toLocaleString("id-ID", { maximumFractionDigits: 1 })} rb`);
 const rp = (n: number) => (n >= 1e9 ? `Rp${(n / 1e9).toLocaleString("id-ID", { maximumFractionDigits: 2 })} M` : `Rp${(n / 1e6).toLocaleString("id-ID")} jt`);
 
 const SECTIONS = [
   { id: "fase-2", label: "Hasil Fase 2" },
-  { id: "episode", label: "Isi episode" },
-  { id: "jadwal", label: "Jadwal" },
   { id: "bukti", label: "Contoh episode" },
   { id: "program", label: "Harga program" },
   { id: "creative", label: "Long form creative" },
   { id: "paket", label: "Pilihan paket" },
-  { id: "bonus", label: "Bonus paket" },
+  { id: "jadwal", label: "Jadwal tayang" },
   { id: "addon", label: "Add-on" },
   { id: "rewards", label: "Geromball Rewards" },
   { id: "kontak", label: "Kontak" },
@@ -58,16 +57,6 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
         <h1 className="rp-h1">
           <span className="rp-hl">{p.client}</span> × Geromball 2027
         </h1>
-        <p className="rp-lead">{p.lede}</p>
-        <p className="rp-byline">
-          Oleh {p.agency} · {p.dated}
-        </p>
-        <div className="sp-strip">
-          {p.photos.map((x) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img key={x.src} src={x.src} alt={x.label} />
-          ))}
-        </div>
       </header>
 
       <Sec id="fase-2" title={p.recap.title} lead={p.recap.lead}>
@@ -82,80 +71,35 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
         </ul>
       </Sec>
 
-      <Sec id="episode" title="Isi setiap episode" lead={p.episode.line}>
-        <div className="cp-tree">
-          {p.episode.parts
-            .filter((x) => !x.free)
-            .map((x) => (
-              <div key={x.name} className="cp-tree-root">
-                <b>
-                  {x.qty} {x.name}
-                </b>
-                <span>{x.detail}</span>
+      <Sec id="bukti" title="Contoh episode" lead="Rata-rata Pojok Debat Review dan Menjadi Manajer dihitung dari episode Djarum Super selama Fase 2. Piramida Sepakbola belum masuk Fase 2, jadi rata-ratanya dihitung dari dua episode yang sudah tayang di YouTube Geromball.">
+        <div className="cp-proof">
+          {p.formats.map((f) => (
+            <div key={f.name} className="cp-proof-row">
+              <div className="cp-proof-stat">
+                <h3>{f.name}</h3>
+                <strong>{views(f.avg)}</strong>
+                <span>
+                  Rata-rata views per episode
+                  <br />
+                  {f.avgFrom}
+                </span>
               </div>
-            ))}
-          <div className="cp-tree-kids">
-            {p.episode.parts
-              .filter((x) => x.free)
-              .map((x) => (
-                <div key={x.name}>
-                  <small>Bonus paket</small>
-                  <b>
-                    {x.qty} {x.name}
-                  </b>
-                  <span>{x.detail}</span>
-                </div>
-              ))}
-          </div>
-        </div>
-      </Sec>
-
-      <Sec id="jadwal" title="Jadwal tayang" lead={p.schedule.note}>
-        <div className="sp-rundown cp-sched">
-          <table>
-            <thead>
-              <tr>
-                <th>Bulan</th>
-                <th>Pojok Debat Review</th>
-                <th>Menjadi Manajer</th>
-                <th>Piramida Sepakbola</th>
-              </tr>
-            </thead>
-            <tbody>
-              {p.schedule.rows.map((r) => (
-                <tr key={r.month}>
-                  <td>
-                    <b>{r.month}</b>
-                  </td>
-                  <td>{r.review}</td>
-                  <td>{r.mm}</td>
-                  <td>{r.piramida}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="sp-note">Tabel di atas adalah perkiraan untuk paket Setengah Musim. Di paket 1 Tahun, Menjadi Manajer dan Piramida Sepakbola tetap 1 episode per bulan sampai Desember.</p>
-      </Sec>
-
-      <Sec id="bukti" title="Contoh episode" lead="Episode di bawah ini tayang di YouTube Geromball tahun ini, masing-masing dari Menjadi Manajer, Piramida Sepakbola, dan Pojok Debat Review.">
-        <div className="sp-refs cp-refs">
-          {p.references.map((r) => (
-            <a key={r.url} className="sp-ref" href={r.url} target="_blank" rel="noopener noreferrer">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={r.cover} alt={`Thumbnail: ${r.title}`} loading="lazy" />
-              <div>
-                <small>
-                  {r.format} · {r.date}
-                </small>
-                <b>{r.title}</b>
-                <strong>
-                  {r.approx ? "±" : ""}
-                  {views(r.views)} views
-                </strong>
-                <em>Tonton →</em>
+              <div className="cp-proof-eps">
+                {p.references
+                  .filter((r) => r.format === f.name)
+                  .map((r) => (
+                    <a key={r.url} className="sp-ref" href={r.url} target="_blank" rel="noopener noreferrer">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={r.cover} alt={`Thumbnail: ${r.title}`} loading="lazy" />
+                      <div>
+                        <small>{r.date}</small>
+                        <b>{r.title}</b>
+                        <em>{views(r.views)} views</em>
+                      </div>
+                    </a>
+                  ))}
               </div>
-            </a>
+            </div>
           ))}
         </div>
       </Sec>
@@ -167,9 +111,13 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
               <small>{f.slot}</small>
               <h3>{f.name}</h3>
               <p>{f.detail}</p>
-              <dl>
+              <p className="cp-avg">
+                <em>Rata-rata {views(f.avg)} views per episode</em>
+                <small>{f.avgFrom}</small>
+              </p>
+              <dl className="cp-kv">
                 <div>
-                  <dt>Harga</dt>
+                  <dt>Harga per episode</dt>
                   <dd>{rp(f.price)}</dd>
                 </div>
                 <div>
@@ -177,21 +125,20 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
                   <dd>{views(f.guarantee)}</dd>
                 </div>
               </dl>
-              <em>{f.proof}</em>
             </article>
           ))}
         </div>
         <div className="cp-unit">
-          <p>
-            <b>Reels creative</b>
-            <span>{rp(p.reelsPrice)} per reels, bonus untuk paket</span>
-          </p>
-          <p>
-            <b>Reels highlight</b>
-            <span>
-              {rp(p.highlightValue)} per reels, bonus untuk paket
-            </span>
-          </p>
+          {[
+            ["Reels creative", p.reelsPrice],
+            ["Reels highlight", p.highlightValue],
+          ].map(([name, price]) => (
+            <p key={name}>
+              <b>{name}</b>
+              <span>{rp(Number(price))} per reels</span>
+              <small>Bonus untuk setiap long form di dalam paket</small>
+            </p>
+          ))}
         </div>
       </Sec>
 
@@ -209,9 +156,13 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
                 </a>
                 <h3>{c.name}</h3>
                 <p>{c.detail}</p>
-                <dl>
+                <p className="cp-avg">
+                  <em>Rata-rata {views(c.avg)} views per episode</em>
+                  <small>Dari {c.episodes} episode di 2026</small>
+                </p>
+                <dl className="cp-kv">
                   <div>
-                    <dt>Harga</dt>
+                    <dt>Harga per episode</dt>
                     <dd>{rp(c.price)}</dd>
                   </div>
                   <div>
@@ -219,9 +170,6 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
                     <dd>{views(c.guarantee)}</dd>
                   </div>
                 </dl>
-                <em>
-                  Rata-rata {views(c.avg)} views dari {c.episodes} episode di 2026.
-                </em>
               </article>
             ))}
           </div>
@@ -284,17 +232,17 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
           ))}
         </div>
         <p className="sp-note">Nilai normal adalah jumlah harga satuan semua isi paket, termasuk bonus. Clipping organik komunitas tidak dihitung karena tidak dijual satuan.</p>
+        {p.terms && (
+          <ul className="cp-terms">
+            {p.terms.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+        )}
       </Sec>
 
-      <Sec id="bonus" title="Bonus karena mengambil paket" lead="Djarum Super mendapat isi berikut tanpa biaya tambahan karena mengambil paket Setengah Musim atau 1 Tahun. Konten yang dibeli satuan tidak mendapatkannya.">
-        <div className="sp-ideas">
-          {p.free.map((x) => (
-            <div key={x.name}>
-              <b>{x.name}</b>
-              <span>{x.detail}</span>
-            </div>
-          ))}
-        </div>
+      <Sec id="jadwal" title="Jadwal tayang 2027" lead={p.schedule.note}>
+        <ScheduleCalendar s={p.schedule} packages={p.packages} />
       </Sec>
 
       <Sec id="addon" title="Add-on" lead={`Add-on bisa ditambahkan ke kedua paket dengan biaya terpisah. Live Reaction dan long form creative yang diambil bersama paket mendapat diskon yang sama dengan paketnya, yaitu ${p.packages.map((k) => `${discountPct(k)} untuk ${k.name}`).join(" dan ")}. Geromball Rewards tidak didiskon karena seluruh budget-nya dibayarkan ke clipper.`}>
@@ -318,7 +266,7 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
       </Sec>
 
       {p.rewards && (
-        <Sec id="rewards" title="Contoh Geromball Rewards" lead={p.rewards.lead}>
+        <Sec id="rewards" title="Geromball Rewards" lead={p.rewards.lead}>
           <ol className="cp-steps">
             {p.rewards.steps.map((s, i) => (
               <li key={s.name}>

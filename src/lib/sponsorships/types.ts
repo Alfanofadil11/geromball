@@ -44,12 +44,9 @@ export type ContentPlan = {
   palette?: [string, string, string, string, string]; // --t1 darkest … --t5 lightest
   clientLogo?: string;
   title: string;
-  dated: string;
-  lede: string;
-  photos: Photo[];
   recap: { title: string; lead: string; stats: { value: string; label: string; note: string }[] };
-  episode: { line: string; parts: { qty: string; name: string; detail: string; free?: boolean }[] };
-  formats: { name: string; price: number; guarantee: number; slot: string; detail: string; proof: string }[];
+  // avg: average YouTube views per episode; avgFrom names the episodes it covers. Shown as two lines, no comma sentence.
+  formats: { name: string; price: number; guarantee: number; avg: number; avgFrom: string; slot: string; detail: string }[];
   // Other long-form creative series, priced from their 2026 average views; guarantee = average rounded down to 5 rb.
   creatives?: {
     lead: string;
@@ -58,7 +55,19 @@ export type ContentPlan = {
   };
   reelsPrice: number;
   highlightValue: number;
-  schedule: { note: string; rows: { month: string; review: number; mm: number; piramida: number }[] };
+  // Real-calendar schedule: ISO dates per program, shaded break ranges; months after halfUntil belong to the full year only,
+  // from tbaFrom on, Pojok Debat Review dates are TBA (next season's fixtures not out yet).
+  schedule: {
+    note: string;
+    footnote: string;
+    year: number;
+    halfUntil: number;
+    tbaFrom: number;
+    review: string[];
+    mm: string[];
+    piramida: string[];
+    breaks: { from: string; to: string; label: string }[];
+  };
   packages: {
     name: string;
     period: string;
@@ -68,7 +77,6 @@ export type ContentPlan = {
     price: number;
     recommended?: boolean;
   }[];
-  free: { name: string; detail: string }[];
   addons: { name: string; price: string; detail: string; proof?: string }[];
   // Live calculator under the add-ons: package + add-ons + content proposed during the pitch.
   calculator?: {
@@ -84,5 +92,6 @@ export type ContentPlan = {
   };
   references: { title: string; format: string; url: string; views: number; approx?: boolean; date: string; cover: string }[];
   tbc: string[];
+  terms?: string[];
   contacts: { name: string; role?: string; email?: string }[];
 };
