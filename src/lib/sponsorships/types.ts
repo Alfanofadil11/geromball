@@ -56,8 +56,6 @@ export type ContentPlan = {
     note: string;
     items: { name: string; price: number; guarantee: number; avg: number; episodes: number; detail: string; top: { title: string; url: string; views: number; date: string; cover: string } }[];
   };
-  // New programs Geromball can make for the client; no track record yet, so no guarantee.
-  ideas?: { lead: string; items: { name: string; detail: string; basis: string }[] };
   reelsPrice: number;
   highlightValue: number;
   schedule: { note: string; rows: { month: string; review: number; mm: number; piramida: number }[] };

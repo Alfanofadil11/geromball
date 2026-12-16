@@ -14,7 +14,6 @@ const rp = (n: number) => (n >= 1e9 ? `Rp${(n / 1e9).toLocaleString("id-ID", { m
 const SECTIONS = [
   { id: "fase-2", label: "Hasil Fase 2" },
   { id: "episode", label: "Isi episode" },
-  { id: "baru", label: "Program baru" },
   { id: "jadwal", label: "Jadwal" },
   { id: "bukti", label: "Contoh episode" },
   { id: "program", label: "Harga program" },
@@ -84,32 +83,32 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
       </Sec>
 
       <Sec id="episode" title="Isi setiap episode" lead={p.episode.line}>
-        <div className="sp-ideas">
-          {p.episode.parts.map((x) => (
-            <div key={x.name} className={x.free ? "is-free" : undefined}>
-              <b>
-                {x.qty} {x.name}
-              </b>
-              <span>{x.detail}</span>
-              {x.free && <small className="cp-free">Bonus untuk paket Setengah Musim dan 1 Tahun.</small>}
-            </div>
-          ))}
+        <div className="cp-tree">
+          {p.episode.parts
+            .filter((x) => !x.free)
+            .map((x) => (
+              <div key={x.name} className="cp-tree-root">
+                <b>
+                  {x.qty} {x.name}
+                </b>
+                <span>{x.detail}</span>
+              </div>
+            ))}
+          <div className="cp-tree-kids">
+            {p.episode.parts
+              .filter((x) => x.free)
+              .map((x) => (
+                <div key={x.name}>
+                  <small>Bonus paket</small>
+                  <b>
+                    {x.qty} {x.name}
+                  </b>
+                  <span>{x.detail}</span>
+                </div>
+              ))}
+          </div>
         </div>
       </Sec>
-
-      {p.ideas && (
-        <Sec id="baru" title="Program baru" lead={p.ideas.lead}>
-          <div className="cp-ideas">
-            {p.ideas.items.map((x) => (
-              <article key={x.name}>
-                <h3>{x.name}</h3>
-                <p>{x.detail}</p>
-                <em>{x.basis}</em>
-              </article>
-            ))}
-          </div>
-        </Sec>
-      )}
 
       <Sec id="jadwal" title="Jadwal tayang" lead={p.schedule.note}>
         <div className="sp-rundown cp-sched">
@@ -161,7 +160,7 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
         </div>
       </Sec>
 
-      <Sec id="program" title="Harga program" lead="Harga di bawah berlaku per episode long form. Reels creative dihitung terpisah. Reels highlight menjadi bonus kalau Djarum Super mengambil paket.">
+      <Sec id="program" title="Harga program" lead="Harga di bawah berlaku per episode long form. Reels creative dan reels highlight dari setiap long form menjadi bonus kalau Djarum Super mengambil paket.">
         <div className="cp-formats">
           {p.formats.map((f) => (
             <article key={f.name}>
@@ -185,7 +184,7 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
         <div className="cp-unit">
           <p>
             <b>Reels creative</b>
-            <span>{rp(p.reelsPrice)} per reels</span>
+            <span>{rp(p.reelsPrice)} per reels, bonus untuk paket</span>
           </p>
           <p>
             <b>Reels highlight</b>
@@ -239,34 +238,34 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
               <p className="sp-pkg-sched">
                 {k.period} · {episodes(k.qty)} episode
               </p>
-              <ul>
-                <li>
-                  <i>{k.qty.review}</i>
-                  <span>Pojok Debat Review</span>
-                </li>
-                <li>
-                  <i>{k.qty.mm}</i>
-                  <span>Menjadi Manajer</span>
-                </li>
-                <li>
-                  <i>{k.qty.piramida}</i>
-                  <span>Piramida Sepakbola</span>
-                </li>
-                <li>
-                  <i>{episodes(k.qty)}</i>
-                  <span>Reels creative</span>
-                </li>
-                <li className="is-hl">
-                  <i>{episodes(k.qty)}</i>
-                  <span>Reels highlight (bonus paket)</span>
-                </li>
-                <li className="is-hl">
-                  <i>+{k.bonusReview}</i>
-                  <span>Pojok Debat Review (bonus paket)</span>
-                </li>
-                <li className="is-hl">
+              <ul className="cp-rincian">
+                {[
+                  [k.qty.review, review.name, k.qty.review * review.price],
+                  [k.qty.mm, mm.name, k.qty.mm * mm.price],
+                  [k.qty.piramida, piramida.name, k.qty.piramida * piramida.price],
+                ].map(([q, name, v]) => (
+                  <li key={name}>
+                    <i>{q}</i>
+                    <span>{name}</span>
+                    <em>{rp(Number(v))}</em>
+                  </li>
+                ))}
+                <li className="cp-rincian-h">Bonus karena mengambil paket</li>
+                {[
+                  [`+${k.bonusReview}`, review.name, k.bonusReview * review.price],
+                  [episodes(k.qty), "Reels creative", episodes(k.qty) * p.reelsPrice],
+                  [episodes(k.qty), "Reels highlight", episodes(k.qty) * p.highlightValue],
+                ].map(([q, name, v]) => (
+                  <li key={`b-${name}`} className="is-bonus">
+                    <i>{q}</i>
+                    <span>{name}</span>
+                    <em>{rp(Number(v))}</em>
+                  </li>
+                ))}
+                <li className="is-bonus">
                   <i>✓</i>
-                  <span>Clipping organik komunitas (bonus paket)</span>
+                  <span>Clipping organik komunitas</span>
+                  <em>–</em>
                 </li>
               </ul>
               <p className="cp-target">
@@ -277,15 +276,17 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
                   Nilai normal <s>{rp(k.normal)}</s>
                 </span>
                 <b>{rp(k.price)}</b>
-                <small>Hemat {rp(k.normal - k.price)}</small>
+                <small>
+                  Hemat {rp(k.normal - k.price)} (diskon {discountPct(k)})
+                </small>
               </div>
             </article>
           ))}
         </div>
-        <p className="sp-note">Nilai normal dihitung dari harga satuan long form dan reels creative, ditambah reels highlight senilai {rp(p.highlightValue)} per reels.</p>
+        <p className="sp-note">Nilai normal adalah jumlah harga satuan semua isi paket, termasuk bonus. Clipping organik komunitas tidak dihitung karena tidak dijual satuan.</p>
       </Sec>
 
-      <Sec id="bonus" title="Bonus karena mengambil paket" lead="Tiga hal berikut didapat Djarum Super tanpa biaya tambahan karena mengambil paket Setengah Musim atau 1 Tahun. Konten yang dibeli satuan tidak mendapatkannya.">
+      <Sec id="bonus" title="Bonus karena mengambil paket" lead="Djarum Super mendapat isi berikut tanpa biaya tambahan karena mengambil paket Setengah Musim atau 1 Tahun. Konten yang dibeli satuan tidak mendapatkannya.">
         <div className="sp-ideas">
           {p.free.map((x) => (
             <div key={x.name}>
@@ -296,7 +297,7 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
         </div>
       </Sec>
 
-      <Sec id="addon" title="Add-on" lead={`Add-on bisa ditambahkan ke kedua paket dengan biaya terpisah. Live Reaction, Nobar, dan long form creative yang diambil bersama paket mendapat diskon yang sama dengan paketnya, yaitu ${p.packages.map((k) => `${discountPct(k)} untuk ${k.name}`).join(" dan ")}. Geromball Rewards tidak didiskon karena seluruh budget-nya dibayarkan ke clipper.`}>
+      <Sec id="addon" title="Add-on" lead={`Add-on bisa ditambahkan ke kedua paket dengan biaya terpisah. Live Reaction dan long form creative yang diambil bersama paket mendapat diskon yang sama dengan paketnya, yaitu ${p.packages.map((k) => `${discountPct(k)} untuk ${k.name}`).join(" dan ")}. Geromball Rewards tidak didiskon karena seluruh budget-nya dibayarkan ke clipper.`}>
         <div className="cp-addons">
           {p.addons.map((a) => (
             <article key={a.name}>
