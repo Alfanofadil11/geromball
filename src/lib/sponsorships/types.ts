@@ -87,7 +87,7 @@ export type ContentPlan = {
   rewards?: {
     lead: string;
     // budget tiers shown as estimated views at one rate per 1.000 views
-    scale?: { title: string; rate: number; budgets: number[]; note: string };
+    scale?: { title: string; rate: number; budgets: number[]; campaignBudget: number; maxPerClip: number; note: string };
     steps: { name: string; detail: string }[];
     screens: { src: string; label: string; detail: string }[];
     screensNote: string;
