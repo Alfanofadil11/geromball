@@ -59,7 +59,7 @@ export const djarum2027: ContentPlan = {
       avg: 139_876,
       avgFrom: "Dari 2 episode yang tayang sejak Oktober 2026",
       slot: "1 episode per bulan",
-      detail: "Talent Geromball menyusun pemain terbaik sepanjang masa dari satu klub dalam bentuk piramida. Program ini mulai tayang Oktober 2026.",
+      detail: "Talent Geromball menyusun pemain terbaik sepanjang masa dari satu klub dalam bentuk piramida.",
     },
   ],
   // 2026 long-form non-live uploads (YouTube API, 15 Dec 2026), grouped by playlist and title. Price follows
@@ -67,7 +67,7 @@ export const djarum2027: ContentPlan = {
   // User picked these three series on 15 Dec 2026. Sikat Balik is reserved for Rexona and left out.
   creatives: {
     lead: "Selain Menjadi Manajer dan Piramida Sepakbola, Geromball punya seri long form creative lain di luar Pojok Debat. Harga dan jaminan views di bawah dihitung dari rata-rata views setiap seri sepanjang 2026.",
-    note: "Rata-rata dihitung dari semua episode seri tersebut yang tayang di YouTube Geromball dari Januari sampai 15 Desember 2026. Jaminan views adalah rata-rata itu yang dibulatkan ke bawah.",
+    note: "Rata-rata dihitung dari episode yang tayang di YouTube Geromball dari Januari sampai 15 Desember 2026. Jaminan views adalah rata-rata itu yang dibulatkan ke bawah.",
     items: [
       {
         name: "Football Imposter",
@@ -136,7 +136,7 @@ export const djarum2027: ContentPlan = {
       detail: "Talent Geromball menonton dan bereaksi secara live di YouTube Geromball saat pertandingan besar pilihan Djarum Super.",
     },
     {
-      name: "Clippers Campaign Rewards Geromball",
+      name: "Geromball Rewards",
       price: "Mulai Rp5 jt per campaign",
       detail: "Seluruh budget dari Djarum Super dibagikan ke clipper yang mengunggah potongan konten Djarum Super.",
     },
