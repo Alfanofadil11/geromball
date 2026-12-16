@@ -6,32 +6,29 @@ import type { ContentPlan } from "@/lib/sponsorships/types";
 
 const MONTHS = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
 const DAYS = ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"];
-const KINDS = [
-  { key: "review", label: "Pojok Debat Review", short: "PD" },
-  { key: "mm", label: "Menjadi Manajer", short: "MM" },
-  { key: "piramida", label: "Piramida Sepakbola", short: "Piramida" },
+// Only Pojok Debat Review has fixed dates. Menjadi Manajer and Piramida Sepakbola are one episode a month on a
+// flexible day, so each month lists them instead of marking a day.
+const MONTHLY = [
+  { key: "mm", label: "Menjadi Manajer" },
+  { key: "piramida", label: "Piramida Sepakbola" },
 ] as const;
-
-type Kind = (typeof KINDS)[number]["key"];
 
 const iso = (y: number, m: number, d: number) => `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
 
 export default function ScheduleCalendar({ s, packages }: { s: ContentPlan["schedule"]; packages: ContentPlan["packages"] }) {
-  const byDate = new Map<string, Kind>();
-  for (const k of KINDS) for (const d of s[k.key]) byDate.set(d, k.key);
+  const reviews = new Set(s.review);
   const breakOf = (d: string) => s.breaks.find((b) => d >= b.from && d <= b.to);
-  const count = (k: Kind, m: number) => s[k].filter((d) => Number(d.slice(5, 7)) === m).length;
-  const inHalf = (k: Kind) => s[k].filter((d) => Number(d.slice(5, 7)) <= s.halfUntil).length;
+  const reviewsIn = (m: number) => s.review.filter((d) => Number(d.slice(5, 7)) === m).length;
+  const reviewsHalf = s.review.filter((d) => Number(d.slice(5, 7)) <= s.halfUntil).length;
+  const monthsHalf = (k: "mm" | "piramida") => s[k].filter((m) => m <= s.halfUntil).length;
 
   return (
     <div className="cp-cal">
       <ul className="cp-cal-legend">
-        {KINDS.map((k) => (
-          <li key={k.key}>
-            <i className={`is-${k.key}`} />
-            {k.label}
-          </li>
-        ))}
+        <li>
+          <i className="is-review" />
+          Pojok Debat Review
+        </li>
         <li>
           <i className="is-break" />
           Jeda internasional atau liga libur
@@ -42,7 +39,7 @@ export default function ScheduleCalendar({ s, packages }: { s: ContentPlan["sche
         <p>
           <b>{packages[0].name}</b>
           <span>
-            {inHalf("review")} Pojok Debat Review ({packages[0].qty.review} + {packages[0].bonusReview} bonus), {inHalf("mm")} Menjadi Manajer, {inHalf("piramida")} Piramida Sepakbola
+            {reviewsHalf} Pojok Debat Review ({packages[0].qty.review} + {packages[0].bonusReview} bonus), {monthsHalf("mm")} Menjadi Manajer, {monthsHalf("piramida")} Piramida Sepakbola
           </span>
         </p>
         <p>
@@ -78,13 +75,13 @@ export default function ScheduleCalendar({ s, packages }: { s: ContentPlan["sche
                 {cells.map((d, j) => {
                   if (d === null) return <span key={`e${j}`} />;
                   const date = iso(s.year, m, d);
-                  const kind = byDate.get(date);
+                  const isReview = reviews.has(date);
                   const br = breakOf(date);
                   return (
                     <span
                       key={date}
-                      className={[kind ? `is-${kind}` : "", br ? "is-break" : ""].join(" ").trim() || undefined}
-                      title={kind ? KINDS.find((k) => k.key === kind)?.label : br?.label}
+                      className={[isReview ? "is-review" : "", br ? "is-break" : ""].join(" ").trim() || undefined}
+                      title={isReview ? "Pojok Debat Review" : br?.label}
                     >
                       {d}
                     </span>
@@ -92,7 +89,10 @@ export default function ScheduleCalendar({ s, packages }: { s: ContentPlan["sche
                 })}
               </div>
               <p className="cp-cal-count">
-                {KINDS.map((k) => (k.key === "review" && m >= s.tbaFrom ? `${k.short} TBA` : `${count(k.key, m)} ${k.short}`)).join(" · ")}
+                {m >= s.tbaFrom ? "Pojok Debat Review TBA" : `${reviewsIn(m)} Pojok Debat Review`}
+                {MONTHLY.filter((k) => s[k.key].includes(m)).map((k) => (
+                  <span key={k.key}>1 {k.label}</span>
+                ))}
               </p>
             </section>
           );

@@ -44,7 +44,7 @@ export type ContentPlan = {
   palette?: [string, string, string, string, string]; // --t1 darkest … --t5 lightest
   clientLogo?: string;
   title: string;
-  recap: { title: string; lead: string; stats: { value: string; label: string; note: string }[] };
+  recap: { title: string; lead?: string; stats: { value: string; label: string; note: string }[] };
   // avg: average YouTube views per episode; avgFrom names the episodes it covers. Shown as two lines, no comma sentence.
   formats: { name: string; price: number; guarantee: number; avg: number; avgFrom: string; slot: string; detail: string }[];
   // Other long-form creative series, priced from their 2026 average views; guarantee = average rounded down to 5 rb.
@@ -64,8 +64,9 @@ export type ContentPlan = {
     halfUntil: number;
     tbaFrom: number;
     review: string[];
-    mm: string[];
-    piramida: string[];
+    // Menjadi Manajer and Piramida Sepakbola: months (1–12) with one episode each, day not fixed.
+    mm: number[];
+    piramida: number[];
     breaks: { from: string; to: string; label: string }[];
   };
   packages: {

@@ -21,11 +21,12 @@ export const djarum2027: ContentPlan = {
   agency: "Geromball",
   codeSha256: "5de35821deef440930ea40e592459ec8b47d85f006ba924f2049dbf785fdba60",
   clientColor: { fill: "#c8102e", onDark: "#e4505f" },
+  // Djarum Super (Alt Horizontal).svg, Wikimedia Commons, public domain (downloaded 17 Dec 2026).
+  clientLogo: "/sponsorship/djarum-super-2027/djarum-super.svg",
   palette: ["#1d1d1f", "#c8102e", "#e4505f", "#f19aa3", "#fadadd"], // same as the Fase 2 report
-  title: "Proposal Geromball × Djarum Super 2027",
+  title: "Proposal Geromball x Djarum Super 2027",
   recap: {
     title: "Hasil Fase 2",
-    lead: "Kerja sama Fase 2 berjalan dari 21 September sampai 11 Desember 2026.",
     stats: [
       { value: "14,79 jt", label: "total views semua konten", note: "Long form YouTube, short form, dan clip dari clipper di TikTok" },
       { value: "1,51 jt", label: "views long form", note: "14 episode, rata-rata 108 rb" },
@@ -66,7 +67,7 @@ export const djarum2027: ContentPlan = {
   // Piramida's ratio (Rp45 jt for a 139.876 average) rounded to Rp5 jt; guarantee = average rounded down to 5 rb.
   // User picked these three series on 15 Dec 2026. Sikat Balik is reserved for Rexona and left out.
   creatives: {
-    lead: "Selain Menjadi Manajer dan Piramida Sepakbola, Geromball punya seri long form creative lain di luar Pojok Debat. Harga dan jaminan views di bawah dihitung dari rata-rata views setiap seri sepanjang 2026.",
+    lead: "Selain Menjadi Manajer dan Piramida Sepakbola, Geromball punya seri long form creative lain di luar Pojok Debat.",
     note: "Rata-rata dihitung dari episode yang tayang di YouTube Geromball dari Januari sampai 15 Desember 2026. Jaminan views adalah rata-rata itu yang dibulatkan ke bawah.",
     items: [
       {
@@ -106,9 +107,9 @@ export const djarum2027: ContentPlan = {
   // round (9–10 Jan FA Cup R3, 13–14 Feb, 6–7 Mar, 3–4 Apr) still have La Liga, Serie A and Bundesliga, so they keep a Monday review.
   // FIFA men's windows 2027 (shaded from the day after the Monday review that closes the weekend before): 22–30 Mar, 7–15 Jun, 20 Sep–5 Oct, 8–16 Nov. Aug–Dec reviews are not listed: the 2027/28 fixtures come out
   // in June 2027, so their review dates are TBA (user, 16 Dec 2026). 21 reviews Jan–May = 20 + 1 bonus; the year = 36 + 2 bonus.
-  // Menjadi Manajer = 2nd Wednesday, Piramida Sepakbola = 4th Tuesday (the days they aired in 2026).
+  // Menjadi Manajer and Piramida Sepakbola: 1 episode a month, no fixed day (user, 17 Dec 2026: 2026 uploads had no steady day).
   schedule: {
-    note: "Pojok Debat Review tayang setiap Senin setelah akhir pekan pertandingan dan libur saat jeda internasional. Menjadi Manajer tayang setiap Rabu kedua dan Piramida Sepakbola setiap Selasa keempat.",
+    note: "Pojok Debat Review tayang setiap Senin setelah akhir pekan pertandingan dan libur saat jeda internasional. Menjadi Manajer dan Piramida Sepakbola tayang 1 episode per bulan, tanggalnya fleksibel.",
     footnote: "Januari sampai Mei mengikuti jadwal Premier League 2026/27 yang sudah keluar. Tanggal Pojok Debat Review musim 2027/28 (Agustus sampai Desember) masih TBA karena jadwal liganya baru keluar Juni 2027.",
     year: 2027,
     halfUntil: 5,
@@ -120,8 +121,8 @@ export const djarum2027: ContentPlan = {
       "2027-04-05", "2027-04-12", "2027-04-19", "2027-04-26",
       "2027-05-03", "2027-05-10", "2027-05-17", "2027-05-24", "2027-05-31",
     ],
-    mm: ["2027-01-13", "2027-02-10", "2027-03-10", "2027-04-14", "2027-05-12", "2027-06-09", "2027-07-14", "2027-08-11", "2027-09-08", "2027-10-13", "2027-11-10", "2027-12-08"],
-    piramida: ["2027-01-26", "2027-02-23", "2027-03-23", "2027-04-27", "2027-05-25", "2027-06-22", "2027-07-27", "2027-08-24", "2027-09-28", "2027-10-26", "2027-11-23", "2027-12-28"],
+    mm: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    piramida: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
     breaks: [
       { from: "2027-03-23", to: "2027-03-30", label: "Jeda internasional" },
       { from: "2027-06-01", to: "2027-07-31", label: "Liga libur" },
@@ -150,6 +151,11 @@ export const djarum2027: ContentPlan = {
   ],
   addons: [
     {
+      name: "Pojok Debat",
+      price: "Rp35 jt per episode",
+      detail: "Episode Pojok Debat tambahan di luar jumlah episode paket, dengan jaminan 50 rb views per episode.",
+    },
+    {
       name: "Live Reaction",
       price: "Rp50 jt per pertandingan",
       detail: "Talent Geromball menonton dan bereaksi secara live di YouTube Geromball saat pertandingan besar pilihan Djarum Super.",
@@ -162,6 +168,7 @@ export const djarum2027: ContentPlan = {
   ],
   calculator: {
     addons: [
+      { id: "pd", name: "Pojok Debat", unitPrice: PD, unit: "episode" },
       { id: "lr", name: "Live Reaction", unitPrice: 50_000_000, unit: "pertandingan" },
     ],
     rewards: { name: "Geromball Rewards", minBudget: 5_000_000, step: 5_000_000 },
@@ -171,7 +178,7 @@ export const djarum2027: ContentPlan = {
   // after lock_days (default 14), paid per 1K views from the budget. The rates, minimum and cap are the
   // portal's trial-campaign values (DB, 15 Dec 2026: "Budget dan tarif masih angka contoh"); no clips submitted yet.
   rewards: {
-    lead: "Geromball Rewards adalah portal clipper Geromball di geromball.com/clip. Clipper dibayar per 1.000 views dari klip yang mereka unggah, dan seluruh bayarannya diambil dari budget campaign Djarum Super.",
+    lead: "Geromball Rewards adalah portal clipper Geromball di geromball.com/clip. Clipper dibayar per 1.000 views dari klip yang mereka unggah.",
     steps: [
       { name: "Geromball Membuat Campaign", detail: "Satu campaign dibuat dari satu video YouTube Djarum Super, lengkap dengan brief, aturan klip, budget, dan tarif per 1.000 views." },
       { name: "Clipper Mendaftar", detail: "Clipper mendaftar di portal dan memverifikasi akun TikTok atau Instagram-nya dengan menaruh kode dari Geromball di bio." },
