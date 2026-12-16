@@ -151,9 +151,9 @@ export const djarum2027: ContentPlan = {
   ],
   addons: [
     {
-      name: "Pojok Debat Review",
+      name: "Pojok Debat",
       price: "Rp35 jt per episode",
-      detail: "Episode Pojok Debat Review tambahan di luar jumlah episode paket, dengan jaminan 50 rb views per episode.",
+      detail: "Episode Pojok Debat tambahan di luar jumlah episode paket, dengan jaminan 50 rb views per episode.",
     },
     {
       name: "Live Reaction",
@@ -168,7 +168,7 @@ export const djarum2027: ContentPlan = {
   ],
   calculator: {
     addons: [
-      { id: "pd", name: "Pojok Debat Review", unitPrice: PD, unit: "episode" },
+      { id: "pd", name: "Pojok Debat", unitPrice: PD, unit: "episode" },
       { id: "lr", name: "Live Reaction", unitPrice: 50_000_000, unit: "pertandingan" },
     ],
     rewards: { name: "Geromball Rewards", minBudget: 5_000_000, step: 5_000_000 },
