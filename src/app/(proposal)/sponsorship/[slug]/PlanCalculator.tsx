@@ -69,7 +69,7 @@ export default function PlanCalculator({ p }: { p: ContentPlan }) {
           </button>
         </div>
 
-        <h3 className="sp-sub">Add-on</h3>
+        <h3 className="sp-sub">Add-On</h3>
         <ul className="cp-lines">
           {calc.addons.map((a) => (
             <li key={a.id}>
@@ -113,7 +113,7 @@ export default function PlanCalculator({ p }: { p: ContentPlan }) {
           </li>
         </ul>
 
-        <h3 className="sp-sub">Long form creative</h3>
+        <h3 className="sp-sub">Long Form Creative</h3>
         {extras.length > 0 && (
           <ul className="cp-lines">
             {extras.map((x) => (
