@@ -92,12 +92,18 @@ export type ContentPlan = {
     rewards: { name: string; minBudget: number; step: number; ratePer1k?: number };
   };
   rewards?: {
-    lead: string;
-    // budget tiers shown as estimated views at one rate per 1.000 views
-    scale?: { title: string; rate: number; budgets: number[]; campaignBudget: number; maxPerClip: number; note: string };
+    pill: string;
+    title: string;
+    subtitle: string;
+    intro: string;
+    proof: { opener: string; stats: { value: string; label: string }[]; closer: string };
+    stepsTitle: string;
     steps: { name: string; detail: string }[];
-    screens: { src: string; label: string; detail: string }[];
-    screensNote: string;
+    screens: { src: string; label: string }[];
+    screensCaption: string;
+    callout: { before: string; cta: string; after: string };
+    // budget tiers shown as estimated views at one rate per 1.000 views
+    scale: { rate: number; budgets: number[]; campaignBudget: number; maxPerClip: number; highlight: string; note: string };
     example: { title: string; rows: { label: string; value: string }[]; result: string; note: string };
   };
   references: { title: string; format: string; url: string; views: number; approx?: boolean; date: string; cover: string }[];

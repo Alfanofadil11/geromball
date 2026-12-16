@@ -28,10 +28,10 @@ export const djarum2027: ContentPlan = {
   recap: {
     title: "Hasil Fase 2",
     stats: [
-      { value: "14,79 jt", label: "total views semua konten", note: "Long form YouTube, short form, dan clip dari clipper di TikTok" },
+      { value: "14,79 jt", label: "total views semua konten", note: "Long form YouTube, short form, dan klip dari clipper di TikTok" },
       { value: "1,51 jt", label: "views long form", note: "14 episode, rata-rata 108 rb" },
       { value: "4,02 jt", label: "views short form", note: "15 reels di TikTok, IG Reels, dan YouTube Shorts" },
-      { value: "9,26 jt", label: "views clip dari clipper di TikTok", note: "408 clip dari 17 akun" },
+      { value: "9,26 jt", label: "views klip dari clipper di TikTok", note: "408 klip dari 17 akun" },
     ],
   },
   formats: [
@@ -147,7 +147,7 @@ export const djarum2027: ContentPlan = {
     },
     {
       name: "Geromball Rewards",
-      price: "Mulai Rp5 jt per campaign",
+      price: "Rp25 jt, perkiraan 6,25 jt views",
       detail: "Seluruh budget dari Djarum Super dibagikan ke clipper yang mengunggah potongan konten Djarum Super.",
     },
   ],
@@ -157,46 +157,64 @@ export const djarum2027: ContentPlan = {
       { id: "pd", name: "Pojok Debat", unitPrice: PD, unit: "episode" },
       { id: "lr", name: "Live Reaction", unitPrice: 50_000_000, unit: "pertandingan" },
     ],
-    rewards: { name: "Geromball Rewards", minBudget: 5_000_000, step: 5_000_000, ratePer1k: 2_500 },
+    rewards: { name: "Geromball Rewards", minBudget: 5_000_000, step: 5_000_000, ratePer1k: 4_000 },
   },
   // Geromball Rewards = the Clip Rewards portal (geromball.com/clip, src/app/(clip)). Steps follow the portal code:
   // campaign per YouTube video, bio-code account verification, one submission per video id, views locked
   // after lock_days (default 14), paid per 1K views from the budget. The rates, minimum and cap are the
   // portal's trial-campaign values (DB, 15 Dec 2026: "Budget dan tarif masih angka contoh"); no clips submitted yet.
+  // Rewards section copy: Abdullah's brief "Geromball Rewards Brief Revisi" (17 Dec 2026), adjusted to the anti-slop guide (user, 17 Dec 2026).
+  // Rate Rp4.000 per 1.000 views on Dolly's advice (17 Dec 2026): promise at Rp4.000, deliver at about Rp2.500.
   rewards: {
-    lead: "Geromball Rewards adalah portal clipper Geromball di geromball.com/clip. Clipper dibayar per 1.000 views dari klip yang mereka unggah, jadi semakin besar budget-nya, semakin banyak views yang Djarum Super dapat.",
-    // Budget → views at Rp2.500 per 1.000 views (user, 17 Dec 2026: Rp10.000 too expensive, Rp5.000 is the ceiling). Pak Ole (17 Dec 2026): show clipping big, lead with total views.
+    pill: "Add-On Baru",
+    title: "Memperkenalkan Geromball Rewards",
+    subtitle: "Komunitas Geromball menyebarkan konten Djarum Super lewat akun mereka sendiri.",
+    intro: "Geromball Rewards adalah portal clipping milik Geromball di geromball.com/clip. Lewat portal ini, penonton Geromball bisa ikut memotong konten Djarum Super, mengunggahnya di akun mereka sendiri, dan mendapat bayaran sesuai views yang mereka hasilkan.",
+    proof: {
+      opener: "Di Fase 2, 10 clipper menghasilkan dua angka berikut untuk Djarum Super.",
+      stats: [
+        { value: "9,26 jt", label: "views dari klip" },
+        { value: "63%", label: "dari total views campaign Djarum Super" },
+      ],
+      closer: "Di 2027, portal Geromball Rewards dibuka untuk seluruh komunitas Geromball, jadi jumlah clipper tidak lagi terbatas pada 10 orang.",
+    },
+    stepsTitle: "Cara Kerjanya",
+    steps: [
+      { name: "Geromball Membuat Campaign", detail: "Geromball membuat satu campaign dari satu video Djarum Super, lengkap dengan aturan klip, hashtag wajib, budget, dan tarif." },
+      { name: "Clipper Memverifikasi Akun", detail: "Clipper memasang kode unik dari Geromball di bio TikTok atau Instagram." },
+      { name: "Clipper Mengunggah Klip", detail: "Clipper mengirim link klip lewat portal. Satu link hanya bisa dikirim sekali." },
+      { name: "Clipper Dibayar sesuai Views", detail: "Views dihitung sampai 14 hari setelah klip diunggah, dicek tim Geromball, lalu clipper dibayar." },
+    ],
+    // Screenshots of the real portal components (src/app/(clip)) rendered with example Djarum data at Rp4.000, 17 Dec 2026.
+    screens: [
+      { src: "/sponsorship/djarum-super-2027/rewards-home.webp", label: "Halaman Utama" },
+      { src: "/sponsorship/djarum-super-2027/rewards-campaign.webp", label: "Halaman Campaign" },
+    ],
+    screensCaption: "Sisa budget dan pembayaran ke clipper bisa dipantau kapan saja.",
+    callout: {
+      before: "Setiap episode Djarum Super ditutup dengan ajakan: ",
+      cta: "“Mau dapat penghasilan dari nge\u2011clip? Cek geromball.com/clip.”",
+      after: " Setiap penonton baru bisa menjadi clipper baru, jadi jangkauan Djarum Super ikut tumbuh bersama komunitas Geromball.",
+    },
     scale: {
-      title: "Budget dan Perkiraan Views",
-      rate: 2_500,
+      rate: 4_000,
       // each tier is split into Rp5 jt campaigns (one source video each); a clip earns at most Rp250.000
       campaignBudget: 5_000_000,
       maxPerClip: 250_000,
       budgets: [25_000_000, 50_000_000, 125_000_000, 250_000_000],
-      note: "Perkiraan memakai tarif Rp2.500 per 1.000 views. Satu campaign dibuat dari satu video Djarum Super. Di Fase 2, clipping organik dari komunitas sudah menghasilkan 9,26 jt views tanpa budget clipper, dan angka itu di luar perkiraan di atas.",
+      highlight: "Dengan Rp250 jt, sekitar 12% dari harga Paket 1 Tahun, Djarum Super bisa mendapat perkiraan 62,5 jt views.",
+      note: "Angka views di atas adalah perkiraan dengan tarif Rp4.000 per 1.000 views dan tidak termasuk jaminan views. Satu campaign dibuat dari satu video Djarum Super. Clipping organik dari clipper internal Geromball di luar angka ini.",
     },
-    steps: [
-      { name: "Geromball Membuat Campaign", detail: "Satu campaign dibuat dari satu video YouTube Djarum Super, lengkap dengan brief, aturan klip, budget, dan tarif per 1.000 views." },
-      { name: "Clipper Mendaftar", detail: "Clipper mendaftar di portal dan memverifikasi akun TikTok atau Instagram-nya dengan menaruh kode dari Geromball di bio." },
-      { name: "Clipper Mengirim Klip", detail: "Clipper memotong video, mengunggah klip di akun yang sudah terverifikasi, lalu mengirim link-nya. Satu klip hanya bisa dikirim sekali." },
-      { name: "Geromball Membayar", detail: "Tim Geromball mereview setiap klip. Views dihitung sampai 14 hari setelah klip diunggah, lalu clipper dibayar dari budget campaign." },
-    ],
-    // Screenshots of the real portal components (src/app/(clip)) rendered with example Djarum data, 15 Dec 2026.
-    screens: [
-      { src: "/sponsorship/djarum-super-2027/rewards-home.webp", label: "Halaman Utama Clipper", detail: "Clipper melihat campaign Djarum Super yang sedang berjalan, tarif per 1.000 views, sisa budget, dan penghasilannya sendiri." },
-      { src: "/sponsorship/djarum-super-2027/rewards-campaign.webp", label: "Halaman Satu Campaign", detail: "Clipper membaca brief dan aturan Djarum Super, melihat video sumbernya, lalu mengirim link klip dari halaman ini." },
-    ],
-    screensNote: "Kedua gambar adalah tampilan portal Geromball Rewards yang diisi data contoh, termasuk angka penghasilan, budget terpakai, dan jumlah clipper.",
     example: {
-      title: "Contoh Satu Campaign Djarum Super",
+      title: "Lihat Contoh Hitungan Satu Campaign",
       rows: [
         { label: "Video sumber", value: "1 episode Pojok Debat Review" },
         { label: "Budget dari Djarum Super", value: "Rp5 jt" },
-        { label: "Tarif TikTok dan Instagram", value: "Rp2.500 per 1.000 views" },
-        { label: "Bayaran per klip", value: "Minimal Rp10.000, maksimal Rp250.000" },
+        { label: "Tarif TikTok dan Instagram", value: "Rp4.000 per 1.000 views" },
+        { label: "Bayaran per klip", value: "minimal Rp10.000, maksimal Rp250.000" },
       ],
-      result: "Dengan budget Rp5 jt dan tarif Rp2.500 per 1.000 views, budget habis setelah klip para clipper mencapai 2 jt views. Karena satu klip dibayar paling banyak Rp250.000, budget itu terbagi ke paling sedikit 20 klip.",
-      note: "Tarif final kami sepakati bersama Djarum Super sebelum campaign dimulai.",
+      result: "Dengan budget Rp5 jt, budget habis setelah klip mencapai 1,25 jt views dan terbagi ke paling sedikit 20 klip.",
+      note: "Tarif final disepakati bersama Djarum Super sebelum campaign dimulai.",
     },
   },
   references: [
