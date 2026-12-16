@@ -79,7 +79,7 @@ export const djarum2027: ContentPlan = {
         top: { title: "SEMUA ORANG MANIPULATIF | Football Imposter", url: "https://www.youtube.com/watch?v=FKxJ98JxI7Q", views: 100_053, date: "6 Mar 2026", cover: "https://i.ytimg.com/vi/FKxJ98JxI7Q/mqdefault.jpg" },
       },
       {
-        name: "Susun Line-up",
+        name: "Susun Line-Up",
         price: 25_000_000,
         guarantee: 75_000,
         avg: 79_640,
@@ -173,19 +173,19 @@ export const djarum2027: ContentPlan = {
   rewards: {
     lead: "Geromball Rewards adalah portal clipper Geromball di geromball.com/clip. Clipper dibayar per 1.000 views dari klip yang mereka unggah, dan seluruh bayarannya diambil dari budget campaign Djarum Super.",
     steps: [
-      { name: "Geromball membuat campaign", detail: "Satu campaign dibuat dari satu video YouTube Djarum Super, lengkap dengan brief, aturan klip, budget, dan tarif per 1.000 views." },
-      { name: "Clipper mendaftar", detail: "Clipper mendaftar di portal dan memverifikasi akun TikTok atau Instagram-nya dengan menaruh kode dari Geromball di bio." },
-      { name: "Clipper mengirim klip", detail: "Clipper memotong video, mengunggah klip di akun yang sudah terverifikasi, lalu mengirim link-nya. Satu klip hanya bisa dikirim sekali." },
-      { name: "Geromball membayar", detail: "Tim Geromball mereview setiap klip. Views dihitung sampai 14 hari setelah klip diunggah, lalu clipper dibayar dari budget campaign." },
+      { name: "Geromball Membuat Campaign", detail: "Satu campaign dibuat dari satu video YouTube Djarum Super, lengkap dengan brief, aturan klip, budget, dan tarif per 1.000 views." },
+      { name: "Clipper Mendaftar", detail: "Clipper mendaftar di portal dan memverifikasi akun TikTok atau Instagram-nya dengan menaruh kode dari Geromball di bio." },
+      { name: "Clipper Mengirim Klip", detail: "Clipper memotong video, mengunggah klip di akun yang sudah terverifikasi, lalu mengirim link-nya. Satu klip hanya bisa dikirim sekali." },
+      { name: "Geromball Membayar", detail: "Tim Geromball mereview setiap klip. Views dihitung sampai 14 hari setelah klip diunggah, lalu clipper dibayar dari budget campaign." },
     ],
     // Screenshots of the real portal components (src/app/(clip)) rendered with example Djarum data, 15 Dec 2026.
     screens: [
-      { src: "/sponsorship/djarum-super-2027/rewards-home.webp", label: "Halaman utama clipper", detail: "Clipper melihat campaign Djarum Super yang sedang berjalan, tarif per 1.000 views, sisa budget, dan penghasilannya sendiri." },
-      { src: "/sponsorship/djarum-super-2027/rewards-campaign.webp", label: "Halaman satu campaign", detail: "Clipper membaca brief dan aturan Djarum Super, melihat video sumbernya, lalu mengirim link klip dari halaman ini." },
+      { src: "/sponsorship/djarum-super-2027/rewards-home.webp", label: "Halaman Utama Clipper", detail: "Clipper melihat campaign Djarum Super yang sedang berjalan, tarif per 1.000 views, sisa budget, dan penghasilannya sendiri." },
+      { src: "/sponsorship/djarum-super-2027/rewards-campaign.webp", label: "Halaman Satu Campaign", detail: "Clipper membaca brief dan aturan Djarum Super, melihat video sumbernya, lalu mengirim link klip dari halaman ini." },
     ],
     screensNote: "Kedua gambar adalah tampilan portal Geromball Rewards yang diisi data contoh, termasuk angka penghasilan, budget terpakai, dan jumlah clipper.",
     example: {
-      title: "Contoh satu campaign Djarum Super",
+      title: "Contoh Satu Campaign Djarum Super",
       rows: [
         { label: "Video sumber", value: "1 episode Pojok Debat Review" },
         { label: "Budget dari Djarum Super", value: "Rp5 jt" },

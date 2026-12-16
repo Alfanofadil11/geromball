@@ -14,12 +14,12 @@ const rp = (n: number) => (n >= 1e9 ? `Rp${(n / 1e9).toLocaleString("id-ID", { m
 
 const SECTIONS = [
   { id: "fase-2", label: "Hasil Fase 2" },
-  { id: "bukti", label: "Contoh episode" },
-  { id: "program", label: "Harga program" },
-  { id: "creative", label: "Long form creative" },
-  { id: "paket", label: "Pilihan paket" },
-  { id: "jadwal", label: "Jadwal tayang" },
-  { id: "addon", label: "Add-on" },
+  { id: "bukti", label: "Program yang Diajukan" },
+  { id: "program", label: "Harga Program" },
+  { id: "creative", label: "Long Form Creative" },
+  { id: "paket", label: "Pilihan Paket" },
+  { id: "jadwal", label: "Jadwal Tayang" },
+  { id: "addon", label: "Add-On" },
   { id: "rewards", label: "Geromball Rewards" },
   { id: "kontak", label: "Kontak" },
 ];
@@ -71,7 +71,7 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
         </ul>
       </Sec>
 
-      <Sec id="bukti" title="Contoh episode" lead="Rata-rata Pojok Debat Review dan Menjadi Manajer dihitung dari episode Djarum Super selama Fase 2. Piramida Sepakbola belum masuk Fase 2, jadi rata-ratanya dihitung dari dua episode yang sudah tayang di YouTube Geromball.">
+      <Sec id="bukti" title="Program yang Diajukan Geromball untuk Campaign 2027" lead="Rata-rata Pojok Debat Review dan Menjadi Manajer dihitung dari episode Djarum Super selama Fase 2. Piramida Sepakbola belum masuk Fase 2, jadi rata-ratanya dihitung dari dua episode yang sudah tayang di YouTube Geromball.">
         <div className="cp-proof">
           {p.formats.map((f) => (
             <div key={f.name} className="cp-proof-row">
@@ -104,7 +104,7 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
         </div>
       </Sec>
 
-      <Sec id="program" title="Harga program" lead="Harga di bawah berlaku per episode long form. Reels creative dan reels highlight dari setiap long form menjadi bonus kalau Djarum Super mengambil paket.">
+      <Sec id="program" title="Harga Program" lead="Harga di bawah berlaku per episode long form. Reels creative dan reels highlight dari setiap long form menjadi bonus kalau Djarum Super mengambil paket.">
         <div className="cp-formats">
           {p.formats.map((f) => (
             <article key={f.name}>
@@ -143,7 +143,7 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
       </Sec>
 
       {p.creatives && (
-        <Sec id="creative" title="Long form creative lainnya" lead={p.creatives.lead}>
+        <Sec id="creative" title="Long Form Creative Lainnya" lead={p.creatives.lead}>
           <div className="cp-creatives">
             {p.creatives.items.map((c) => (
               <article key={c.name}>
@@ -177,7 +177,7 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
         </Sec>
       )}
 
-      <Sec id="paket" title="Pilihan paket">
+      <Sec id="paket" title="Pilihan Paket">
         <div className="sp-pkgs">
           {p.packages.map((k) => (
             <article key={k.name} className={`sp-pkg ${k.recommended ? "is-rec" : ""}`}>
@@ -241,11 +241,11 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
         )}
       </Sec>
 
-      <Sec id="jadwal" title="Jadwal tayang 2027" lead={p.schedule.note}>
+      <Sec id="jadwal" title="Jadwal Tayang 2027" lead={p.schedule.note}>
         <ScheduleCalendar s={p.schedule} packages={p.packages} />
       </Sec>
 
-      <Sec id="addon" title="Add-on" lead={`Add-on bisa ditambahkan ke kedua paket dengan biaya terpisah. Live Reaction dan long form creative yang diambil bersama paket mendapat diskon yang sama dengan paketnya, yaitu ${p.packages.map((k) => `${discountPct(k)} untuk ${k.name}`).join(" dan ")}. Geromball Rewards tidak didiskon karena seluruh budget-nya dibayarkan ke clipper.`}>
+      <Sec id="addon" title="Add-On" lead={`Add-on bisa ditambahkan ke kedua paket dengan biaya terpisah. Live Reaction dan long form creative yang diambil bersama paket mendapat diskon yang sama dengan paketnya, yaitu ${p.packages.map((k) => `${discountPct(k)} untuk ${k.name}`).join(" dan ")}. Geromball Rewards tidak didiskon karena seluruh budget-nya dibayarkan ke clipper.`}>
         <div className="cp-addons">
           {p.addons.map((a) => (
             <article key={a.name}>
@@ -258,7 +258,7 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
         </div>
         {p.calculator && (
           <>
-            <h3 className="sp-sub cp-calc-title">Hitung paket</h3>
+            <h3 className="sp-sub cp-calc-title">Hitung Paket</h3>
             <p className="sp-note">Pilih paket, lalu tambahkan add-on atau long form creative untuk melihat total biayanya. Angka di kalkulator ini tidak tersimpan.</p>
             <PlanCalculator p={p} />
           </>
