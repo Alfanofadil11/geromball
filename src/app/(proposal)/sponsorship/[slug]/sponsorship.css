@@ -1588,3 +1588,8 @@
 .rp .cp-terms li {
   list-style: disc;
 }
+/* month footer: PD count, then the monthly programs, one per line */
+.rp .cp-cal-count {
+  display: grid;
+  gap: 2px;
+}

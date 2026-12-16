@@ -64,8 +64,9 @@ export type ContentPlan = {
     halfUntil: number;
     tbaFrom: number;
     review: string[];
-    mm: string[];
-    piramida: string[];
+    // Menjadi Manajer and Piramida Sepakbola: months (1–12) with one episode each, day not fixed.
+    mm: number[];
+    piramida: number[];
     breaks: { from: string; to: string; label: string }[];
   };
   packages: {

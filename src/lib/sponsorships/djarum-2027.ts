@@ -107,9 +107,9 @@ export const djarum2027: ContentPlan = {
   // round (9–10 Jan FA Cup R3, 13–14 Feb, 6–7 Mar, 3–4 Apr) still have La Liga, Serie A and Bundesliga, so they keep a Monday review.
   // FIFA men's windows 2027 (shaded from the day after the Monday review that closes the weekend before): 22–30 Mar, 7–15 Jun, 20 Sep–5 Oct, 8–16 Nov. Aug–Dec reviews are not listed: the 2027/28 fixtures come out
   // in June 2027, so their review dates are TBA (user, 16 Dec 2026). 21 reviews Jan–May = 20 + 1 bonus; the year = 36 + 2 bonus.
-  // Menjadi Manajer = 2nd Wednesday, Piramida Sepakbola = 4th Tuesday (the days they aired in 2026).
+  // Menjadi Manajer and Piramida Sepakbola: 1 episode a month, no fixed day (user, 17 Dec 2026: 2026 uploads had no steady day).
   schedule: {
-    note: "Pojok Debat Review tayang setiap Senin setelah akhir pekan pertandingan dan libur saat jeda internasional. Menjadi Manajer tayang setiap Rabu kedua dan Piramida Sepakbola setiap Selasa keempat.",
+    note: "Pojok Debat Review tayang setiap Senin setelah akhir pekan pertandingan dan libur saat jeda internasional. Menjadi Manajer dan Piramida Sepakbola tayang 1 episode per bulan, tanggalnya fleksibel.",
     footnote: "Januari sampai Mei mengikuti jadwal Premier League 2026/27 yang sudah keluar. Tanggal Pojok Debat Review musim 2027/28 (Agustus sampai Desember) masih TBA karena jadwal liganya baru keluar Juni 2027.",
     year: 2027,
     halfUntil: 5,
@@ -121,8 +121,8 @@ export const djarum2027: ContentPlan = {
       "2027-04-05", "2027-04-12", "2027-04-19", "2027-04-26",
       "2027-05-03", "2027-05-10", "2027-05-17", "2027-05-24", "2027-05-31",
     ],
-    mm: ["2027-01-13", "2027-02-10", "2027-03-10", "2027-04-14", "2027-05-12", "2027-06-09", "2027-07-14", "2027-08-11", "2027-09-08", "2027-10-13", "2027-11-10", "2027-12-08"],
-    piramida: ["2027-01-26", "2027-02-23", "2027-03-23", "2027-04-27", "2027-05-25", "2027-06-22", "2027-07-27", "2027-08-24", "2027-09-28", "2027-10-26", "2027-11-23", "2027-12-28"],
+    mm: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    piramida: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
     breaks: [
       { from: "2027-03-23", to: "2027-03-30", label: "Jeda internasional" },
       { from: "2027-06-01", to: "2027-07-31", label: "Liga libur" },
