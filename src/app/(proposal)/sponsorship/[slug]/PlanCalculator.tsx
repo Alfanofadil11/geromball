@@ -119,7 +119,7 @@ export default function PlanCalculator({ p }: { p: ContentPlan }) {
           </li>
         </ul>
 
-        <h3 className="sp-sub">Long Form Creative</h3>
+        <h3 className="sp-sub">Konten Lain</h3>
         {extras.length > 0 && (
           <ul className="cp-lines">
             {extras.map((x) => (
@@ -169,7 +169,7 @@ export default function PlanCalculator({ p }: { p: ContentPlan }) {
             setNextKey((k) => k + 1);
           }}
         >
-          + Tambah long form creative
+          + Tambah konten lain
         </button>
       </div>
 
@@ -190,7 +190,7 @@ export default function PlanCalculator({ p }: { p: ContentPlan }) {
             <dd>{rp(rewardsTotal)}</dd>
           </div>
           <div>
-            <dt>{chosen && extraTotal > 0 ? `Long form creative (diskon ${pct(factor)})` : "Long form creative"}</dt>
+            <dt>{chosen && extraTotal > 0 ? `Konten lain (diskon ${pct(factor)})` : "Konten lain"}</dt>
             <dd>
               {chosen && extraTotal > 0 && <s>{rp(extraNormal)}</s>} {rp(extraTotal)}
             </dd>
