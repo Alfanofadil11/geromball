@@ -10,7 +10,7 @@ type Extra = { key: number; pick: string; name: string; price: number; qty: numb
 
 const rp = (n: number) =>
   n === 0 ? "Rp0" : n >= 1e9 ? `Rp${(n / 1e9).toLocaleString("id-ID", { maximumFractionDigits: 3 })} M` : `Rp${(n / 1e6).toLocaleString("id-ID", { maximumFractionDigits: 1 })} jt`;
-// Live Reaction and Nobar taken with a package get the package's own discount (price / normal),
+// Live Reaction and long form creative taken with a package get the package's own discount (price / normal),
 // rounded to the nearest Rp100.000 per unit (what the jt display shows). Geromball Rewards is never discounted: it all goes to clippers.
 const discounted = (unit: number, factor: number) => Math.round((unit * factor) / 100_000) * 100_000;
 const pct = (f: number) => `${(Math.round((1 - f) * 1000) / 10).toLocaleString("id-ID")}%`;
@@ -132,9 +132,9 @@ export default function PlanCalculator({ p }: { p: ContentPlan }) {
                         {c.name} ({rp(c.price)})
                       </option>
                     ))}
-                    <option value="">Program baru (isi sendiri)</option>
+                    <option value="">Konten lain (isi sendiri)</option>
                   </select>
-                  {x.pick === "" && <input className="cp-name" value={x.name} placeholder="Nama program" aria-label="Nama program" onChange={(e) => editExtra(x.key, { name: e.target.value })} />}
+                  {x.pick === "" && <input className="cp-name" value={x.name} placeholder="Nama konten" aria-label="Nama konten" onChange={(e) => editExtra(x.key, { name: e.target.value })} />}
                   <label className="cp-inline">
                     {chosen && <s>{rp(x.price)}</s>}
                     Harga per episode Rp

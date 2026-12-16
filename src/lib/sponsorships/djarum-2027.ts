@@ -2,9 +2,18 @@ import type { ContentPlan } from "./types";
 
 // Djarum Super 2027 renewal. Prices, counts, free items, view targets and add-ons follow the WA
 // package Fadil shared on 15 Dec 2026 (half season Jan–May Rp1,15 M, full year Rp2,1 M).
-// "Nilai normal" there = long form + reels creative at unit price + reels highlight at Rp5 jt.
+// "Nilai normal" = every item in the package at its unit price, bonuses included (16 Dec 2026: bonus PD episodes,
+// reels creative Rp10 jt and reels highlight Rp5 jt). Nobar is sold as a separate package, not an add-on.
 // Fase 2 results from src/lib/reports/djarum.ts (11 Dec 2026). Piramida views checked on YouTube 12 Dec 2026.
 // Pojok Debat Review = Monday after a match weekend, none on international breaks; Rexona gets Friday Preview.
+const PD = 35_000_000;
+const MM = 50_000_000;
+const PIRAMIDA = 45_000_000;
+const REELS = 10_000_000;
+const HIGHLIGHT = 5_000_000;
+const normalOf = (q: { review: number; mm: number; piramida: number }, bonusReview: number) =>
+  q.review * PD + q.mm * MM + q.piramida * PIRAMIDA + bonusReview * PD + (q.review + q.mm + q.piramida) * (REELS + HIGHLIGHT);
+
 export const djarum2027: ContentPlan = {
   kind: "content",
   slug: "djarum-super-2027",
@@ -32,17 +41,17 @@ export const djarum2027: ContentPlan = {
     ],
   },
   episode: {
-    line: "Setiap episode Djarum Super terdiri dari 1 long form di YouTube Geromball, 1 reels creative, dan 1 reels highlight. Kedua reels tayang di TikTok, IG Reels, dan YouTube Shorts.",
+    line: "Setiap episode Djarum Super berupa 1 long form di YouTube Geromball. Karena Djarum Super mengambil paket, setiap long form mendapat bonus 1 reels creative dan 1 reels highlight yang tayang di TikTok, IG Reels, dan YouTube Shorts.",
     parts: [
       { qty: "1", name: "Long form", detail: "Episode utama tayang di YouTube Geromball dengan integrasi Djarum Super." },
-      { qty: "1", name: "Reels creative", detail: "Video pendek yang konsepnya dibuat khusus untuk Djarum Super." },
+      { qty: "1", name: "Reels creative", detail: "Video pendek yang konsepnya dibuat khusus untuk Djarum Super.", free: true },
       { qty: "1", name: "Reels highlight", detail: "Video pendek berisi potongan momen dari episode long form.", free: true },
     ],
   },
   formats: [
     {
       name: "Pojok Debat Review",
-      price: 35_000_000,
+      price: PD,
       guarantee: 50_000,
       slot: "Tayang Senin setelah pekan pertandingan",
       detail: "Talent Geromball membahas pertandingan akhir pekan.",
@@ -50,7 +59,7 @@ export const djarum2027: ContentPlan = {
     },
     {
       name: "Menjadi Manajer",
-      price: 50_000_000,
+      price: MM,
       guarantee: 100_000,
       slot: "1 episode per bulan",
       detail: "Talent Geromball menyusun ulang skuad satu klub sebagai manajernya.",
@@ -58,7 +67,7 @@ export const djarum2027: ContentPlan = {
     },
     {
       name: "Piramida Sepakbola",
-      price: 45_000_000,
+      price: PIRAMIDA,
       guarantee: 100_000,
       slot: "1 episode per bulan",
       detail: "Talent Geromball menyusun pemain terbaik sepanjang masa dari satu klub dalam bentuk piramida. Program ini mulai tayang Oktober 2026.",
@@ -101,23 +110,8 @@ export const djarum2027: ContentPlan = {
       },
     ],
   },
-  ideas: {
-    lead: "Geromball bisa membuat program baru khusus untuk Djarum Super. Dua program di bawah ini belum pernah tayang, jadi harga dan jaminan views-nya kami tentukan bersama setelah konsepnya disepakati.",
-    items: [
-      {
-        name: "Draft Legenda",
-        detail: "Dua talent Geromball bergantian memilih pemain legenda untuk membangun tim masing-masing. Di akhir episode, penonton memilih tim terbaik lewat kolom komentar.",
-        basis: "Menjadi Manajer dan Piramida Sepakbola juga berisi talent yang membangun tim. Di 2026, Menjadi Manajer ditonton rata-rata 212 rb kali per episode dan Piramida Sepakbola 140 rb kali.",
-      },
-      {
-        name: "Imposter Fans",
-        detail: "Football Imposter yang dimainkan bersama fans dari dua klub rival. Setiap fans harus membuktikan dirinya bukan imposter di depan fans klub lawan.",
-        basis: "Di 2026, Football Imposter ditonton rata-rata 87 rb kali per episode, lebih tinggi dari Susun Line-up dan Football Quiz.",
-      },
-    ],
-  },
-  reelsPrice: 10_000_000,
-  highlightValue: 5_000_000,
+  reelsPrice: REELS,
+  highlightValue: HIGHLIGHT,
   schedule: {
     note: "Pojok Debat Review tayang setiap Senin setelah pekan pertandingan dan libur saat jeda internasional, jadi jumlahnya per bulan bisa berbeda. Jadwal lengkap kami kirim setelah kalender liga keluar.",
     rows: [
@@ -134,7 +128,7 @@ export const djarum2027: ContentPlan = {
       period: "Januari–Mei 2027",
       qty: { review: 20, mm: 5, piramida: 5 },
       bonusReview: 1,
-      normal: 1_625_000_000,
+      normal: normalOf({ review: 20, mm: 5, piramida: 5 }, 1),
       price: 1_150_000_000,
     },
     {
@@ -142,12 +136,13 @@ export const djarum2027: ContentPlan = {
       period: "Januari–Desember 2027",
       qty: { review: 36, mm: 12, piramida: 12 },
       bonusReview: 2,
-      normal: 3_300_000_000,
+      normal: normalOf({ review: 36, mm: 12, piramida: 12 }, 2),
       price: 2_100_000_000,
       recommended: true,
     },
   ],
   free: [
+    { name: "Reels creative", detail: "Setiap episode di dalam paket mendapat 1 reels creative. Di luar paket, reels creative dihargai Rp10 jt per reels." },
     { name: "Reels highlight", detail: "Setiap episode di dalam paket mendapat 1 reels highlight. Di luar paket, reels highlight dihargai Rp5 jt per reels." },
     { name: "Clipping organik komunitas", detail: "Komunitas clipper Geromball ikut mengunggah potongan episode Djarum Super dari paket. Di Fase 2 ada 408 clip dengan total 9,26 jt views di TikTok." },
     { name: "Bonus Pojok Debat Review", detail: "Paket Setengah Musim mendapat 1 episode tambahan, dan paket 1 Tahun mendapat 2 episode tambahan." },
@@ -159,12 +154,6 @@ export const djarum2027: ContentPlan = {
       detail: "Talent Geromball menonton dan bereaksi secara live di YouTube Geromball saat pertandingan besar pilihan Djarum Super.",
     },
     {
-      name: "Nobar Geromball Grounds",
-      price: "Rp65 jt per pertandingan",
-      detail: "Geromball mengadakan nonton bareng offline di Geromball Grounds dengan branding Djarum Super.",
-      proof: "Nobar Chelsea vs Liverpool pada 5 Desember 2026 terisi penuh oleh 105 pengunjung.",
-    },
-    {
       name: "Clippers Campaign Rewards Geromball",
       price: "Mulai Rp5 jt per campaign",
       detail: "Seluruh budget dari Djarum Super dibagikan ke clipper yang mengunggah potongan konten Djarum Super.",
@@ -173,7 +162,6 @@ export const djarum2027: ContentPlan = {
   calculator: {
     addons: [
       { id: "lr", name: "Live Reaction", unitPrice: 50_000_000, unit: "pertandingan" },
-      { id: "nobar", name: "Nobar Geromball Grounds", unitPrice: 65_000_000, unit: "pertandingan" },
     ],
     rewards: { name: "Geromball Rewards", minBudget: 5_000_000, step: 5_000_000 },
   },

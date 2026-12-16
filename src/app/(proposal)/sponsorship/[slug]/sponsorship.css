@@ -1186,3 +1186,133 @@
 .rp #episode .sp-ideas > div {
   align-content: start;
 }
+
+/* episode tree: one long form on top, the two bonus reels hang from it */
+.rp .cp-tree {
+  display: grid;
+  justify-items: center;
+}
+.rp .cp-tree b {
+  font-family: var(--display);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--t1);
+}
+.rp .cp-tree span {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--soft);
+}
+.rp .cp-tree-root {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  width: min(100%, 420px);
+  padding: 22px 24px;
+  border-radius: 18px;
+  background: var(--t1);
+  text-align: center;
+}
+.rp .cp-tree-root b {
+  font-size: 24px;
+  color: #fff;
+}
+.rp .cp-tree-root span {
+  color: rgba(255, 255, 255, 0.75);
+}
+/* stem down from the long form */
+.rp .cp-tree-root::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 2px;
+  height: 24px;
+  background: var(--t3);
+}
+.rp .cp-tree-kids {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+  margin-top: 48px;
+}
+/* crossbar joining the two branches */
+.rp .cp-tree-kids::before {
+  content: "";
+  position: absolute;
+  top: -24px;
+  left: 25%;
+  right: 25%;
+  height: 2px;
+  background: var(--t3);
+}
+.rp .cp-tree-kids > div {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  padding: 20px 22px;
+  border-radius: 18px;
+  background: var(--panel);
+  border: 1px solid var(--t4);
+}
+/* drop from the crossbar into each reels */
+.rp .cp-tree-kids > div::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: 2px;
+  height: 24px;
+  background: var(--t3);
+}
+.rp .cp-tree-kids small {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--t2);
+}
+
+/* package breakdown: qty, item, value at unit price */
+.rp .sp-pkg ul.cp-rincian li {
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: center;
+}
+.rp .cp-rincian em {
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  color: var(--t1);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.rp .sp-pkg ul.cp-rincian li.cp-rincian-h {
+  display: block;
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-2);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--t2);
+}
+.rp .cp-rincian li.is-bonus i {
+  background: var(--t2);
+  color: #fff;
+}
+@media (max-width: 560px) {
+  .rp .cp-tree-kids {
+    grid-template-columns: 1fr;
+    margin-top: 24px;
+  }
+  .rp .cp-tree-kids::before {
+    display: none;
+  }
+  .rp .cp-tree-kids > div:not(:first-child)::before {
+    display: none;
+  }
+}
