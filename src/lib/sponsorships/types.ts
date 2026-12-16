@@ -82,10 +82,12 @@ export type ContentPlan = {
   // Live calculator under the add-ons: package + add-ons + content proposed during the pitch.
   calculator?: {
     addons: { id: string; name: string; unitPrice: number; unit: string }[];
-    rewards: { name: string; minBudget: number; step: number };
+    rewards: { name: string; minBudget: number; step: number; ratePer1k?: number };
   };
   rewards?: {
     lead: string;
+    // budget tiers shown as estimated views at one rate per 1.000 views
+    scale?: { title: string; rate: number; budgets: number[]; note: string };
     steps: { name: string; detail: string }[];
     screens: { src: string; label: string; detail: string }[];
     screensNote: string;
