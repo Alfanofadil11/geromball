@@ -71,7 +71,7 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
         </ul>
       </Sec>
 
-      <Sec id="bukti" title="Program yang Diajukan Geromball untuk Campaign 2027" lead="Rata-rata Pojok Debat Review dan Menjadi Manajer dihitung dari episode Djarum Super selama Fase 2. Piramida Sepakbola belum masuk Fase 2, jadi rata-ratanya dihitung dari dua episode yang sudah tayang di YouTube Geromball.">
+      <Sec id="bukti" title="Program yang Diajukan Geromball untuk Campaign 2027">
         <div className="cp-proof">
           {p.formats.map((f) => (
             <div key={f.name} className="cp-proof-row">
@@ -245,7 +245,7 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
         <ScheduleCalendar s={p.schedule} packages={p.packages} />
       </Sec>
 
-      <Sec id="addon" title="Add-On" lead={`Add-on bisa ditambahkan ke kedua paket dengan biaya terpisah. Live Reaction dan long form creative yang diambil bersama paket mendapat diskon yang sama dengan paketnya, yaitu ${p.packages.map((k) => `${discountPct(k)} untuk ${k.name}`).join(" dan ")}. Geromball Rewards tidak didiskon karena seluruh budget-nya dibayarkan ke clipper.`}>
+      <Sec id="addon" title="Add-On" lead="Add-on yang diambil bersama paket ikut mendapat diskon paket, kecuali Geromball Rewards.">
         <div className="cp-addons">
           {p.addons.map((a) => (
             <article key={a.name}>

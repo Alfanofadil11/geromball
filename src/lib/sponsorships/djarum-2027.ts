@@ -27,7 +27,6 @@ export const djarum2027: ContentPlan = {
   title: "Proposal Geromball x Djarum Super 2027",
   recap: {
     title: "Hasil Fase 2",
-    lead: "Kerja sama Fase 2 berjalan dari 21 September sampai 11 Desember 2026.",
     stats: [
       { value: "14,79 jt", label: "total views semua konten", note: "Long form YouTube, short form, dan clip dari clipper di TikTok" },
       { value: "1,51 jt", label: "views long form", note: "14 episode, rata-rata 108 rb" },
@@ -68,7 +67,7 @@ export const djarum2027: ContentPlan = {
   // Piramida's ratio (Rp45 jt for a 139.876 average) rounded to Rp5 jt; guarantee = average rounded down to 5 rb.
   // User picked these three series on 15 Dec 2026. Sikat Balik is reserved for Rexona and left out.
   creatives: {
-    lead: "Selain Menjadi Manajer dan Piramida Sepakbola, Geromball punya seri long form creative lain di luar Pojok Debat. Harga dan jaminan views di bawah dihitung dari rata-rata views setiap seri sepanjang 2026.",
+    lead: "Selain Menjadi Manajer dan Piramida Sepakbola, Geromball punya seri long form creative lain di luar Pojok Debat.",
     note: "Rata-rata dihitung dari episode yang tayang di YouTube Geromball dari Januari sampai 15 Desember 2026. Jaminan views adalah rata-rata itu yang dibulatkan ke bawah.",
     items: [
       {
@@ -152,6 +151,11 @@ export const djarum2027: ContentPlan = {
   ],
   addons: [
     {
+      name: "Pojok Debat Review",
+      price: "Rp35 jt per episode",
+      detail: "Episode Pojok Debat Review tambahan di luar jumlah episode paket, dengan jaminan 50 rb views per episode.",
+    },
+    {
       name: "Live Reaction",
       price: "Rp50 jt per pertandingan",
       detail: "Talent Geromball menonton dan bereaksi secara live di YouTube Geromball saat pertandingan besar pilihan Djarum Super.",
@@ -164,6 +168,7 @@ export const djarum2027: ContentPlan = {
   ],
   calculator: {
     addons: [
+      { id: "pd", name: "Pojok Debat Review", unitPrice: PD, unit: "episode" },
       { id: "lr", name: "Live Reaction", unitPrice: 50_000_000, unit: "pertandingan" },
     ],
     rewards: { name: "Geromball Rewards", minBudget: 5_000_000, step: 5_000_000 },
@@ -173,7 +178,7 @@ export const djarum2027: ContentPlan = {
   // after lock_days (default 14), paid per 1K views from the budget. The rates, minimum and cap are the
   // portal's trial-campaign values (DB, 15 Dec 2026: "Budget dan tarif masih angka contoh"); no clips submitted yet.
   rewards: {
-    lead: "Geromball Rewards adalah portal clipper Geromball di geromball.com/clip. Clipper dibayar per 1.000 views dari klip yang mereka unggah, dan seluruh bayarannya diambil dari budget campaign Djarum Super.",
+    lead: "Geromball Rewards adalah portal clipper Geromball di geromball.com/clip. Clipper dibayar per 1.000 views dari klip yang mereka unggah.",
     steps: [
       { name: "Geromball Membuat Campaign", detail: "Satu campaign dibuat dari satu video YouTube Djarum Super, lengkap dengan brief, aturan klip, budget, dan tarif per 1.000 views." },
       { name: "Clipper Mendaftar", detail: "Clipper mendaftar di portal dan memverifikasi akun TikTok atau Instagram-nya dengan menaruh kode dari Geromball di bio." },

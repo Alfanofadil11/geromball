@@ -44,7 +44,7 @@ export type ContentPlan = {
   palette?: [string, string, string, string, string]; // --t1 darkest … --t5 lightest
   clientLogo?: string;
   title: string;
-  recap: { title: string; lead: string; stats: { value: string; label: string; note: string }[] };
+  recap: { title: string; lead?: string; stats: { value: string; label: string; note: string }[] };
   // avg: average YouTube views per episode; avgFrom names the episodes it covers. Shown as two lines, no comma sentence.
   formats: { name: string; price: number; guarantee: number; avg: number; avgFrom: string; slot: string; detail: string }[];
   // Other long-form creative series, priced from their 2026 average views; guarantee = average rounded down to 5 rb.
