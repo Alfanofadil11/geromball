@@ -255,7 +255,9 @@ export const djarum2027: ContentPlan = {
   ],
   tbc: ["tanggal tayang Agustus sampai Desember 2027", "klub untuk Menjadi Manajer dan Piramida Sepakbola", "brief reels creative", "pilihan pertandingan untuk add-on", "desain jersey"],
   terms: [
-    "Jaminan views dihitung 30 hari setelah setiap episode tayang.",
+    // Flagship evergreen content counts until the campaign ends (user, 17 Dec 2026).
+    "Jaminan views Pojok Debat dihitung 30 hari setelah episode tayang.",
+    "Menjadi Manajer, Piramida Sepakbola, dan Guess The Footballer adalah konten flagship yang tetap ditonton lama setelah tayang, jadi views-nya dihitung sampai campaign selesai.",
     "Kalau sebuah episode belum mencapai jaminan views-nya, Geromball memberikan konten kompensasi untuk menutup kekurangan views tersebut.",
     "Semua harga adalah harga nett yang diterima Geromball.",
   ],
