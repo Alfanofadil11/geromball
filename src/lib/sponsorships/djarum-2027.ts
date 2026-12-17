@@ -21,6 +21,18 @@ const normalOf = (q: { review: number; mm: number; piramida: number; gtf?: numbe
   jerseys * JERSEY +
   q.review * PD + q.mm * MM + q.piramida * PIRAMIDA + (q.gtf ?? 0) * GTF + bonusReview * PD + (q.review + q.mm + q.piramida + (q.gtf ?? 0)) * (REELS + HIGHLIGHT);
 
+type Qty = { review: number; mm: number; piramida: number; gtf: number };
+const pkg = (name: string, period: string, qty: Qty, bonusReview: number, jerseys: number, unit: Qty) => ({
+  name,
+  period,
+  qty,
+  bonusReview,
+  jerseys,
+  unit,
+  normal: normalOf(qty, bonusReview, jerseys),
+  price: qty.review * unit.review + qty.mm * unit.mm + qty.piramida * unit.piramida + qty.gtf * unit.gtf + jerseys * JERSEY,
+});
+
 export const djarum2027: ContentPlan = {
   kind: "content",
   slug: "djarum-super-2027",
@@ -136,43 +148,12 @@ export const djarum2027: ContentPlan = {
       { from: "2027-11-09", to: "2027-11-16", label: "Jeda internasional" },
     ],
   },
+  // Per-unit package prices (user, 17 Dec 2026). Djarum judges Fase 2 (Rp400 jt, 1,51 jt long form views) at
+  // Rp200–300 per view and compares per unit, so packages are built bottom-up. 1 Tahun: Pojok Debat Rp28 jt,
+  // Menjadi Manajer and Piramida Rp30 jt, GTF Rp60 jt. Setengah Musim one step higher. Only the GTF packages are offered.
   packages: [
-    {
-      name: "Setengah Musim",
-      period: "Januari–Mei 2027",
-      qty: { review: 20, mm: 5, piramida: 5 },
-      bonusReview: 1,
-      jerseys: 100,
-      normal: normalOf({ review: 20, mm: 5, piramida: 5 }, 1, 100),
-      price: 1_150_000_000 + 100 * JERSEY,
-    },
-    {
-      name: "1 Tahun",
-      period: "Januari–Desember 2027",
-      qty: { review: 36, mm: 12, piramida: 12 },
-      bonusReview: 2,
-      jerseys: 200,
-      normal: normalOf({ review: 36, mm: 12, piramida: 12 }, 2, 200),
-      price: 2_100_000_000 + 200 * JERSEY,
-    },
-    {
-      name: "Setengah Musim + GTF",
-      period: "Januari–Mei 2027",
-      qty: { review: 20, mm: 5, piramida: 5, gtf: 3 },
-      bonusReview: 1,
-      jerseys: 100,
-      normal: normalOf({ review: 20, mm: 5, piramida: 5, gtf: 3 }, 1, 100),
-      price: 1_150_000_000 + 3 * GTF_FLOOR + 100 * JERSEY,
-    },
-    {
-      name: "1 Tahun + GTF",
-      period: "Januari–Desember 2027",
-      qty: { review: 36, mm: 12, piramida: 12, gtf: 6 },
-      bonusReview: 2,
-      jerseys: 200,
-      normal: normalOf({ review: 36, mm: 12, piramida: 12, gtf: 6 }, 2, 200),
-      price: 2_100_000_000 + 6 * GTF_FLOOR + 200 * JERSEY,
-    },
+    pkg("Setengah Musim + GTF", "Januari–Mei 2027", { review: 20, mm: 5, piramida: 5, gtf: 3 }, 1, 100, { review: 30_000_000, mm: 33_000_000, piramida: 33_000_000, gtf: 65_000_000 }),
+    pkg("1 Tahun + GTF", "Januari–Desember 2027", { review: 36, mm: 12, piramida: 12, gtf: 6 }, 2, 200, { review: 28_000_000, mm: 30_000_000, piramida: 30_000_000, gtf: 60_000_000 }),
   ],
   gtfFormat: { name: "Guess The Footballer", price: GTF, guarantee: 200_000 },
   addons: [
@@ -200,8 +181,8 @@ export const djarum2027: ContentPlan = {
   calculator: {
     addons: [
       // GTF (user, 17 Dec 2026): open at Rp75 jt, discount never below Rp60 jt, 200 rb views guaranteed per video
-      { id: "gtf", name: "Guess The Footballer", unitPrice: GTF, minUnit: GTF_FLOOR, unit: "episode" },
-      { id: "pd", name: "Pojok Debat", unitPrice: PD, unit: "episode" },
+      { id: "gtf", name: "Guess The Footballer", unitPrice: GTF, minUnit: GTF_FLOOR, packageUnit: "gtf", unit: "episode" },
+      { id: "pd", name: "Pojok Debat", unitPrice: PD, packageUnit: "review", unit: "episode" },
       { id: "lr", name: "Live Reaction", unitPrice: 50_000_000, unit: "pertandingan" },
     ],
     rewards: { name: "Geromball Rewards", minBudget: 5_000_000, step: 5_000_000, ratePer1k: 4_000 },

@@ -2054,3 +2054,13 @@
     grid-template-columns: 1fr;
   }
 }
+/* package price per unit under each program line */
+.rp .cp-rincian .cp-unit-price {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--mute);
+}
+.rp .cp-rincian .cp-unit-price s {
+  margin-right: 2px;
+}
