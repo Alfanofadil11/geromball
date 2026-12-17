@@ -79,6 +79,12 @@ export const djarum2027: ContentPlan = {
       { name: "100 Pcs per Desain", detail: "Setiap desain hanya diproduksi 100 pcs. Kalau stok habis, restock dilakukan dengan desain yang berbeda, jadi setiap desain tetap terbatas." },
       { name: "Bagi Hasil Penjualan", detail: "Hasil penjualan jersey dibagi antara Djarum Super dan Geromball. Persentase bagi hasil, harga jual, serta pengaturan produksi dan penjualan kami sepakati bersama Djarum Super." },
     ],
+    // Example from the user (17 Dec 2026): Super Soccer's earlier collab jersey with Vindes, sold through Superstore.
+    reference: {
+      src: "/sponsorship/djarum-super-2027/jersey-supersoccer-vindes.webp",
+      label: "Contoh: Jersey Super Soccer x Vindes",
+      detail: "Super Soccer pernah merilis jersey kolaborasi dengan Vindes sebagai merchandise eksklusif di Superstore. Kolaborasi dengan Geromball memakai pola yang sama, dengan desain dari Geromball.",
+    },
   },
   special: {
     title: "Program Spesial: Guess The Footballer",

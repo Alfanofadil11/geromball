@@ -2020,3 +2020,37 @@
     grid-template-columns: 1fr;
   }
 }
+/* jersey: points beside the reference jersey */
+.rp .cp-jersey-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.rp .cp-jersey-wrap .cp-jersey {
+  grid-template-columns: 1fr;
+}
+.rp .cp-jersey-ref {
+  margin: 0;
+}
+.rp .cp-jersey-ref img {
+  display: block;
+  width: 100%;
+  border-radius: 18px;
+}
+.rp .cp-jersey-ref figcaption {
+  display: grid;
+  gap: 4px;
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--soft);
+}
+.rp .cp-jersey-ref figcaption b {
+  color: var(--text);
+}
+@media (max-width: 760px) {
+  .rp .cp-jersey-wrap {
+    grid-template-columns: 1fr;
+  }
+}

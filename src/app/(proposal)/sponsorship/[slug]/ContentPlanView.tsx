@@ -226,15 +226,27 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
 
       {p.jersey && (
         <Sec id="jersey" title={p.jersey.title} lead={p.jersey.lead}>
-          <ol className="cp-steps cp-jersey">
-            {p.jersey.points.map((x, i) => (
-              <li key={x.name}>
-                <i>{i + 1}</i>
-                <b>{x.name}</b>
-                <span>{x.detail}</span>
-              </li>
-            ))}
-          </ol>
+          <div className={p.jersey.reference ? "cp-jersey-wrap" : undefined}>
+            <ol className="cp-steps cp-jersey">
+              {p.jersey.points.map((x, i) => (
+                <li key={x.name}>
+                  <i>{i + 1}</i>
+                  <b>{x.name}</b>
+                  <span>{x.detail}</span>
+                </li>
+              ))}
+            </ol>
+            {p.jersey.reference && (
+              <figure className="cp-jersey-ref">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={p.jersey.reference.src} alt={p.jersey.reference.label} loading="lazy" />
+                <figcaption>
+                  <b>{p.jersey.reference.label}</b>
+                  <span>{p.jersey.reference.detail}</span>
+                </figcaption>
+              </figure>
+            )}
+          </div>
         </Sec>
       )}
 
