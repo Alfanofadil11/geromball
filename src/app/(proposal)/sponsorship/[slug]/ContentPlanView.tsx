@@ -17,6 +17,7 @@ const SECTIONS = [
   { id: "bukti", label: "Program yang Diajukan" },
   { id: "spesial", label: "Guess The Footballer" },
   { id: "rewards", label: "Geromball Rewards" },
+  { id: "jersey", label: "Jersey Super Soccer" },
   { id: "program", label: "Harga Program" },
   { id: "paket", label: "Pilihan Paket" },
   { id: "addon", label: "Add-On" },
@@ -223,6 +224,20 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
         </section>
       )}
 
+      {p.jersey && (
+        <Sec id="jersey" title={p.jersey.title} lead={p.jersey.lead}>
+          <ol className="cp-steps cp-jersey">
+            {p.jersey.points.map((x, i) => (
+              <li key={x.name}>
+                <i>{i + 1}</i>
+                <b>{x.name}</b>
+                <span>{x.detail}</span>
+              </li>
+            ))}
+          </ol>
+        </Sec>
+      )}
+
       <Sec id="program" title="Harga Program" lead="Harga di bawah berlaku per episode long form. Reels creative dan reels highlight dari setiap long form menjadi bonus kalau Djarum Super mengambil paket.">
         <div className="cp-formats">
           {p.formats.map((f) => (
@@ -282,6 +297,15 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
                     <em>{rp(Number(v))}</em>
                   </li>
                 ))}
+                {p.jersey && (
+                  <li>
+                    <i>✓</i>
+                    <span>
+                      <a href="#jersey">{p.jersey.packageLine}</a>
+                    </span>
+                    <em>Bagi hasil</em>
+                  </li>
+                )}
                 <li className="cp-rincian-h">Bonus karena mengambil paket</li>
                 {[
                   [`+${k.bonusReview}`, review.name, k.bonusReview * review.price],
@@ -317,7 +341,7 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
             </article>
           ))}
         </div>
-        <p className="sp-note">Nilai normal adalah jumlah harga satuan semua isi paket, termasuk bonus. Clipping organik komunitas tidak dihitung karena tidak dijual satuan.</p>
+        <p className="sp-note">Nilai normal adalah jumlah harga satuan semua isi paket, termasuk bonus. Kolaborasi jersey dan clipping organik komunitas tidak dihitung karena tidak dijual satuan.</p>
         {p.terms && (
           <ul className="cp-terms">
             {p.terms.map((t) => (

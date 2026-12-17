@@ -68,6 +68,18 @@ export const djarum2027: ContentPlan = {
   // Pak Ole judged them filler, not an upsell. Guess The Footballer replaces them as the special IP (Dolly, 17 Dec 2026):
   // 2–3 episodes, priced at 2x the standard rate (Pojok Debat Rp35 jt), one Indonesian ex-pro among the contestants,
   // a guest star on the panel when possible. Format reference: Beta Squad, "GUESS THE FOOTBALLER Ft Trent Alexander-Arnold".
+  // Jersey collaboration (user, 17 Dec 2026): in every package as a program, Geromball designs only,
+  // limited 100 pcs per design, restock with a new design; revenue share and price agreed later.
+  jersey: {
+    title: "Kolaborasi Jersey Super Soccer x Geromball",
+    packageLine: "Kolaborasi Jersey Super Soccer x Geromball",
+    lead: "Setiap paket berisi program kolaborasi jersey Super Soccer x Geromball. Geromball mendesain jersey-nya, lalu jersey dijual dalam jumlah terbatas dan hasil penjualannya dibagi antara Djarum Super dan Geromball.",
+    points: [
+      { name: "Desain dari Geromball", detail: "Tim Geromball membuat desain jersey dengan identitas Super Soccer dan Geromball. Djarum Super menyetujui desain final sebelum jersey diproduksi." },
+      { name: "100 Pcs per Desain", detail: "Setiap desain hanya diproduksi 100 pcs. Kalau stok habis, restock dilakukan dengan desain yang berbeda, jadi setiap desain tetap terbatas." },
+      { name: "Bagi Hasil Penjualan", detail: "Hasil penjualan jersey dibagi antara Djarum Super dan Geromball. Persentase bagi hasil, harga jual, serta pengaturan produksi dan penjualan kami sepakati bersama Djarum Super." },
+    ],
+  },
   special: {
     title: "Program Spesial: Guess The Footballer",
     lead: "Program spesial untuk Djarum Super sebanyak 2 sampai 3 episode, dengan produksi yang lebih besar dari program reguler.",
@@ -225,7 +237,7 @@ export const djarum2027: ContentPlan = {
     { title: "Madrid Kalah, Mourinho Makin Marah! Lanjut Debat Soal EPL", format: "Pojok Debat Review", url: "https://www.youtube.com/watch?v=dRuQ_sOIT-E", views: 108_637, date: "22 Sep 2026", cover: "https://i.ytimg.com/vi/dRuQ_sOIT-E/mqdefault.jpg" },
     { title: "Bahas Panasnya EL-CLASICO! Carrick Jadi Dipecat MU?", format: "Pojok Debat Review", url: "https://www.youtube.com/watch?v=-P5nvkcZXWM", views: 119_150, date: "26 Okt 2026", cover: "https://i.ytimg.com/vi/-P5nvkcZXWM/mqdefault.jpg" },
   ],
-  tbc: ["tanggal tayang Agustus sampai Desember 2027", "klub untuk Menjadi Manajer dan Piramida Sepakbola", "brief reels creative", "pilihan pertandingan untuk add-on"],
+  tbc: ["tanggal tayang Agustus sampai Desember 2027", "klub untuk Menjadi Manajer dan Piramida Sepakbola", "brief reels creative", "pilihan pertandingan untuk add-on", "persentase bagi hasil dan harga jual jersey"],
   terms: [
     "Jaminan views dihitung 30 hari setelah setiap episode tayang.",
     "Kalau sebuah episode belum mencapai jaminan views-nya, Geromball memberikan konten kompensasi untuk menutup kekurangan views tersebut.",
