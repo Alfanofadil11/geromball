@@ -11,8 +11,15 @@ const MM = 50_000_000;
 const PIRAMIDA = 45_000_000;
 const REELS = 10_000_000;
 const HIGHLIGHT = 5_000_000;
-const normalOf = (q: { review: number; mm: number; piramida: number }, bonusReview: number) =>
-  q.review * PD + q.mm * MM + q.piramida * PIRAMIDA + bonusReview * PD + (q.review + q.mm + q.piramida) * (REELS + HIGHLIGHT);
+// Guess The Footballer (user, 17 Dec 2026): list Rp75 jt, never below Rp60 jt, 200 rb views guaranteed per video.
+// Packages 3 and 4 add GTF at the Rp60 jt floor: Setengah Musim + 3 GTF, 1 Tahun + 6 GTF.
+const GTF = 75_000_000;
+const JERSEY = 120_000;
+const GTF_FLOOR = 60_000_000;
+// Jerseys are bought outright at cost price: counted in both the normal value and the price, never discounted.
+const normalOf = (q: { review: number; mm: number; piramida: number; gtf?: number }, bonusReview: number, jerseys = 0) =>
+  jerseys * JERSEY +
+  q.review * PD + q.mm * MM + q.piramida * PIRAMIDA + (q.gtf ?? 0) * GTF + bonusReview * PD + (q.review + q.mm + q.piramida + (q.gtf ?? 0)) * (REELS + HIGHLIGHT);
 
 export const djarum2027: ContentPlan = {
   kind: "content",
@@ -39,7 +46,7 @@ export const djarum2027: ContentPlan = {
       name: "Pojok Debat Review",
       label: "Pojok Debat",
       price: PD,
-      guarantee: 50_000,
+      guarantee: 75_000, // raised from 50 rb (user, 17 Dec 2026)
       avg: 84_805,
       avgFrom: "Dari 11 episode Djarum Super di Fase 2",
       slot: "Tayang Senin setelah pekan pertandingan",
@@ -68,27 +75,28 @@ export const djarum2027: ContentPlan = {
   // Pak Ole judged them filler, not an upsell. Guess The Footballer replaces them as the special IP (Dolly, 17 Dec 2026):
   // 2–3 episodes, priced at 2x the standard rate (Pojok Debat Rp35 jt), one Indonesian ex-pro among the contestants,
   // a guest star on the panel when possible. Format reference: Beta Squad, "GUESS THE FOOTBALLER Ft Trent Alexander-Arnold".
-  // Jersey collaboration (user, 17 Dec 2026): in every package as a program, Geromball designs only,
-  // limited 100 pcs per design, restock with a new design; revenue share and price agreed later.
+  // Jersey collaboration (user, 17 Dec 2026): in every package as a program, bought outright (beli putus) at
+  // Rp120.000 per pcs, 100 pcs per design, restock with a new design. Setengah Musim 1 design, 1 Tahun 2 designs.
   jersey: {
     title: "Kolaborasi Jersey Super Soccer x Geromball",
-    packageLine: "Kolaborasi Jersey Super Soccer x Geromball",
-    lead: "Setiap paket berisi program kolaborasi jersey Super Soccer x Geromball. Geromball mendesain jersey-nya, lalu jersey dijual dalam jumlah terbatas dan hasil penjualannya dibagi antara Djarum Super dan Geromball.",
+    packageLine: "Jersey Super Soccer x Geromball",
+    pricePerPcs: JERSEY,
+    lead: "Setiap paket berisi jersey kolaborasi Super Soccer x Geromball yang dibeli putus oleh Djarum Super seharga Rp120.000 per pcs. Paket Setengah Musim berisi 1 desain (100 pcs), paket 1 Tahun berisi 2 desain (200 pcs).",
     points: [
       { name: "Desain dari Geromball", detail: "Tim Geromball membuat desain jersey dengan identitas Super Soccer dan Geromball. Djarum Super menyetujui desain final sebelum jersey diproduksi." },
       { name: "100 Pcs per Desain", detail: "Setiap desain hanya diproduksi 100 pcs. Kalau stok habis, restock dilakukan dengan desain yang berbeda, jadi setiap desain tetap terbatas." },
-      { name: "Bagi Hasil Penjualan", detail: "Hasil penjualan jersey dibagi antara Djarum Super dan Geromball. Persentase bagi hasil, harga jual, serta pengaturan produksi dan penjualan kami sepakati bersama Djarum Super." },
+      { name: "Beli Putus", detail: "Djarum Super membeli jersey dari Geromball seharga Rp120.000 per pcs. Setelah itu seluruh jersey milik Djarum Super dan bisa dijual atau dibagikan sesuai kebutuhan campaign." },
     ],
     // Example from the user (17 Dec 2026): Super Soccer's earlier collab jersey with Vindes, sold through Superstore.
     reference: {
       src: "/sponsorship/djarum-super-2027/jersey-supersoccer-vindes.webp",
       label: "Contoh: Jersey Super Soccer x Vindes",
-      detail: "Super Soccer pernah merilis jersey kolaborasi dengan Vindes sebagai merchandise eksklusif di Superstore. Kolaborasi dengan Geromball memakai pola yang sama, dengan desain dari Geromball.",
+      detail: "Super Soccer pernah merilis jersey kolaborasi dengan Vindes sebagai merchandise eksklusif di Superstore. Jersey Super Soccer x Geromball dibuat dengan pola yang sama, dengan desain dari Geromball.",
     },
   },
   special: {
     title: "Program Spesial: Guess The Footballer",
-    lead: "Program spesial untuk Djarum Super sebanyak 2 sampai 3 episode, dengan produksi yang lebih besar dari program reguler.",
+    lead: "Program spesial untuk Djarum Super dengan produksi yang lebih besar dari program reguler dan jaminan 200 rb views per episode. Paket Setengah Musim + GTF berisi 3 episode, paket 1 Tahun + GTF berisi 6 episode.",
     points: [
       { name: "Enam Kontestan", detail: "Satu kontestan adalah mantan pemain sepak bola profesional Indonesia. Lima lainnya pemain mini soccer dan futsal yang berpura-pura menjadi pemain profesional." },
       { name: "Panel Penebak", detail: "Talent Geromball menebak siapa pemain profesionalnya lewat pertanyaan dan tantangan teknik bola." },
@@ -134,29 +142,50 @@ export const djarum2027: ContentPlan = {
       period: "Januari–Mei 2027",
       qty: { review: 20, mm: 5, piramida: 5 },
       bonusReview: 1,
-      normal: normalOf({ review: 20, mm: 5, piramida: 5 }, 1),
-      price: 1_150_000_000,
+      jerseys: 100,
+      normal: normalOf({ review: 20, mm: 5, piramida: 5 }, 1, 100),
+      price: 1_150_000_000 + 100 * JERSEY,
     },
     {
       name: "1 Tahun",
       period: "Januari–Desember 2027",
       qty: { review: 36, mm: 12, piramida: 12 },
       bonusReview: 2,
-      normal: normalOf({ review: 36, mm: 12, piramida: 12 }, 2),
-      price: 2_100_000_000,
+      jerseys: 200,
+      normal: normalOf({ review: 36, mm: 12, piramida: 12 }, 2, 200),
+      price: 2_100_000_000 + 200 * JERSEY,
       recommended: true,
     },
+    {
+      name: "Setengah Musim + GTF",
+      period: "Januari–Mei 2027",
+      qty: { review: 20, mm: 5, piramida: 5, gtf: 3 },
+      bonusReview: 1,
+      jerseys: 100,
+      normal: normalOf({ review: 20, mm: 5, piramida: 5, gtf: 3 }, 1, 100),
+      price: 1_150_000_000 + 3 * GTF_FLOOR + 100 * JERSEY,
+    },
+    {
+      name: "1 Tahun + GTF",
+      period: "Januari–Desember 2027",
+      qty: { review: 36, mm: 12, piramida: 12, gtf: 6 },
+      bonusReview: 2,
+      jerseys: 200,
+      normal: normalOf({ review: 36, mm: 12, piramida: 12, gtf: 6 }, 2, 200),
+      price: 2_100_000_000 + 6 * GTF_FLOOR + 200 * JERSEY,
+    },
   ],
+  gtfFormat: { name: "Guess The Footballer", price: GTF, guarantee: 200_000 },
   addons: [
     {
       name: "Guess The Footballer",
-      price: "Rp70 jt per episode",
-      detail: "Program spesial 2 sampai 3 episode dengan mantan pemain profesional Indonesia sebagai kontestan.",
+      price: "Rp75 jt per episode",
+      detail: "Episode Guess The Footballer di luar paket, dengan mantan pemain profesional Indonesia sebagai kontestan dan jaminan 200 rb views per episode.",
     },
     {
       name: "Pojok Debat",
       price: "Rp35 jt per episode",
-      detail: "Episode Pojok Debat tambahan di luar jumlah episode paket, dengan jaminan 50 rb views per episode.",
+      detail: "Episode Pojok Debat tambahan di luar jumlah episode paket, dengan jaminan 75 rb views per episode.",
     },
     {
       name: "Live Reaction",
@@ -171,7 +200,8 @@ export const djarum2027: ContentPlan = {
   ],
   calculator: {
     addons: [
-      { id: "gtf", name: "Guess The Footballer", unitPrice: 2 * PD, unit: "episode" },
+      // GTF (user, 17 Dec 2026): open at Rp75 jt, discount never below Rp60 jt, 200 rb views guaranteed per video
+      { id: "gtf", name: "Guess The Footballer", unitPrice: GTF, minUnit: GTF_FLOOR, unit: "episode" },
       { id: "pd", name: "Pojok Debat", unitPrice: PD, unit: "episode" },
       { id: "lr", name: "Live Reaction", unitPrice: 50_000_000, unit: "pertandingan" },
     ],
@@ -243,7 +273,7 @@ export const djarum2027: ContentPlan = {
     { title: "Madrid Kalah, Mourinho Makin Marah! Lanjut Debat Soal EPL", format: "Pojok Debat Review", url: "https://www.youtube.com/watch?v=dRuQ_sOIT-E", views: 108_637, date: "22 Sep 2026", cover: "https://i.ytimg.com/vi/dRuQ_sOIT-E/mqdefault.jpg" },
     { title: "Bahas Panasnya EL-CLASICO! Carrick Jadi Dipecat MU?", format: "Pojok Debat Review", url: "https://www.youtube.com/watch?v=-P5nvkcZXWM", views: 119_150, date: "26 Okt 2026", cover: "https://i.ytimg.com/vi/-P5nvkcZXWM/mqdefault.jpg" },
   ],
-  tbc: ["tanggal tayang Agustus sampai Desember 2027", "klub untuk Menjadi Manajer dan Piramida Sepakbola", "brief reels creative", "pilihan pertandingan untuk add-on", "persentase bagi hasil dan harga jual jersey"],
+  tbc: ["tanggal tayang Agustus sampai Desember 2027", "klub untuk Menjadi Manajer dan Piramida Sepakbola", "brief reels creative", "pilihan pertandingan untuk add-on", "desain jersey"],
   terms: [
     "Jaminan views dihitung 30 hari setelah setiap episode tayang.",
     "Kalau sebuah episode belum mencapai jaminan views-nya, Geromball memberikan konten kompensasi untuk menutup kekurangan views tersebut.",

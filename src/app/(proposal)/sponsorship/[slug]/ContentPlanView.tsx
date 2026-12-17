@@ -10,7 +10,7 @@ import RewardsScreens from "./RewardsScreens";
 // then Geromball Rewards; prices at the bottom: formats, packages and terms, add-ons.
 
 const views = (n: number) => (n >= 1e6 ? `${(n / 1e6).toLocaleString("id-ID", { maximumFractionDigits: 2 })} jt` : `${(n / 1e3).toLocaleString("id-ID", { maximumFractionDigits: 1 })} rb`);
-const rp = (n: number) => (n >= 1e9 ? `Rp${(n / 1e9).toLocaleString("id-ID", { maximumFractionDigits: 2 })} M` : `Rp${(n / 1e6).toLocaleString("id-ID")} jt`);
+const rp = (n: number) => (n >= 1e9 ? `Rp${(n / 1e9).toLocaleString("id-ID", { maximumFractionDigits: 3 })} M` : `Rp${(n / 1e6).toLocaleString("id-ID")} jt`);
 
 const SECTIONS = [
   { id: "fase-2", label: "Hasil Fase 2" },
@@ -46,8 +46,10 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
     ...(pal ? { "--t1": pal[0], "--t2": pal[1], "--t3": pal[2], "--t4": pal[3], "--t5": pal[4], "--ok": pal[0] } : {}),
   } as CSSProperties;
   const [review, mm, piramida] = p.formats;
-  const episodes = (q: ContentPlan["packages"][number]["qty"]) => q.review + q.mm + q.piramida;
-  const target = (q: ContentPlan["packages"][number]["qty"]) => q.review * review.guarantee + q.mm * mm.guarantee + q.piramida * piramida.guarantee;
+  const gtf = p.gtfFormat;
+  const episodes = (q: ContentPlan["packages"][number]["qty"]) => q.review + q.mm + q.piramida + (q.gtf ?? 0);
+  const target = (q: ContentPlan["packages"][number]["qty"]) =>
+    q.review * review.guarantee + q.mm * mm.guarantee + q.piramida * piramida.guarantee + (q.gtf ?? 0) * (gtf?.guarantee ?? 0);
 
   return (
     <main className={`rp sp cp ${inter.variable} ${interTight.variable}`} style={vars} id="top">
@@ -302,6 +304,7 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
                   [k.qty.review, review.name, k.qty.review * review.price],
                   [k.qty.mm, mm.name, k.qty.mm * mm.price],
                   [k.qty.piramida, piramida.name, k.qty.piramida * piramida.price],
+                  ...(k.qty.gtf && gtf ? [[k.qty.gtf, gtf.name, k.qty.gtf * gtf.price]] : []),
                 ].map(([q, name, v]) => (
                   <li key={name}>
                     <i>{q}</i>
@@ -309,15 +312,15 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
                     <em>{rp(Number(v))}</em>
                   </li>
                 ))}
-                {p.jersey && (
+                {p.jersey && k.jerseys ? (
                   <li>
-                    <i>✓</i>
+                    <i>{k.jerseys}</i>
                     <span>
-                      <a href="#jersey">{p.jersey.packageLine}</a>
+                      <a href="#jersey">{p.jersey.packageLine}</a> (pcs)
                     </span>
-                    <em>Bagi hasil</em>
+                    <em>{rp(k.jerseys * p.jersey.pricePerPcs)}</em>
                   </li>
-                )}
+                ) : null}
                 <li className="cp-rincian-h">Bonus karena mengambil paket</li>
                 {[
                   [`+${k.bonusReview}`, review.name, k.bonusReview * review.price],
@@ -353,7 +356,7 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
             </article>
           ))}
         </div>
-        <p className="sp-note">Nilai normal adalah jumlah harga satuan semua isi paket, termasuk bonus. Kolaborasi jersey dan clipping organik komunitas tidak dihitung karena tidak dijual satuan.</p>
+        <p className="sp-note">Nilai normal adalah jumlah harga satuan semua isi paket, termasuk bonus. Jersey dihitung dengan harga beli putus tanpa diskon. Clipping organik komunitas tidak dihitung karena tidak dijual satuan.</p>
         {p.terms && (
           <ul className="cp-terms">
             {p.terms.map((t) => (

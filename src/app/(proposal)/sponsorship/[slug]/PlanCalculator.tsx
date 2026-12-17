@@ -42,7 +42,7 @@ export default function PlanCalculator({ p }: { p: ContentPlan }) {
 
   const chosen = pkg >= 0 ? p.packages[pkg] : null;
   const factor = chosen ? chosen.price / chosen.normal : 1;
-  const unitOf = (a: { unitPrice: number }) => discounted(a.unitPrice, factor);
+  const unitOf = (a: { unitPrice: number; minUnit?: number }) => Math.max(a.minUnit ?? 0, discounted(a.unitPrice, factor));
   const addonTotal = calc.addons.reduce((s, a) => s + (addons[a.id] ?? 0) * unitOf(a), 0);
   const addonNormal = calc.addons.reduce((s, a) => s + (addons[a.id] ?? 0) * a.unitPrice, 0);
   const rewardsTotal = campaigns * budget;
@@ -79,7 +79,7 @@ export default function PlanCalculator({ p }: { p: ContentPlan }) {
                 <small>
                   {chosen ? (
                     <>
-                      <s>{rp(a.unitPrice)}</s> {rp(unitOf(a))} per {a.unit}, diskon {pct(factor)}
+                      <s>{rp(a.unitPrice)}</s> {rp(unitOf(a))} per {a.unit}, diskon {pct(unitOf(a) / a.unitPrice)}
                     </>
                   ) : (
                     <>
@@ -200,7 +200,7 @@ export default function PlanCalculator({ p }: { p: ContentPlan }) {
         <b className="cp-calc-total">{rp(total)}</b>
         {chosen && (
           <small>
-            Paket {chosen.name} berisi {chosen.qty.review + chosen.qty.mm + chosen.qty.piramida} episode, {chosen.period}.
+            Paket {chosen.name} berisi {chosen.qty.review + chosen.qty.mm + chosen.qty.piramida + (chosen.qty.gtf ?? 0)} episode, {chosen.period}.
           </small>
         )}
       </aside>
