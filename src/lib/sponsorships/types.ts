@@ -49,7 +49,7 @@ export type ContentPlan = {
   formats: { name: string; label?: string /* name in Program yang Diajukan, when shorter */; price: number; guarantee: number; avg: number; avgFrom: string; slot: string; detail: string }[];
   // Other long-form creative series, priced from their 2026 average views; guarantee = average rounded down to 5 rb.
   // merchandise collaboration included in every package; revenue share agreed later
-  jersey?: { title: string; packageLine: string; lead: string; points: { name: string; detail: string }[]; reference?: { src: string; label: string; detail: string } };
+  jersey?: { title: string; packageLine: string; pricePerPcs: number; lead: string; points: { name: string; detail: string }[]; reference?: { src: string; label: string; detail: string } };
   special?: {
     title: string;
     lead: string;
@@ -81,16 +81,20 @@ export type ContentPlan = {
   packages: {
     name: string;
     period: string;
-    qty: { review: number; mm: number; piramida: number };
+    qty: { review: number; mm: number; piramida: number; gtf?: number };
     bonusReview: number;
+    // jerseys bought outright inside the package (pcs)
+    jerseys?: number;
     normal: number;
     price: number;
     recommended?: boolean;
   }[];
+  // special-program episodes sold inside packages 3 and 4 (list price, guarantee per video)
+  gtfFormat?: { name: string; price: number; guarantee: number };
   addons: { name: string; price: string; detail: string; proof?: string }[];
   // Live calculator under the add-ons: package + add-ons + content proposed during the pitch.
   calculator?: {
-    addons: { id: string; name: string; unitPrice: number; unit: string }[];
+    addons: { id: string; name: string; unitPrice: number; minUnit?: number; unit: string }[];
     rewards: { name: string; minBudget: number; step: number; ratePer1k?: number };
   };
   rewards?: {
