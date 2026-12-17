@@ -154,7 +154,6 @@ export const djarum2027: ContentPlan = {
       jerseys: 200,
       normal: normalOf({ review: 36, mm: 12, piramida: 12 }, 2, 200),
       price: 2_100_000_000 + 200 * JERSEY,
-      recommended: true,
     },
     {
       name: "Setengah Musim + GTF",
