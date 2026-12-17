@@ -2011,3 +2011,12 @@
     font-size: 30px;
   }
 }
+/* jersey collaboration: three points across */
+.rp .cp-jersey {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 760px) {
+  .rp .cp-jersey {
+    grid-template-columns: 1fr;
+  }
+}
