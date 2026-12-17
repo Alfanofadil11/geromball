@@ -24,7 +24,6 @@ const SECTIONS = [
   { id: "kontak", label: "Kontak" },
 ];
 
-const discountPct = (k: { price: number; normal: number }) => `${(Math.round((1 - k.price / k.normal) * 1000) / 10).toLocaleString("id-ID")}%`;
 
 function Sec({ id, title, lead, children }: { id: string; title: string; lead?: ReactNode; children: ReactNode }) {
   return (
@@ -333,14 +332,16 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
                 ) : null}
                 <li className="cp-rincian-h">Bonus karena mengambil paket</li>
                 {[
-                  [`+${k.bonusReview}`, review.name, k.bonusReview * review.price],
+                  [`+${k.bonusReview}`, review.name, k.bonusReview * (k.unit?.review ?? review.price)],
                   [episodes(k.qty), "Reels creative", episodes(k.qty) * p.reelsPrice],
                   [episodes(k.qty), "Reels highlight", episodes(k.qty) * p.highlightValue],
                 ].map(([q, name, v]) => (
                   <li key={`b-${name}`} className="is-bonus">
                     <i>{q}</i>
                     <span>{name}</span>
-                    <em>{rp(Number(v))}</em>
+                    <em className="cp-bonus-val">
+                      <s>{rp(Number(v))}</s> Bonus
+                    </em>
                   </li>
                 ))}
                 <li className="is-bonus">
@@ -348,7 +349,7 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
                   <span>
                     Clipping organik komunitas (<a href="#rewards">9,26 jt views di Fase 2</a>)
                   </span>
-                  <em>–</em>
+                  <em className="cp-bonus-val">Bonus</em>
                 </li>
               </ul>
               <p className="cp-target">
@@ -360,13 +361,13 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
                 </span>
                 <b>{rp(k.price)}</b>
                 <small>
-                  Hemat {rp(k.normal - k.price)} (diskon {discountPct(k)})
+                  Hemat {rp(k.normal - k.price)}
                 </small>
               </div>
             </article>
           ))}
         </div>
-        <p className="sp-note">Nilai normal adalah jumlah harga satuan semua isi paket, termasuk bonus. Harga per episode di setiap paket sudah termasuk diskon. Jersey dihitung dengan harga beli putus tanpa diskon. Clipping organik komunitas tidak dihitung karena tidak dijual satuan.</p>
+        <p className="sp-note">Nilai normal adalah jumlah harga satuan semua isi paket, termasuk bonus. Episode Pojok Debat bonus dinilai dengan harga Pojok Debat di paket tersebut. Harga per episode di setiap paket sudah termasuk diskon. Jersey dihitung dengan harga beli putus tanpa diskon. Clipping organik komunitas tidak dihitung karena tidak dijual satuan.</p>
         {p.terms && (
           <ul className="cp-terms">
             {p.terms.map((t) => (
@@ -376,7 +377,7 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
         )}
       </Sec>
 
-      <Sec id="addon" title="Add-On" lead="Add-on yang diambil bersama paket ikut mendapat diskon paket, kecuali Geromball Rewards.">
+      <Sec id="addon" title="Add-On" lead="Kalau diambil bersama paket, Pojok Debat dan Guess The Footballer mengikuti harga per episode di paket, sedangkan add-on lain mendapat diskon 20%. Geromball Rewards tidak didiskon.">
         <div className="cp-addons">
           {p.addons.map((a) => (
             <article key={a.name}>
