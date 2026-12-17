@@ -85,6 +85,8 @@ export type ContentPlan = {
     bonusReview: number;
     // jerseys bought outright inside the package (pcs)
     jerseys?: number;
+    // price per unit inside this package (after discount)
+    unit?: { review: number; mm: number; piramida: number; gtf?: number };
     normal: number;
     price: number;
     recommended?: boolean;
@@ -94,7 +96,7 @@ export type ContentPlan = {
   addons: { name: string; price: string; detail: string; proof?: string }[];
   // Live calculator under the add-ons: package + add-ons + content proposed during the pitch.
   calculator?: {
-    addons: { id: string; name: string; unitPrice: number; minUnit?: number; unit: string }[];
+    addons: { id: string; name: string; unitPrice: number; minUnit?: number; packageUnit?: "review" | "mm" | "piramida" | "gtf"; unit: string }[];
     rewards: { name: string; minBudget: number; step: number; ratePer1k?: number };
   };
   rewards?: {

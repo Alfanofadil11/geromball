@@ -42,7 +42,9 @@ export default function PlanCalculator({ p }: { p: ContentPlan }) {
 
   const chosen = pkg >= 0 ? p.packages[pkg] : null;
   const factor = chosen ? chosen.price / chosen.normal : 1;
-  const unitOf = (a: { unitPrice: number; minUnit?: number }) => Math.max(a.minUnit ?? 0, discounted(a.unitPrice, factor));
+  // an add-on the package already contains costs the package's own unit price; others get the package discount
+  const unitOf = (a: { unitPrice: number; minUnit?: number; packageUnit?: "review" | "mm" | "piramida" | "gtf" }) =>
+    (a.packageUnit && chosen?.unit?.[a.packageUnit]) || Math.max(a.minUnit ?? 0, discounted(a.unitPrice, factor));
   const addonTotal = calc.addons.reduce((s, a) => s + (addons[a.id] ?? 0) * unitOf(a), 0);
   const addonNormal = calc.addons.reduce((s, a) => s + (addons[a.id] ?? 0) * a.unitPrice, 0);
   const rewardsTotal = campaigns * budget;

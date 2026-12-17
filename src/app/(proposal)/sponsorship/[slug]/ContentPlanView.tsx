@@ -300,16 +300,25 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
                 {k.period} · {episodes(k.qty)} episode
               </p>
               <ul className="cp-rincian">
-                {[
-                  [k.qty.review, review.name, k.qty.review * review.price],
-                  [k.qty.mm, mm.name, k.qty.mm * mm.price],
-                  [k.qty.piramida, piramida.name, k.qty.piramida * piramida.price],
-                  ...(k.qty.gtf && gtf ? [[k.qty.gtf, gtf.name, k.qty.gtf * gtf.price]] : []),
-                ].map(([q, name, v]) => (
+                {(
+                  [
+                    [k.qty.review, review.name, review.price, k.unit?.review],
+                    [k.qty.mm, mm.name, mm.price, k.unit?.mm],
+                    [k.qty.piramida, piramida.name, piramida.price, k.unit?.piramida],
+                    ...(k.qty.gtf && gtf ? [[k.qty.gtf, gtf.name, gtf.price, k.unit?.gtf]] : []),
+                  ] as [number, string, number, number | undefined][]
+                ).map(([q, name, normal, unit]) => (
                   <li key={name}>
                     <i>{q}</i>
-                    <span>{name}</span>
-                    <em>{rp(Number(v))}</em>
+                    <span>
+                      {name}
+                      {unit !== undefined && (
+                        <small className="cp-unit-price">
+                          <s>{rp(normal)}</s> {rp(unit)} per episode
+                        </small>
+                      )}
+                    </span>
+                    <em>{rp(q * (unit ?? normal))}</em>
                   </li>
                 ))}
                 {p.jersey && k.jerseys ? (
@@ -317,6 +326,7 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
                     <i>{k.jerseys}</i>
                     <span>
                       <a href="#jersey">{p.jersey.packageLine}</a> (pcs)
+                      <small className="cp-unit-price">Rp{p.jersey.pricePerPcs.toLocaleString("id-ID")} per pcs</small>
                     </span>
                     <em>{rp(k.jerseys * p.jersey.pricePerPcs)}</em>
                   </li>
@@ -356,7 +366,7 @@ export default function ContentPlanView({ p }: { p: ContentPlan }) {
             </article>
           ))}
         </div>
-        <p className="sp-note">Nilai normal adalah jumlah harga satuan semua isi paket, termasuk bonus. Jersey dihitung dengan harga beli putus tanpa diskon. Clipping organik komunitas tidak dihitung karena tidak dijual satuan.</p>
+        <p className="sp-note">Nilai normal adalah jumlah harga satuan semua isi paket, termasuk bonus. Harga per episode di setiap paket sudah termasuk diskon. Jersey dihitung dengan harga beli putus tanpa diskon. Clipping organik komunitas tidak dihitung karena tidak dijual satuan.</p>
         {p.terms && (
           <ul className="cp-terms">
             {p.terms.map((t) => (
