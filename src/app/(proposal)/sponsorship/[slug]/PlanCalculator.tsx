@@ -41,7 +41,9 @@ export default function PlanCalculator({ p }: { p: ContentPlan }) {
   const [nextKey, setNextKey] = useState(1);
 
   const chosen = pkg >= 0 ? p.packages[pkg] : null;
-  const factor = chosen ? chosen.price / chosen.normal : 1;
+  // Add-ons with a package: Pojok Debat and GTF cost the package's own unit price; anything else gets a flat 20%,
+  // so no add-on ends up cheaper than a package episode (audit 17 Dec 2026: Live Reaction fell below Pojok Debat).
+  const factor = chosen ? 0.8 : 1;
   // an add-on the package already contains costs the package's own unit price; others get the package discount
   const unitOf = (a: { unitPrice: number; minUnit?: number; packageUnit?: "review" | "mm" | "piramida" | "gtf" }) =>
     (a.packageUnit && chosen?.unit?.[a.packageUnit]) || Math.max(a.minUnit ?? 0, discounted(a.unitPrice, factor));
@@ -182,7 +184,7 @@ export default function PlanCalculator({ p }: { p: ContentPlan }) {
             <dd>{rp(chosen?.price ?? 0)}</dd>
           </div>
           <div>
-            <dt>{chosen && addonTotal > 0 ? `Add-on (diskon ${pct(factor)})` : "Add-on"}</dt>
+            <dt>Add-on</dt>
             <dd>
               {chosen && addonTotal > 0 && <s>{rp(addonNormal)}</s>} {rp(addonTotal)}
             </dd>

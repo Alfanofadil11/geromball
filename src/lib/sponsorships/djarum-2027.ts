@@ -29,7 +29,8 @@ const pkg = (name: string, period: string, qty: Qty, bonusReview: number, jersey
   bonusReview,
   jerseys,
   unit,
-  normal: normalOf(qty, bonusReview, jerseys),
+  // bonus Pojok Debat valued at this package's own PD price, not the Rp35 jt list price
+  normal: normalOf(qty, 0, jerseys) + bonusReview * unit.review,
   price: qty.review * unit.review + qty.mm * unit.mm + qty.piramida * unit.piramida + qty.gtf * unit.gtf + jerseys * JERSEY,
 });
 
@@ -236,7 +237,7 @@ export const djarum2027: ContentPlan = {
       campaignBudget: 5_000_000,
       maxPerClip: 250_000,
       budgets: [25_000_000, 50_000_000, 125_000_000, 250_000_000],
-      highlight: "Dengan Rp250 jt, sekitar 12% dari harga Paket 1 Tahun, Djarum Super bisa mendapat perkiraan 62,5 jt views.",
+      highlight: "Dengan Rp250 jt, sekitar 14% dari harga Paket 1 Tahun, Djarum Super bisa mendapat perkiraan 62,5 jt views.",
       note: "Angka views di atas adalah perkiraan dengan tarif Rp4.000 per 1.000 views dan tidak termasuk jaminan views. Satu campaign dibuat dari satu video Djarum Super. Clipping organik dari clipper internal Geromball di luar angka ini.",
     },
     example: {

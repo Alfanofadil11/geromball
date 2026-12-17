@@ -2064,3 +2064,12 @@
 .rp .cp-rincian .cp-unit-price s {
   margin-right: 2px;
 }
+/* bonus lines: normal value struck through, labelled Bonus */
+.rp .cp-rincian em.cp-bonus-val {
+  color: var(--rx);
+}
+.rp .cp-rincian em.cp-bonus-val s {
+  margin-right: 4px;
+  font-weight: 400;
+  color: var(--mute);
+}
