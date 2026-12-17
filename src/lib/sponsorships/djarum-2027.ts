@@ -33,6 +33,9 @@ const pkg = (name: string, period: string, qty: Qty, bonusReview: number, jersey
   price: qty.review * unit.review + qty.mm * unit.mm + qty.piramida * unit.piramida + qty.gtf * unit.gtf + jerseys * JERSEY,
 });
 
+const HALF: Qty = { review: 30_000_000, mm: 33_000_000, piramida: 33_000_000, gtf: 65_000_000 };
+const YEAR: Qty = { review: 28_000_000, mm: 30_000_000, piramida: 30_000_000, gtf: 60_000_000 };
+
 export const djarum2027: ContentPlan = {
   kind: "content",
   slug: "djarum-super-2027",
@@ -150,10 +153,13 @@ export const djarum2027: ContentPlan = {
   },
   // Per-unit package prices (user, 17 Dec 2026). Djarum judges Fase 2 (Rp400 jt, 1,51 jt long form views) at
   // Rp200–300 per view and compares per unit, so packages are built bottom-up. 1 Tahun: Pojok Debat Rp28 jt,
-  // Menjadi Manajer and Piramida Rp30 jt, GTF Rp60 jt. Setengah Musim one step higher. Only the GTF packages are offered.
+  // Menjadi Manajer and Piramida Rp30 jt, GTF Rp60 jt. Setengah Musim one step higher. Offered with and without GTF.
+  // Each period is offered with and without GTF at the same unit prices (user, 17 Dec 2026), laid out in pairs.
   packages: [
-    pkg("Setengah Musim + GTF", "Januari–Mei 2027", { review: 20, mm: 5, piramida: 5, gtf: 3 }, 1, 100, { review: 30_000_000, mm: 33_000_000, piramida: 33_000_000, gtf: 65_000_000 }),
-    pkg("1 Tahun + GTF", "Januari–Desember 2027", { review: 36, mm: 12, piramida: 12, gtf: 6 }, 2, 200, { review: 28_000_000, mm: 30_000_000, piramida: 30_000_000, gtf: 60_000_000 }),
+    pkg("Setengah Musim", "Januari–Mei 2027", { review: 20, mm: 5, piramida: 5, gtf: 0 }, 1, 100, HALF),
+    pkg("Setengah Musim + GTF", "Januari–Mei 2027", { review: 20, mm: 5, piramida: 5, gtf: 3 }, 1, 100, HALF),
+    pkg("1 Tahun", "Januari–Desember 2027", { review: 36, mm: 12, piramida: 12, gtf: 0 }, 2, 200, YEAR),
+    pkg("1 Tahun + GTF", "Januari–Desember 2027", { review: 36, mm: 12, piramida: 12, gtf: 6 }, 2, 200, YEAR),
   ],
   gtfFormat: { name: "Guess The Footballer", price: GTF, guarantee: 200_000 },
   addons: [
