@@ -8,6 +8,7 @@ import { PLATFORM_LABEL, type Platform } from "@/lib/clip/links";
 import { rupiah } from "@/lib/clip/earnings";
 import BudgetBar from "@/components/clip/BudgetBar";
 import VideoThumb from "@/components/clip/VideoThumb";
+import StatusDot from "@/components/clip/StatusDot";
 import SubmitButton from "@/app/(dashboard)/dashboard/(app)/SubmitButton";
 import { IconPlus } from "@/app/(dashboard)/dashboard/(app)/icons";
 import { Card, btnGhost } from "@/app/(dashboard)/dashboard/(app)/ui";
@@ -17,11 +18,11 @@ import CampaignForm from "./CampaignForm";
 export const metadata: Metadata = { title: "Admin" };
 export const dynamic = "force-dynamic";
 
-const STATUS_STYLE: Record<string, string> = {
-  active: "bg-good-soft text-good",
-  draft: "bg-subtle text-faint",
-  paused: "bg-subtle text-warn",
-  ended: "bg-subtle text-ink-soft",
+const STATUS_TONE: Record<string, "good" | "muted" | "warn"> = {
+  active: "good",
+  draft: "muted",
+  paused: "warn",
+  ended: "muted",
 };
 
 export default async function AdminHome() {
@@ -39,10 +40,10 @@ export default async function AdminHome() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-4xl md:text-5xl">Campaign <span className="hl">clipper</span></h1>
+          <h1 className="text-4xl md:text-5xl">Campaign clipper</h1>
           <p className="mt-2 max-w-3xl text-ink-soft">Setiap campaign dibuat dari satu video YouTube Geromball, baik video biasa maupun live reaction. Clipper memotong klip dari video itu.</p>
         </div>
-        {waiting > 0 && <span className="rounded-full bg-invert px-3 py-1.5 text-sm font-medium text-on-invert">{waiting} klip menunggu review</span>}
+        {waiting > 0 && <span className="mono text-sm text-accent">{waiting} klip menunggu review</span>}
       </div>
 
       {summaries.length === 0 ? (
@@ -50,13 +51,13 @@ export default async function AdminHome() {
       ) : (
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {summaries.map((s) => (
-            <Link key={s.campaign.id} href={`/clip/admin/campaign/${s.campaign.id}`} className="flex flex-col gap-4 rounded-3xl bg-surface p-5 transition-shadow hover:shadow-md">
+            <Link key={s.campaign.id} href={`/clip/admin/campaign/${s.campaign.id}`} className="clip-card flex flex-col gap-4 rounded-3xl bg-surface p-5 transition-shadow">
               <div className="flex gap-3">
                 <VideoThumb video={s.campaign.video} className="h-16 w-28" />
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2 text-xs text-faint">
                     <span>{videoKind(s.campaign.video)}</span>
-                    <span className={`rounded-full px-2 py-0.5 font-medium ${STATUS_STYLE[s.campaign.status]}`}>{STATUS_LABEL[s.campaign.status]}</span>
+                    <StatusDot tone={STATUS_TONE[s.campaign.status]}>{STATUS_LABEL[s.campaign.status]}</StatusDot>
                   </div>
                   <div className="mt-1 line-clamp-2 font-semibold leading-snug tracking-tight">{s.campaign.name}</div>
                 </div>

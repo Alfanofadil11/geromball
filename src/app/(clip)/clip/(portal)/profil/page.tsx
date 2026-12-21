@@ -15,7 +15,7 @@ export default async function ClipperProfile() {
   const accounts = await clipperAccounts(me.id);
   return (
     <div className="space-y-6">
-      <h1 className="text-4xl md:text-5xl">Profil & <span className="hl">pembayaran</span></h1>
+      <h1 className="text-4xl md:text-5xl">Profil & pembayaran</h1>
 
       <Card
         title="Akun media sosial"
