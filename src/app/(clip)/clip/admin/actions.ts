@@ -14,7 +14,7 @@ import { db } from "@/lib/dashboard/db";
 import { campaignDetail } from "@/lib/clip/data";
 import { PLATFORMS } from "@/lib/clip/links";
 
-// Admin side of Clip Rewards. Every function checks the Clip Rewards admin session first.
+// Admin side of Geromball Rewards. Every function checks the Geromball Rewards admin session first.
 
 export async function adminLogin(_: string | null, form: FormData): Promise<string | null> {
   if (!(await adminPasswordMatches(String(form.get("password") ?? "")))) return "Password salah.";

@@ -1,4 +1,4 @@
-// Set the Clip Rewards admin password from this Mac, without knowing the old one.
+// Set the Geromball Rewards admin password from this Mac, without knowing the old one.
 //   npm run clip:password
 // Asks for the new password twice (hidden), stores it hashed in clip_admin_settings (same format
 // as src/lib/clip/admin-auth.ts). Sessions are tied to the password, so every device is signed out. Needs .env.local with
@@ -82,4 +82,4 @@ const { error } = await db.from("clip_admin_settings").upsert({
   updated_at: new Date().toISOString(),
 });
 if (error) throw error;
-console.log("Password admin Clip Rewards diganti. Semua perangkat keluar; masuk lagi di geromball.com/clip/admin.");
+console.log("Password admin Geromball Rewards diganti. Semua perangkat keluar; masuk lagi di geromball.com/clip/admin.");

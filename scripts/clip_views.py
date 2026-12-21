@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
-"""Clip Rewards: tarik views klip TikTok ke Supabase, gratis lewat yt-dlp.
+"""Geromball Rewards: tarik views klip TikTok ke Supabase, gratis lewat yt-dlp.
 
-Jalankan sekali sehari di Mac/PC kantor (misalnya jam 09.00):
+Dijalankan launchd di Mac kantor tiap 15 menit (com.geromball.clip-views). Tiap jalan:
+1. akun TikTok yang belum terverifikasi dicek bio-nya; kode GRB-xxxxx ada di bio = langsung terverifikasi;
+2. views klip yang jadwalnya hari ini ditarik (klip yang sudah dicek hari ini dilewati).
+
 
     python3 scripts/clip_views.py            # klip yang jadwalnya hari ini
     python3 scripts/clip_views.py --semua    # semua klip TikTok yang belum dikunci
@@ -20,10 +23,12 @@ import datetime as dt
 import json
 import os
 import random
+import re
 import shutil
 import subprocess
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -100,8 +105,12 @@ def tarik_ytdlp(url, percobaan=2):
                 }
             err = (hasil.stderr or "").strip().splitlines()
             pesan = err[-1] if err else pesan
+            if "permission to view" in pesan or "private" in pesan.lower():
+                raise RuntimeError(PRIVAT)
         except Exception as e:
             pesan = str(e)
+            if pesan == PRIVAT:
+                break
         if i + 1 < percobaan:
             time.sleep(10 * (i + 1))
     raise RuntimeError(pesan[:300])
@@ -127,6 +136,58 @@ def tarik_apify(urls, token):
             "owner": ((it.get("authorMeta") or {}).get("name") or "").lower() or None,
         }
     return out
+
+
+UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+PRIVAT = "Video tidak bisa dilihat publik (akun atau video privat). Ubah ke publik supaya views terbaca."
+
+
+def bio_tiktok(handle):
+    """Bio akun TikTok publik lewat halaman embed (tanpa bot wall), None jika tidak terbaca."""
+    for url in (f"https://www.tiktok.com/embed/@{handle}", f"https://www.tiktok.com/@{handle}"):
+        try:
+            r = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "en-US,en;q=0.9"})
+            with urllib.request.urlopen(r, timeout=20) as res:
+                html = res.read().decode("utf-8", "replace")
+        except Exception:
+            continue
+        at = html.find(f'"uniqueId":"{handle}"')
+        if at < 0:
+            continue
+        m = re.compile(r'"signature":("(?:[^"\\]|\\.)*")').search(html, at)
+        if m:
+            try:
+                return json.loads(m.group(1))
+            except ValueError:
+                pass
+    return None
+
+
+def verifikasi_akun(sb, coba):
+    """Akun TikTok yang belum terverifikasi: kode di bio = terverifikasi otomatis (verified_by 'bio')."""
+    akun = sb.get("clip_accounts", {"select": "id,handle,code", "platform": "eq.tiktok", "verified_at": "is.null", "order": "id"})
+    if not akun:
+        return
+    sekarang = dt.datetime.now(dt.timezone.utc).isoformat()
+    for a in akun:
+        bio = bio_tiktok(a["handle"])
+        if bio is None:
+            ubah = {"last_check_error": f"Profil @{a['handle']} tidak bisa dibaca. Pastikan akun TikTok publik."}
+            hasil = "profil tidak terbaca (akun privat?)"
+        elif a["code"].upper() in bio.upper():
+            ubah = {"verified_at": sekarang, "verified_by": "bio", "last_check_error": None}
+            hasil = "TERVERIFIKASI"
+        else:
+            ubah = {"last_check_error": f"Kode {a['code']} belum ada di bio @{a['handle']}."}
+            hasil = "kode belum ada di bio"
+        print(f"Akun @{a['handle']}: {hasil}")
+        if coba:
+            continue
+        try:
+            sb.patch("clip_accounts", {"id": f"eq.{a['id']}"}, {"last_check_at": sekarang, **ubah})
+        except urllib.error.HTTPError as e:
+            # e.g. the same handle is already verified for another clipper
+            print(f"   gagal simpan: {e.code} {e.read()[:200]!r}")
 
 
 def video_id(url):
@@ -156,6 +217,7 @@ def main():
     args = ap.parse_args()
 
     sb = Supabase(*load_env())
+    verifikasi_akun(sb, args.coba)
     hari_ini = dt.datetime.now(JAKARTA).date()
     campaigns = {c["id"]: c for c in sb.get("clip_campaigns", {"select": "id,lock_days,status"})}
     subs = sb.get("clip_submissions", {
@@ -232,7 +294,7 @@ def main():
 
     print(f"Selesai: {len(target) - len(gagal)}/{len(target)} berhasil.")
     if gagal and not token:
-        print("Klip yang gagal akan dicoba lagi besok. Set APIFY_TOKEN untuk cadangan Apify.")
+        print("Klip yang gagal dicoba lagi di jadwal berikutnya. Set APIFY_TOKEN untuk cadangan Apify.")
 
 
 if __name__ == "__main__":

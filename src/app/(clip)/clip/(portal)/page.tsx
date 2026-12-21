@@ -111,6 +111,7 @@ export default async function ClipperHome() {
                     <td className={tdR}>
                       {s.views.toLocaleString("id-ID")}
                       <div className="text-xs text-faint">{s.views_checked_at ? `cek ${fmt.d(s.views_checked_at)}` : "belum dicek"}{s.locked ? " · final" : ""}</div>
+                      {s.views_error && <div className="ml-auto mt-1 max-w-56 text-xs text-bad">{s.views_error}</div>}
                     </td>
                     <td className={tdR}>
                       {s.status === "approved" ? rupiah(e?.earned ?? 0) : s.status === "pending" ? <span className="text-faint">{rupiah(e?.value ?? 0)}</span> : "–"}
