@@ -17,6 +17,7 @@ export default async function AdminLayout({ children }: Readonly<{ children: Rea
           <nav className="flex gap-1 overflow-x-auto rounded-full bg-surface p-1.5 text-sm">
             <Link href="/clip/admin" className={tab}>Campaign</Link>
             <Link href="/clip/admin/clipper" className={tab}>Clipper</Link>
+            <Link href="/clip/admin/password" className={tab}>Password</Link>
             <Link href="/clip" target="_blank" className={tab}>Lihat sebagai clipper ↗</Link>
           </nav>
           <form action={adminLogout} className="ml-auto">
