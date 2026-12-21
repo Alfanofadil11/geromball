@@ -51,6 +51,8 @@ export type Report = {
     dailyUnit?: "week"; // daily rows are Monday-to-Sunday weeks, for long campaigns
     accountsTop: { account: string; clips: number; views: number }[];
     groups?: { name: string; clips: number; views: number }[];
+    // likes, comments and shares summed over all clips, from the public TikTok pages
+    engagement?: { likes: number; comments: number; shares: number };
   };
   // clips that pinned the Rexona product in TikTok's yellow basket
   basket?: {
