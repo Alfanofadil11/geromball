@@ -480,14 +480,13 @@ body {
    Shared markup, themed through the --d-* tokens plus the rules below.
    Base: unslop by Damir Sokolovsky (@heydamir, CC BY 4.0): graphite ramp, one pitch-lime accent,
    Geist + Geist Mono figures, radius by size, no italics.
-   Touches from the Growgami article style: a highlighter under the key word (lime here), tight balanced
-   headlines, big light headline figures, a sticky frosted header. */
+   Touches from the Growgami article style: tight balanced headlines, big light headline figures, a sticky
+   frosted header. No highlighter or two-tone headlines; the header is one bar of text tabs. */
 
 .dash.clip,
 .dash.clip[data-theme] {
   --clip-accent: #c5f04a;
   --clip-on-accent: #141415;
-  --clip-hl: rgba(197, 240, 74, 0.9);
   --d-canvas: #141415;
   --d-frame: #141415;
   --d-surface: #19191b;
@@ -534,13 +533,6 @@ body {
 .clip h2 {
   font-weight: 500;
   letter-spacing: -0.015em;
-}
-/* the highlighter under the key word (Growgami), in the lime accent */
-.clip .hl {
-  background-image: linear-gradient(transparent 80%, var(--clip-hl) 80%, var(--clip-hl) 92%, transparent 92%);
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-  padding: 0 0.06em;
 }
 .clip .clip-brand {
   font-weight: 500;
@@ -616,6 +608,46 @@ body {
 .clip .rate-pill {
   background: var(--d-subtle);
   color: var(--d-ink);
+}
+/* header tabs: plain text, the current page underlined in lime */
+.clip .clip-tab {
+  position: relative;
+}
+.clip .clip-tab[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--clip-accent);
+}
+.clip .clip-tabs {
+  overflow-y: visible;
+  padding-bottom: 0.1rem;
+  scrollbar-width: none;
+}
+.clip .clip-tabs::-webkit-scrollbar {
+  display: none;
+}
+/* campaign cards: a lime edge on hover instead of a drop shadow */
+.clip .clip-card:hover {
+  box-shadow: inset 0 0 0 1px rgba(197, 240, 74, 0.55);
+}
+/* budget bars fill from the left once, on load */
+.clip [role="progressbar"] > div {
+  transform-origin: left center;
+  animation: clip-fill 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes clip-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .clip [role="progressbar"] > div {
+    animation: none;
+  }
 }
 /* sticky frosted header (Growgami), dark */
 .clip .clip-shell {

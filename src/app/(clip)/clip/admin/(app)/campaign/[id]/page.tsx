@@ -7,6 +7,8 @@ import { fmt } from "@/lib/dashboard/metrics";
 import { STATUS_LABEL, campaignDetail, clipperTotals, recentSourceVideos, videoKind, type Submission } from "@/lib/clip/data";
 import { PLATFORM_LABEL, type Platform } from "@/lib/clip/links";
 import { rupiah, type Earning } from "@/lib/clip/earnings";
+import StatusDot from "@/components/clip/StatusDot";
+import CountUp from "@/components/clip/CountUp";
 import BudgetBar from "@/components/clip/BudgetBar";
 import VideoThumb from "@/components/clip/VideoThumb";
 import { addPayout, approveEligible, removeClip, removePayout, reviewClip, setClipViews, updateClipCampaign } from "../../../actions";
@@ -79,13 +81,13 @@ export default async function ClipCampaignPage({
             {` · views dikunci H+${c.lock_days}`}
           </p>
         </div>
-        <span className="rounded-full bg-surface px-3 py-1.5 text-sm font-medium">{STATUS_LABEL[c.status]}</span>
+        <StatusDot tone={c.status === "active" ? "good" : c.status === "paused" ? "warn" : "muted"}>{STATUS_LABEL[c.status]}</StatusDot>
       </div>
 
       <div className="grid gap-4 lg:grid-cols-3">
         <div className="rounded-3xl bg-surface p-5 lg:col-span-2">
           <div className="text-sm text-ink-soft">Budget clipper</div>
-          <div className="mt-2 text-3xl font-semibold tracking-tight tabular-nums">{rupiah(d.left)} <span className="text-base font-normal text-faint">tersisa dari {rupiah(c.budget)}</span></div>
+          <div className="mt-2 text-3xl font-semibold tracking-tight tabular-nums"><CountUp value={d.left} format="rupiah" /> <span className="text-base font-normal text-faint">tersisa dari {rupiah(c.budget)}</span></div>
           <BudgetBar budget={c.budget} used={d.used} pending={d.pending} detailed className="mt-4" />
         </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
@@ -211,10 +213,10 @@ export default async function ClipCampaignPage({
   );
 }
 
-const STATUS_PILL: Record<Submission["status"], string> = {
-  pending: "bg-subtle text-ink-soft",
-  approved: "bg-good-soft text-good",
-  rejected: "bg-bad-soft text-bad",
+const STATUS_TONE: Record<Submission["status"], "muted" | "good" | "bad"> = {
+  pending: "muted",
+  approved: "good",
+  rejected: "bad",
 };
 const STATUS_TEXT: Record<Submission["status"], string> = { pending: "Menunggu", approved: "Disetujui", rejected: "Ditolak" };
 
@@ -256,7 +258,7 @@ function ClipRow({ s, e }: { s: Submission; e?: Earning }) {
         </div>
       </td>
       <td className={td}>
-        <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-medium ${STATUS_PILL[s.status]}`}>{STATUS_TEXT[s.status]}</span>
+        <StatusDot tone={STATUS_TONE[s.status]}>{STATUS_TEXT[s.status]}</StatusDot>
         {s.reject_reason && <div className="mt-1 max-w-48 text-xs text-faint">{s.reject_reason}</div>}
       </td>
       <td className={td}>

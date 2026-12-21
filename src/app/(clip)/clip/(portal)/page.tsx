@@ -7,16 +7,18 @@ import { rupiah } from "@/lib/clip/earnings";
 import { fmt } from "@/lib/dashboard/metrics";
 import BudgetBar from "@/components/clip/BudgetBar";
 import VideoThumb from "@/components/clip/VideoThumb";
-import { Card, Stat, TableFrame, td, tdR, th, thR, theadRow, tr } from "@/app/(dashboard)/dashboard/(app)/ui";
+import CountUp from "@/components/clip/CountUp";
+import StatusDot from "@/components/clip/StatusDot";
+import { Card, TableFrame, td, tdR, th, thR, theadRow, tr } from "@/app/(dashboard)/dashboard/(app)/ui";
 import { withdrawClip } from "../actions";
 
 export const metadata: Metadata = { title: "Campaign" };
 export const dynamic = "force-dynamic";
 
-const STATUS: Record<string, { text: string; cls: string }> = {
-  pending: { text: "Menunggu review", cls: "bg-subtle text-ink-soft" },
-  approved: { text: "Disetujui", cls: "bg-good-soft text-good" },
-  rejected: { text: "Ditolak", cls: "bg-bad-soft text-bad" },
+const STATUS: Record<string, { text: string; tone: "muted" | "good" | "bad" }> = {
+  pending: { text: "Menunggu review", tone: "muted" },
+  approved: { text: "Disetujui", tone: "good" },
+  rejected: { text: "Ditolak", tone: "bad" },
 };
 
 export default async function ClipperHome() {
@@ -28,16 +30,28 @@ export default async function ClipperHome() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-4xl md:text-5xl">Campaign <span className="hl">{monthYear}</span></h1>
+        <h1 className="text-4xl md:text-5xl">Campaign {monthYear}</h1>
         <p className="mt-2 text-ink-soft">Pilih campaign, potong klip dari video YouTube-nya, posting di akunmu, lalu submit link-nya. Kamu dibayar per 1.000 views setelah klip disetujui.</p>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Stat label="Penghasilan disetujui" value={rupiah(mine.earned)} />
-        <Stat label="Sudah dibayar" value={rupiah(mine.paid)} />
-        <Stat label="Belum dibayar" value={rupiah(owed)} hint={!me.payout_account ? <Link href="/clip/profil" className="underline">Isi rekening dulu</Link> : undefined} />
-        <Stat label="Potensi (menunggu review)" value={rupiah(mine.potential)} />
-      </div>
+      {/* scoreboard: one figure that matters (what we still owe you), the rest beside it */}
+      <section className="grid gap-6 border-y border-line py-6 md:grid-cols-[1.4fr_repeat(3,1fr)] md:gap-0 md:divide-x md:divide-line">
+        <div className="md:pr-8">
+          <div className="text-sm text-ink-soft">Belum dibayar</div>
+          <div className="mt-2 text-3xl tabular-nums text-accent"><CountUp value={owed} format="rupiah" /></div>
+          {!me.payout_account && <Link href="/clip/profil" className="mt-2 inline-block text-xs text-ink-soft underline hover:text-ink">Isi rekening dulu supaya bisa dibayar</Link>}
+        </div>
+        {[
+          { label: "Penghasilan disetujui", value: mine.earned },
+          { label: "Sudah dibayar", value: mine.paid },
+          { label: "Potensi (menunggu review)", value: mine.potential },
+        ].map((x) => (
+          <div key={x.label} className="md:px-8">
+            <div className="text-sm text-ink-soft">{x.label}</div>
+            <div className="mt-2 text-xl tabular-nums"><CountUp value={x.value} format="rupiah" /></div>
+          </div>
+        ))}
+      </section>
 
       <Card title="Campaign aktif" subtitle={campaigns.length ? "Budget yang sudah terpakai tidak bisa dipakai lagi, jadi submit lebih awal." : undefined}>
         {campaigns.length === 0 ? (
@@ -45,7 +59,7 @@ export default async function ClipperHome() {
         ) : (
           <div className="grid gap-4 md:grid-cols-2">
             {campaigns.map((s) => (
-              <Link key={s.campaign.id} href={`/clip/campaign/${s.campaign.id}`} className="flex flex-col gap-4 rounded-3xl border border-line p-5 transition-colors transition-colors hover:bg-subtle">
+              <Link key={s.campaign.id} href={`/clip/campaign/${s.campaign.id}`} className="flex flex-col gap-4 rounded-3xl border border-line p-5 clip-card transition-colors">
                 <div className="flex gap-3">
                   <VideoThumb video={s.campaign.video} className="h-20 w-36" />
                   <div className="min-w-0 flex-1">
@@ -103,7 +117,7 @@ export default async function ClipperHome() {
                       {e?.belowMin && s.status !== "rejected" && <div className="text-xs text-faint">belum capai minimum</div>}
                     </td>
                     <td className={td}>
-                      <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-medium ${STATUS[s.status].cls}`}>{STATUS[s.status].text}</span>
+                      <StatusDot tone={STATUS[s.status].tone}>{STATUS[s.status].text}</StatusDot>
                       {s.reject_reason && <div className="mt-1 max-w-48 text-xs text-faint">{s.reject_reason}</div>}
                     </td>
                     <td className={td}>
