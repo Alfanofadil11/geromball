@@ -258,7 +258,7 @@ export default function ReportView({ r }: { r: Report }) {
       <Sec
         id="clippers"
         title={`Clippers: ${cl.clips} clip, ${short(cl.views)} views.`}
-        lead={`${cl.perEpisode ? `Target ${cl.perEpisode} clip per episode. ` : ""}${cl.accounts} akun ikut meng-clip episode ${r.client} di TikTok.`}
+        lead={`${cl.perEpisode ? `Target ${cl.perEpisode} clip per episode. ` : ""}${cl.accounts} akun ikut meng-clip episode ${r.client} di TikTok.${cl.engagement ? ` Total ${id(cl.engagement.likes)} likes, ${id(cl.engagement.comments)} komentar, dan ${id(cl.engagement.shares)} share.` : ""}`}
       >
         <Fig
           title={cl.dailyUnit === "week" ? "Views clip per minggu posting" : "Views clip per tanggal posting"}
