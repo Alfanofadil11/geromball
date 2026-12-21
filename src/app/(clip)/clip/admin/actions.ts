@@ -2,7 +2,14 @@
 
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { adminPasswordMatches, clearAdminSession, requireClipAdmin, setAdminSession } from "@/lib/clip/admin-auth";
+import {
+  MIN_PASSWORD,
+  adminPasswordMatches,
+  changeAdminPassword,
+  clearAdminSession,
+  requireClipAdmin,
+  setAdminSession,
+} from "@/lib/clip/admin-auth";
 import { db } from "@/lib/dashboard/db";
 import { campaignDetail } from "@/lib/clip/data";
 import { PLATFORMS } from "@/lib/clip/links";
@@ -10,9 +17,26 @@ import { PLATFORMS } from "@/lib/clip/links";
 // Admin side of Clip Rewards. Every function checks the Clip Rewards admin session first.
 
 export async function adminLogin(_: string | null, form: FormData): Promise<string | null> {
-  if (!adminPasswordMatches(String(form.get("password") ?? ""))) return "Password salah.";
+  if (!(await adminPasswordMatches(String(form.get("password") ?? "")))) return "Password salah.";
   await setAdminSession();
   redirect("/clip/admin");
+}
+
+export type PasswordResult = { ok: boolean; message: string } | null;
+
+/** Change the admin password from the app. Every other device is signed out; this one stays in. */
+export async function adminChangePassword(_: PasswordResult, form: FormData): Promise<PasswordResult> {
+  await requireClipAdmin();
+  const current = String(form.get("current") ?? "");
+  const next = String(form.get("next") ?? "");
+  const again = String(form.get("again") ?? "");
+  if (!(await adminPasswordMatches(current))) return { ok: false, message: "Password lama salah." };
+  if (next.length < MIN_PASSWORD) return { ok: false, message: `Password baru minimal ${MIN_PASSWORD} karakter.` };
+  if (next !== again) return { ok: false, message: "Ulangi password baru: belum sama." };
+  if (next === current) return { ok: false, message: "Password baru sama dengan yang lama." };
+  await changeAdminPassword(next);
+  await setAdminSession();
+  return { ok: true, message: "Password diganti. Perangkat lain otomatis keluar dan harus masuk dengan password baru." };
 }
 
 export async function adminLogout() {
