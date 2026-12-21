@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-/** Text tabs for the Clip Rewards header; the current page carries a lime underline. */
+/** Text tabs for the Geromball Rewards header; the current page carries a lime underline. */
 export default function NavTabs({ items, className = "" }: { className?: string; items: { href: string; label: string; exact?: boolean; external?: boolean; also?: string }[] }) {
   const path = usePathname();
   return (

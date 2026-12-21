@@ -12,7 +12,7 @@ export default async function AdminSignIn() {
     <div className="flex min-h-screen items-center justify-center px-4">
       <section className="w-full max-w-sm rounded-[32px] bg-surface p-8">
         <ClipMark size="lg" />
-        <h1 className="mt-8 text-4xl">Admin Clip Rewards</h1>
+        <h1 className="mt-8 text-4xl">Admin Geromball Rewards</h1>
         <p className="mt-3 text-sm text-faint">Kelola campaign clipper, review klip, dan pembayaran.</p>
         <AdminLoginForm />
       </section>

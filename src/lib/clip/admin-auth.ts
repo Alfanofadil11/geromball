@@ -5,7 +5,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { db } from "@/lib/dashboard/db";
 
-// Admin side of Clip Rewards, separate from the internal dashboard: its own cookie and its own
+// Admin side of Geromball Rewards, separate from the internal dashboard: its own cookie and its own
 // password. The password is changed in the app (/clip/admin/password) or, without the old one, on
 // a machine holding the Supabase key (`npm run clip:password`), and stored hashed in
 // clip_admin_settings. Until it has been set there, CLIP_ADMIN_PASSWORD (or the dashboard
@@ -104,7 +104,7 @@ export async function isClipAdmin(): Promise<boolean> {
   return expected.length === given.length && timingSafeEqual(expected, given);
 }
 
-/** Call at the top of every Clip Rewards admin page and Server Function. */
+/** Call at the top of every Geromball Rewards admin page and Server Function. */
 export async function requireClipAdmin(): Promise<void> {
   if (!(await isClipAdmin())) redirect("/clip/admin/masuk");
 }
