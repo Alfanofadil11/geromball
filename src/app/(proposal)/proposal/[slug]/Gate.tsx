@@ -17,7 +17,7 @@ export default function Gate({
   clientLogo,
   agencyLogo,
 }: {
-  client: string;
+  client?: string; // left out on the general rate card: only the agency logo shows
   agency: string;
   title?: string;
   button?: string;
@@ -42,12 +42,16 @@ export default function Gate({
           ) : (
             agency
           )}{" "}
-          <span>×</span>{" "}
-          {clientLogo ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={clientLogo} alt={client} className="gate-client-logo" />
-          ) : (
-            <b className="rx-text-dark">{client}</b>
+          {client && (
+            <>
+              <span>×</span>{" "}
+              {clientLogo ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={clientLogo} alt={client} className="gate-client-logo" />
+              ) : (
+                <b className="rx-text-dark">{client}</b>
+              )}
+            </>
           )}
         </p>
         <h1 className="display">{title ?? `Proposal untuk ${client}`}</h1>

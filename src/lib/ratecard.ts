@@ -13,6 +13,7 @@ const jt = (n: number) => `Rp${n.toLocaleString("id-ID")} jt`;
 export type PriceRow = { name: string; detail: string; price: string; unit: string; guarantee?: string };
 
 export const ratecard = {
+  codeSha256: "5598d3d262f607a8931a44a58b33ac3da69e3d2baf3b2f4f89d5a8e8014693e7", // sha256 of the access code, dashed form XXXX-XXXX-XXXX
   about: [
     "A creative football content company born from Indonesia’s banter and fandom culture.",
     "We’re not media pundits. We’re fans with cameras, ideas, and characters.",
