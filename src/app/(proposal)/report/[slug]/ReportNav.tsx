@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 // Sticky top bar with the current section, and a contents list on the left (wide screens),
 // in the StableJack × Growgami article layout.
-export default function ReportNav({ agency, client, sections }: { agency: string; client: string; sections: { id: string; label: string }[] }) {
+export default function ReportNav({ agency, client, sections }: { agency: string; client?: string; sections: { id: string; label: string }[] }) {
   const [active, setActive] = useState(sections[0]?.id ?? "");
   const [open, setOpen] = useState(false);
 
@@ -27,7 +27,13 @@ export default function ReportNav({ agency, client, sections }: { agency: string
     <>
       <div className="rp-bar-top">
         <a href="#top" className="rp-lockup">
-          {agency} <span>×</span> <b className="rp-hl">{client}</b>
+          {client ? (
+            <>
+              {agency} <span>×</span> <b className="rp-hl">{client}</b>
+            </>
+          ) : (
+            agency
+          )}
         </a>
         {current && <span className="rp-bar-now">{current.label}</span>}
         <button type="button" className="rp-toc-btn" aria-expanded={open} aria-controls="rp-toc" onClick={() => setOpen((v) => !v)}>
