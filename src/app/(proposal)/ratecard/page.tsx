@@ -1,13 +1,17 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
+import { accessCookie, hasAccess } from "@/lib/proposals/access";
 import { ratecard as r } from "@/lib/ratecard";
+import Gate from "../proposal/[slug]/Gate";
 import { inter, interTight } from "../report/[slug]/fonts";
 import ReportNav from "../report/[slug]/ReportNav";
 import "../report/[slug]/report.css";
 import "../sponsorship/[slug]/sponsorship.css";
 import "./ratecard.css";
+import { unlockRatecard } from "./actions";
 
-// General rate card in the 2027 proposal style. Open by link (no code), not indexed (see the (proposal) layout).
+// General rate card in the 2027 proposal style. Behind an access code, not indexed (see the (proposal) layout).
 const title = "Rate Card Geromball 2027";
 const description = "Profil, program, dan harga kerja sama brand dengan Geromball.";
 export const metadata: Metadata = { title, description, openGraph: { title, description, images: [] }, twitter: { card: "summary", title, description } };
@@ -23,7 +27,20 @@ const SECTIONS = [
 // Geromball green, darkest to lightest
 const vars = { "--rx": "#1c7a43", "--rx-bar": "#52b56f", "--t1": "#12291c", "--t2": "#1c7a43", "--t3": "#52b56f", "--t4": "#a5dab4", "--t5": "#dcf1e2", "--ok": "#12291c" } as CSSProperties;
 
-export default function RateCardPage() {
+export default async function RateCardPage() {
+  if (!hasAccess("ratecard", (await cookies()).get(accessCookie("ratecard"))?.value)) {
+    return (
+      <Gate
+        agency="Geromball"
+        title={title}
+        button="Buka rate card"
+        unlock={unlockRatecard}
+        agencyLogo="/icon.png"
+        className={`rp-gate sp-gate ${inter.variable} ${interTight.variable}`}
+        style={vars}
+      />
+    );
+  }
   const wa = `https://wa.me/${r.contact.wa}?text=${encodeURIComponent("Halo Alfano, saya sudah melihat rate card Geromball dan ingin membahas kerja sama.")}`;
   return (
     <main className={`rp sp cp rc ${inter.variable} ${interTight.variable}`} style={vars} id="top">
