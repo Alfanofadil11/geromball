@@ -1,11 +1,13 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { revalidatePath } from "next/cache";
 import { db } from "@/lib/dashboard/db";
 import { checkPassword, clearClipSession, hashPassword, requireClipper, setClipSession } from "@/lib/clip/auth";
 import { campaignDetail, clipperAccounts } from "@/lib/clip/data";
 import { PLATFORM_LABEL, PLATFORMS, parseClipLink, resolveShortLink, tiktokPostedAt, type Platform } from "@/lib/clip/links";
+import { readNewClip } from "@/lib/clip/views";
 import { BIO_CHECK, newVerifyCode, normalizeHandle, readBio, tiktokOwner } from "@/lib/clip/social";
 
 function text(form: FormData, name: string): string {
@@ -127,7 +129,7 @@ export async function submitClip(_: SubmitResult | null, form: FormData): Promis
     if (!account) return { ok: false, message: `Pilih akun ${label} yang memposting klip ini.` };
   }
 
-  const { error } = await db().from("clip_submissions").insert({
+  const { data: saved, error } = await db().from("clip_submissions").insert({
     campaign_id: campaignId,
     clipper_id: me.id,
     platform: link.platform,
@@ -136,10 +138,20 @@ export async function submitClip(_: SubmitResult | null, form: FormData): Promis
     account: account.handle,
     account_id: account.id,
     owner_checked: ownerChecked,
-  });
+  }).select("id").single();
   if (error) {
     if (error.code === "23505") return { ok: false, message: "Video ini sudah pernah disubmit." };
     throw error;
+  }
+  if (link.platform === "tiktok") {
+    // first views reading, after the clipper has their answer
+    after(async () => {
+      try {
+        await readNewClip(saved.id);
+      } catch (e) {
+        console.error("first views reading failed", e);
+      }
+    });
   }
   revalidatePath("/clip", "layout");
   revalidatePath("/clip/admin", "layout");
@@ -147,7 +159,7 @@ export async function submitClip(_: SubmitResult | null, form: FormData): Promis
     ok: true,
     at: Date.now(),
     message: link.platform === "tiktok"
-      ? "Klip tersimpan. Views dicek otomatis pada penarikan berikutnya, lalu admin mereview."
+      ? "Klip tersimpan. Views pertama dibaca dalam beberapa menit, lalu admin mereview."
       : "Klip tersimpan. Admin akan mengisi views dan mereview klipmu.",
   };
 }
