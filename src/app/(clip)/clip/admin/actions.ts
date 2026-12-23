@@ -11,6 +11,7 @@ import {
   setAdminSession,
 } from "@/lib/clip/admin-auth";
 import { db } from "@/lib/dashboard/db";
+import { runSync } from "@/lib/dashboard/sync";
 import { campaignDetail } from "@/lib/clip/data";
 import { PLATFORMS } from "@/lib/clip/links";
 
@@ -91,6 +92,11 @@ async function campaignFields(form: FormData) {
   };
 }
 
+/** A campaign only goes live with a budget and at least one rate; otherwise clippers see it but cannot submit. */
+function readyToRun(form: FormData): boolean {
+  return (num(form, "budget") ?? 0) > 0 && PLATFORMS.some((p) => (num(form, `rate_${p}`) ?? 0) > 0);
+}
+
 async function saveRates(campaignId: number, form: FormData) {
   const rows = PLATFORMS.flatMap((p) => {
     const rate = num(form, `rate_${p}`);
@@ -108,11 +114,27 @@ export async function createClipCampaign(form: FormData) {
   await requireClipAdmin();
   const fields = await campaignFields(form);
   if (!fields.source_video_id) return;
+  const held = fields.status === "active" && !readyToRun(form);
+  if (held) fields.status = "draft";
   const { data, error } = await db().from("clip_campaigns").insert(fields).select("id").single();
   if (error) throw error;
   await saveRates(data.id, form);
   done();
-  redirect(`/clip/admin/campaign/${data.id}`);
+  redirect(`/clip/admin/campaign/${data.id}${held ? "?ubah=1&kurang=1" : ""}`);
+}
+
+/** Fetch the channel's latest videos now, instead of waiting for the daily sync at 05.00 WIB. */
+export async function syncVideos() {
+  await requireClipAdmin();
+  let ok = true;
+  try {
+    await runSync();
+  } catch (e) {
+    console.error("clip admin sync failed", e);
+    ok = false;
+  }
+  done();
+  redirect(`/clip/admin?sync=${ok ? "ok" : "gagal"}`);
 }
 
 /**
@@ -159,10 +181,13 @@ export async function updateClipCampaign(form: FormData) {
   await requireClipAdmin();
   const cid = id(form);
   const fields = await campaignFields(form);
+  const held = fields.status === "active" && !readyToRun(form);
+  if (held) fields.status = "draft";
   const { error } = await db().from("clip_campaigns").update(fields).eq("id", cid);
   if (error) throw error;
   await saveRates(cid, form);
   done();
+  redirect(`/clip/admin/campaign/${cid}${held ? "?ubah=1&kurang=1" : ""}`);
 }
 
 /** Approve or reject one clip. */

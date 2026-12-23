@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { db } from "@/lib/dashboard/db";
 import { checkPassword, clearClipSession, hashPassword, requireClipper, setClipSession } from "@/lib/clip/auth";
 import { campaignDetail, clipperAccounts } from "@/lib/clip/data";
-import { PLATFORM_LABEL, PLATFORMS, parseClipLink, resolveShortLink, type Platform } from "@/lib/clip/links";
+import { PLATFORM_LABEL, PLATFORMS, parseClipLink, resolveShortLink, tiktokPostedAt, type Platform } from "@/lib/clip/links";
 import { BIO_CHECK, newVerifyCode, normalizeHandle, readBio, tiktokOwner } from "@/lib/clip/social";
 
 function text(form: FormData, name: string): string {
@@ -75,6 +75,13 @@ export async function submitClip(_: SubmitResult | null, form: FormData): Promis
   }
 
   if (!link.videoId) return { ok: false, message: "Link ini tidak menunjuk ke satu video." };
+
+  // Rule 0: a clip cannot be older than the video it was cut from (a day of slack for teasers).
+  const posted = tiktokPostedAt(link);
+  const source = d.campaign.video?.published_at;
+  if (posted && source && posted.getTime() < new Date(source).getTime() - 86_400_000) {
+    return { ok: false, message: "Video ini diposting sebelum video campaign tayang, jadi tidak bisa ikut. Submit klip baru dari video campaign." };
+  }
 
   // Rule 1: one video, one submission, by the platform's own video id (not the link text).
   const { data: dupe } = await db()

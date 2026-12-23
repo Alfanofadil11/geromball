@@ -12,11 +12,13 @@ import StatusDot from "@/components/clip/StatusDot";
 import SubmitButton from "@/app/(dashboard)/dashboard/(app)/SubmitButton";
 import { IconPlus } from "@/app/(dashboard)/dashboard/(app)/icons";
 import { Card, btnGhost } from "@/app/(dashboard)/dashboard/(app)/ui";
-import { createClipCampaign, createFromVideo } from "../actions";
+import { createClipCampaign, createFromVideo, syncVideos } from "../actions";
 import CampaignForm from "./CampaignForm";
 
 export const metadata: Metadata = { title: "Admin" };
 export const dynamic = "force-dynamic";
+// "Ambil video terbaru" reads the whole channel, about 35 seconds
+export const maxDuration = 300;
 
 const STATUS_TONE: Record<string, "good" | "muted" | "warn"> = {
   active: "good",
@@ -25,8 +27,9 @@ const STATUS_TONE: Record<string, "good" | "muted" | "warn"> = {
   ended: "muted",
 };
 
-export default async function AdminHome() {
+export default async function AdminHome({ searchParams }: { searchParams: Promise<{ sync?: string }> }) {
   await requireClipAdmin();
+  const { sync } = await searchParams;
   const [summaries, videos, { data: sows }] = await Promise.all([
     campaignSummaries(),
     recentSourceVideos(),
@@ -78,7 +81,12 @@ export default async function AdminHome() {
         </div>
       )}
 
-      <Card title="Video YouTube terbaru tanpa campaign" subtitle="Dari sync YouTube harian. Satu klik membuat draft campaign dengan budget dan tarif campaign terakhir. Cek dulu, lalu aktifkan.">
+      <Card title="Video YouTube terbaru tanpa campaign" subtitle="Video baru masuk otomatis tiap pagi. Baru saja upload? Ambil sekarang. Satu klik membuat draft campaign dengan budget dan tarif campaign terakhir. Cek dulu, lalu aktifkan.">
+        <form action={syncVideos} className="mb-4 flex flex-wrap items-center gap-3">
+          <SubmitButton className={btnGhost} pendingText="Mengambil dari YouTube, sekitar 35 detik…">Ambil video terbaru</SubmitButton>
+          {sync === "ok" && <span className="text-sm text-good">Daftar video sudah diperbarui. Live atau premiere baru muncul setelah selesai tayang.</span>}
+          {sync === "gagal" && <span className="text-sm text-bad">YouTube gagal dibaca. Coba lagi sebentar lagi.</span>}
+        </form>
         {fresh.length === 0 ? (
           <p className="text-sm text-faint">Semua video 60 hari terakhir sudah punya campaign.</p>
         ) : (

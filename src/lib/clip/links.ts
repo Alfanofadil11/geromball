@@ -72,6 +72,12 @@ export function parseClipLink(raw: string): ParsedLink | null {
   return null;
 }
 
+/** When a TikTok post was made, read from its id (the top 32 bits are the time in seconds); null for other platforms. */
+export function tiktokPostedAt(link: Pick<ParsedLink, "platform" | "videoId">): Date | null {
+  if (link.platform !== "tiktok" || !link.videoId || !/^\d{18,20}$/.test(link.videoId)) return null;
+  return new Date(Number(BigInt(link.videoId) >> BigInt(32)) * 1000);
+}
+
 /** Follows a TikTok short link to the post it points at. */
 export async function resolveShortLink(link: ParsedLink): Promise<ParsedLink | null> {
   if (!link.short) return link;

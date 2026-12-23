@@ -163,13 +163,16 @@ def bio_tiktok(handle):
     return None
 
 
-def verifikasi_akun(sb, coba):
+def verifikasi_akun(sb, coba, jeda):
     """Akun TikTok yang belum terverifikasi: kode di bio = terverifikasi otomatis (verified_by 'bio')."""
     akun = sb.get("clip_accounts", {"select": "id,handle,code", "platform": "eq.tiktok", "verified_at": "is.null", "order": "id"})
+    akun = [a for a in akun if jeda.boleh(f"akun:{a['id']}")]
     if not akun:
         return
     sekarang = dt.datetime.now(dt.timezone.utc).isoformat()
-    for a in akun:
+    for i, a in enumerate(akun):
+        if i:
+            time.sleep(random.uniform(1, 2))
         bio = bio_tiktok(a["handle"])
         if bio is None:
             ubah = {"last_check_error": f"Profil @{a['handle']} tidak bisa dibaca. Pastikan akun TikTok publik."}
@@ -181,6 +184,7 @@ def verifikasi_akun(sb, coba):
             ubah = {"last_check_error": f"Kode {a['code']} belum ada di bio @{a['handle']}."}
             hasil = "kode belum ada di bio"
         print(f"Akun @{a['handle']}: {hasil}")
+        jeda.berhasil(f"akun:{a['id']}") if hasil == "TERVERIFIKASI" else jeda.gagal(f"akun:{a['id']}")
         if coba:
             continue
         try:
@@ -188,6 +192,37 @@ def verifikasi_akun(sb, coba):
         except urllib.error.HTTPError as e:
             # e.g. the same handle is already verified for another clipper
             print(f"   gagal simpan: {e.code} {e.read()[:200]!r}")
+
+
+# Yang gagal tidak dicoba tiap 15 menit terus: jedanya berlipat (15 mnt, 30 mnt, 1 jam, ... maks 6 jam)
+# supaya TikTok tidak memblokir jaringan ini. Catatannya lokal di Mac, bukan di database.
+CATATAN = Path.home() / ".cache" / "geromball-clip-views.json"
+
+
+class Jeda:
+    def __init__(self, path=CATATAN, sekarang=None):
+        self.path = path
+        self.now = sekarang or time.time()
+        try:
+            self.data = json.loads(path.read_text())
+        except (OSError, ValueError):
+            self.data = {}
+
+    def boleh(self, kunci):
+        return self.now >= self.data.get(kunci, {}).get("lagi", 0)
+
+    def gagal(self, kunci):
+        n = self.data.get(kunci, {}).get("n", 0) + 1
+        # 60 detik lebih awal supaya jadwal 15 menit berikutnya tidak terlewat tipis
+        self.data[kunci] = {"n": n, "lagi": self.now + min(900 * 2 ** min(n - 1, 10), 21600) - 60}
+
+    def berhasil(self, kunci):
+        self.data.pop(kunci, None)
+
+    def simpan(self):
+        self.data = {k: v for k, v in self.data.items() if v["lagi"] > self.now - 30 * 86400}
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.path.write_text(json.dumps(self.data))
 
 
 def video_id(url):
@@ -206,7 +241,9 @@ def perlu_dicek(sub, lock_days, hari_ini, semua):
     if terakhir >= hari_ini:
         return False
     a = umur(sub, hari_ini)
-    return a in HARI_CEK or a >= lock_days
+    # hari cek yang terlewat (Mac mati atau tidur) dikejar pada jalan berikutnya
+    umur_terakhir = a - (hari_ini - terakhir).days
+    return a >= lock_days or any(umur_terakhir < h <= a for h in HARI_CEK)
 
 
 def main():
@@ -217,7 +254,10 @@ def main():
     args = ap.parse_args()
 
     sb = Supabase(*load_env())
-    verifikasi_akun(sb, args.coba)
+    jeda = Jeda()
+    verifikasi_akun(sb, args.coba, jeda)
+    if not args.coba:
+        jeda.simpan()
     hari_ini = dt.datetime.now(JAKARTA).date()
     campaigns = {c["id"]: c for c in sb.get("clip_campaigns", {"select": "id,lock_days,status"})}
     subs = sb.get("clip_submissions", {
@@ -228,6 +268,8 @@ def main():
         "order": "id",
     })
     target = [s for s in subs if s["campaign_id"] in campaigns and perlu_dicek(s, campaigns[s["campaign_id"]]["lock_days"], hari_ini, args.semua)]
+    if not args.semua:
+        target = [s for s in target if jeda.boleh(f"klip:{s['id']}")]
     print(f"{len(target)} dari {len(subs)} klip TikTok dijadwalkan hari ini ({hari_ini}).")
 
     sekarang = dt.datetime.now(dt.timezone.utc).isoformat()
@@ -265,6 +307,7 @@ def main():
         try:
             data = tarik_ytdlp(s["url"])
             kunci = simpan(s, data)
+            jeda.berhasil(f"klip:{s['id']}")
             print(f"[{i}/{len(target)}] {data['views']:>12,} views{' (dikunci)' if kunci else ''}  {s['url']}")
         except Exception as e:
             gagal.append((s, str(e)))
@@ -282,6 +325,7 @@ def main():
                 data = hasil.get(video_id(s["url"]))
                 if data:
                     simpan(s, data)
+                    jeda.berhasil(f"klip:{s['id']}")
                 else:
                     sisa.append((s, err))
             gagal = sisa
@@ -290,7 +334,9 @@ def main():
 
     if not args.coba:
         for s, err in gagal:
+            jeda.gagal(f"klip:{s['id']}")
             sb.patch("clip_submissions", {"id": f"eq.{s['id']}"}, {"views_error": err[:300]})
+        jeda.simpan()
 
     print(f"Selesai: {len(target) - len(gagal)}/{len(target)} berhasil.")
     if gagal and not token:
