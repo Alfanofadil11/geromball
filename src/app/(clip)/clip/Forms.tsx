@@ -1,34 +1,20 @@
 "use client";
 
 import { useActionState } from "react";
-import { addAccount, saveProfile, signIn, signUp, submitClip } from "./actions";
+import { addAccount, finishSignUp, saveProfile, submitClip } from "./actions";
 import { PLATFORM_LABEL, type Platform } from "@/lib/clip/links";
 
 const field = "mt-1.5 w-full rounded-full border border-line bg-subtle px-4 py-2.5 text-ink outline-none focus:border-ink/40";
 const button = "w-full rounded-full bg-invert px-3 py-2.5 font-medium text-on-invert disabled:opacity-50";
 
-export function SignInForm() {
-  const [error, action, pending] = useActionState(signIn, null);
+export function FinishSignUpForm({ name }: { name: string }) {
+  const [error, action, pending] = useActionState(finishSignUp, null);
   return (
     <form action={action} className="mt-6 space-y-3">
-      <label className="block text-sm text-ink-soft">Email<input type="email" name="email" required autoFocus autoComplete="email" className={field} /></label>
-      <label className="block text-sm text-ink-soft">Password<input type="password" name="password" required autoComplete="current-password" className={field} /></label>
+      <label className="block text-sm text-ink-soft">Nama<input name="name" required defaultValue={name} autoComplete="name" className={field} /></label>
+      <label className="block text-sm text-ink-soft">Nomor WhatsApp<input name="phone" required autoFocus inputMode="tel" autoComplete="tel" placeholder="08…" className={field} /></label>
       {error && <p className="text-sm text-bad">{error}</p>}
-      <button disabled={pending} className={button}>{pending ? "Memeriksa…" : "Masuk"}</button>
-    </form>
-  );
-}
-
-export function SignUpForm() {
-  const [error, action, pending] = useActionState(signUp, null);
-  return (
-    <form action={action} className="mt-6 space-y-3">
-      <label className="block text-sm text-ink-soft">Nama<input name="name" required autoFocus autoComplete="name" className={field} /></label>
-      <label className="block text-sm text-ink-soft">Email<input type="email" name="email" required autoComplete="email" className={field} /></label>
-      <label className="block text-sm text-ink-soft">Nomor WhatsApp<input name="phone" required inputMode="tel" autoComplete="tel" placeholder="08…" className={field} /></label>
-      <label className="block text-sm text-ink-soft">Password (min. 8 karakter)<input type="password" name="password" required minLength={8} autoComplete="new-password" className={field} /></label>
-      {error && <p className="text-sm text-bad">{error}</p>}
-      <button disabled={pending} className={button}>{pending ? "Mendaftarkan…" : "Daftar"}</button>
+      <button disabled={pending} className={button}>{pending ? "Mendaftarkan…" : "Selesai daftar"}</button>
     </form>
   );
 }

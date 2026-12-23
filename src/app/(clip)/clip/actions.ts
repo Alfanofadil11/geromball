@@ -4,7 +4,8 @@ import { redirect } from "next/navigation";
 import { after } from "next/server";
 import { revalidatePath } from "next/cache";
 import { db } from "@/lib/dashboard/db";
-import { checkPassword, clearClipSession, hashPassword, requireClipper, setClipSession } from "@/lib/clip/auth";
+import { clearClipSession, clearPendingSignUp, pendingSignUp, requireClipper, setClipSession, setPendingSignUp } from "@/lib/clip/auth";
+import { googleClientId, verifyGoogleToken } from "@/lib/clip/google";
 import { campaignDetail, clipperAccounts } from "@/lib/clip/data";
 import { PLATFORM_LABEL, PLATFORMS, parseClipLink, resolveShortLink, tiktokPostedAt, type Platform } from "@/lib/clip/links";
 import { readNewClip } from "@/lib/clip/views";
@@ -14,35 +15,70 @@ function text(form: FormData, name: string): string {
   return String(form.get(name) ?? "").trim();
 }
 
-export async function signUp(_: string | null, form: FormData): Promise<string | null> {
+/** Sign in or start signing up with a Google ID token. Returns an error message, or redirects. */
+export async function continueWithGoogle(credential: string): Promise<string | null> {
+  const clientId = googleClientId();
+  if (!clientId) return "Login Google belum aktif. Hubungi admin Geromball.";
+  let user;
+  try {
+    user = typeof credential === "string" ? await verifyGoogleToken(credential, clientId) : null;
+  } catch {
+    return "Google sedang tidak bisa dihubungi. Coba lagi sebentar lagi.";
+  }
+  if (!user) return "Akun Google tidak bisa diverifikasi. Pakai akun @gmail.com, lalu coba lagi.";
+
+  const columns = "id,status,google_sub";
+  const bySub = await db().from("clip_clippers").select(columns).eq("google_sub", user.sub).maybeSingle();
+  if (bySub.error) throw bySub.error;
+  let found = bySub.data;
+  if (!found) {
+    const byEmail = await db().from("clip_clippers").select(columns).eq("email", user.email).maybeSingle();
+    if (byEmail.error) throw byEmail.error;
+    found = byEmail.data;
+    if (found?.google_sub) return "Email ini sudah terhubung ke akun Google lain. Hubungi admin Geromball.";
+  }
+  if (!found) {
+    await setPendingSignUp(user);
+    redirect("/clip/daftar");
+  }
+  if (found.status !== "active") return "Akun ini dinonaktifkan. Hubungi admin Geromball.";
+  if (!found.google_sub) {
+    // Signed up with a password before Google sign-in: whoever set it never proved the address, so drop it.
+    const { error } = await db()
+      .from("clip_clippers")
+      .update({ google_sub: user.sub, email_verified_at: new Date().toISOString(), password_hash: null })
+      .eq("id", found.id);
+    if (error) throw error;
+  }
+  await setClipSession(found.id);
+  redirect("/clip");
+}
+
+/** Second step for a new clipper: the Gmail address is already verified, the rest is typed in. */
+export async function finishSignUp(_: string | null, form: FormData): Promise<string | null> {
+  const user = await pendingSignUp();
+  if (!user) return "Waktu pendaftaran habis. Muat ulang halaman, lalu lanjut dengan Google lagi.";
   const name = text(form, "name");
-  const email = text(form, "email").toLowerCase();
   const phone = text(form, "phone");
-  const password = String(form.get("password") ?? "");
-  if (!name || !email || !phone) return "Nama, email, dan nomor WhatsApp wajib diisi.";
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return "Format email tidak valid.";
-  if (password.length < 8) return "Password minimal 8 karakter.";
+  if (!name || !phone) return "Nama dan nomor WhatsApp wajib diisi.";
   const { data, error } = await db()
     .from("clip_clippers")
-    .insert({ name, email, phone, password_hash: hashPassword(password) })
+    .insert({ name, phone, email: user.email, google_sub: user.sub, email_verified_at: new Date().toISOString() })
     .select("id")
     .single();
   if (error) {
-    if (error.code === "23505") return "Email ini sudah terdaftar. Silakan masuk.";
+    if (error.code === "23505") return "Gmail ini sudah terdaftar. Silakan masuk.";
     throw error;
   }
+  await clearPendingSignUp();
   await setClipSession(data.id);
   redirect("/clip");
 }
 
-export async function signIn(_: string | null, form: FormData): Promise<string | null> {
-  const email = text(form, "email").toLowerCase();
-  const password = String(form.get("password") ?? "");
-  const { data } = await db().from("clip_clippers").select("id,password_hash,status").eq("email", email).maybeSingle();
-  if (!data || !checkPassword(password, data.password_hash)) return "Email atau password salah.";
-  if (data.status !== "active") return "Akun ini dinonaktifkan. Hubungi admin Geromball.";
-  await setClipSession(data.id);
-  redirect("/clip");
+/** Start over with another Google account. */
+export async function cancelSignUp() {
+  await clearPendingSignUp();
+  redirect("/clip/daftar");
 }
 
 export async function signOut() {
