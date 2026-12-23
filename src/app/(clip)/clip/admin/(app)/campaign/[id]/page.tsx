@@ -34,7 +34,7 @@ export default async function ClipCampaignPage({
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ status?: string; ubah?: string }>;
+  searchParams: Promise<{ status?: string; ubah?: string; kurang?: string }>;
 }) {
   await requireClipAdmin();
   const cid = Number((await params).id);
@@ -83,6 +83,10 @@ export default async function ClipCampaignPage({
         </div>
         <StatusDot tone={c.status === "active" ? "good" : c.status === "paused" ? "warn" : "muted"}>{STATUS_LABEL[c.status]}</StatusDot>
       </div>
+
+      {query.kurang && c.status === "draft" && (
+        <p role="alert" className="rounded-2xl bg-subtle px-4 py-3 text-sm text-warn">Belum bisa berjalan: isi budget dan minimal satu tarif dulu. Campaign disimpan sebagai Draft.</p>
+      )}
 
       <div className="grid gap-4 lg:grid-cols-3">
         <div className="rounded-3xl bg-surface p-5 lg:col-span-2">
