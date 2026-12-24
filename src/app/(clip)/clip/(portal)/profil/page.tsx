@@ -74,9 +74,11 @@ export default async function ClipperProfile() {
         </div>
       </Card>
 
-      <Card title="Data diri dan rekening" subtitle={`Akun: ${me.email}. Penghasilan ditransfer ke rekening atau e-wallet ini.`}>
-        <ProfileForm defaults={me} />
-      </Card>
+      <div id="rekening">
+        <Card title="Data diri dan rekening" subtitle={`Akun: ${me.email}. Penghasilan ditransfer ke rekening atau e-wallet ini.`}>
+          <ProfileForm defaults={me} />
+        </Card>
+      </div>
     </div>
   );
 }

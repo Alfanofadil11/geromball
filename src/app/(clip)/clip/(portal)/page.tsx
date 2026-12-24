@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { requireClipper } from "@/lib/clip/auth";
-import { campaignSummaries, clipperOverview } from "@/lib/clip/data";
+import { campaignSummaries, clipperAccounts, clipperOverview } from "@/lib/clip/data";
 import { PLATFORM_LABEL, type Platform } from "@/lib/clip/links";
 import { rupiah } from "@/lib/clip/earnings";
 import { fmt } from "@/lib/dashboard/metrics";
@@ -9,6 +9,7 @@ import BudgetBar from "@/components/clip/BudgetBar";
 import VideoThumb from "@/components/clip/VideoThumb";
 import CountUp from "@/components/clip/CountUp";
 import StatusDot from "@/components/clip/StatusDot";
+import SubmitGuide from "@/components/clip/SubmitGuide";
 import { Card, TableFrame, td, tdR, th, thR, theadRow, tr } from "@/app/(dashboard)/dashboard/(app)/ui";
 import { withdrawClip } from "../actions";
 
@@ -23,7 +24,11 @@ const STATUS: Record<string, { text: string; tone: "muted" | "good" | "bad" }> =
 
 export default async function ClipperHome() {
   const me = await requireClipper();
-  const [campaigns, mine] = await Promise.all([campaignSummaries(["active"]), clipperOverview(me.id)]);
+  const [campaigns, mine, accounts] = await Promise.all([campaignSummaries(["active"]), clipperOverview(me.id), clipperAccounts(me.id)]);
+  const platforms = [...new Set(campaigns.flatMap((s) => Object.keys(s.campaign.rates) as Platform[]))];
+  const handles = accounts.filter((a) => a.verified_at && (platforms.length === 0 || platforms.includes(a.platform))).map((a) => a.handle);
+  const ready = handles.length > 0 && !!me.email_verified_at && !!me.payout_account;
+  const guide = <SubmitGuide open={!ready} platforms={platforms} handles={handles} emailVerified={!!me.email_verified_at} hasPayout={!!me.payout_account} />;
   const owed = Math.max(0, mine.earned - mine.paid);
   const monthYear = new Date().toLocaleDateString("id-ID", { month: "long", year: "numeric", timeZone: "Asia/Jakarta" });
 
@@ -33,6 +38,9 @@ export default async function ClipperHome() {
         <h1 className="text-4xl md:text-5xl">Campaign {monthYear}</h1>
         <p className="mt-2 text-ink-soft">Pilih campaign, potong klip dari video YouTube-nya, posting di akunmu, lalu submit link-nya. Kamu dibayar per 1.000 views setelah klip disetujui.</p>
       </div>
+
+      {/* on top while something is left to set up, folded below the figures after that */}
+      {!ready && guide}
 
       {/* scoreboard: one figure that matters (what we still owe you), the rest beside it */}
       <section className="grid gap-6 border-y border-line py-6 md:grid-cols-[1.4fr_repeat(3,1fr)] md:gap-0 md:divide-x md:divide-line">
@@ -53,6 +61,8 @@ export default async function ClipperHome() {
           </div>
         ))}
       </section>
+
+      {ready && guide}
 
       <Card title="Campaign aktif" subtitle={campaigns.length ? "Budget yang sudah terpakai tidak bisa dipakai lagi, jadi submit lebih awal." : undefined}>
         {campaigns.length === 0 ? (
