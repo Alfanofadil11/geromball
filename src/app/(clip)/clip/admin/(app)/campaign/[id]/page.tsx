@@ -78,7 +78,7 @@ export default async function ClipCampaignPage({
             {(Object.entries(c.rates) as [Platform, number][]).map(([p, r]) => `${PLATFORM_LABEL[p]} ${rupiah(r)}/1K`).join(" · ") || "Tarif belum diisi"}
             {` · min ${rupiah(c.min_payout)}`}
             {c.max_payout ? ` · maks ${rupiah(c.max_payout)} per klip` : ""}
-            {` · views dikunci H+${c.lock_days}`}
+            {` · views dikunci H+${c.lock_days}${c.end_date ? ` atau setelah ${fmt.d(c.end_date)}` : ""}`}
           </p>
         </div>
         <StatusDot tone={c.status === "active" ? "good" : c.status === "paused" ? "warn" : "muted"}>{STATUS_LABEL[c.status]}</StatusDot>
@@ -106,7 +106,7 @@ export default async function ClipCampaignPage({
 
       <Card
         title="Klip"
-        subtitle="Views TikTok ditarik otomatis pada H+1, H+3, H+7 dan saat dikunci. Instagram, X, dan YouTube diisi manual lewat Ubah."
+        subtitle="Views TikTok ditarik otomatis tiap hari sampai dikunci atau campaign selesai. Instagram, X, dan YouTube diisi manual lewat Ubah."
         action={
           eligible > 0 && (
             <form action={approveEligible}>
@@ -251,7 +251,7 @@ function ClipRow({ s, e }: { s: Submission; e?: Earning }) {
       <td className={tdR}>
         <div className="font-semibold">{s.views.toLocaleString("id-ID")}</div>
         <div className="text-xs text-faint" title={s.views_error ?? undefined}>
-          {s.views_error ? <span className="text-bad">{s.views_error.startsWith("Video tidak bisa dilihat publik") ? "video privat" : "gagal tarik"}</span> : s.views_checked_at ? `cek ${fmt.d(s.views_checked_at)}` : "belum dicek"}
+          {s.views_error ? <span className="text-bad">{s.views_error.startsWith("Video tidak bisa dilihat publik") ? "privat / dihapus" : "gagal tarik"}</span> : s.views_checked_at ? `cek ${fmt.d(s.views_checked_at)}` : "belum dicek"}
           {s.locked && " · terkunci"}
         </div>
       </td>

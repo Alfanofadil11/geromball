@@ -2,13 +2,13 @@ import "server-only";
 import { db } from "@/lib/dashboard/db";
 import { readBio } from "./social";
 import { jakartaDay, readTikTok, type TikTokStats } from "./tiktok-stats";
-import { dueForViews, shouldLock } from "./views-schedule";
+import { dueForViews, shouldLock, type LockTerms } from "./views-schedule";
 
 // Runs on Vercel, so no office computer has to stay on: once right after a clip is submitted, and
 // a few times a day from the cron in vercel.json. When TikTok blocks the server and APIFY_TOKEN is
 // set, Apify reads the clip instead (about $0.003 per clip).
 
-const HIDDEN = "Video tidak bisa dilihat publik (akun atau video privat). Ubah ke publik supaya views terbaca.";
+const HIDDEN = "Video tidak bisa dilihat publik (dihapus, atau akun/video privat). Ubah ke publik supaya views terbaca.";
 const APIFY_ACTOR = "clockworks~tiktok-video-scraper";
 const BUDGET_MS = 200_000;
 
@@ -24,7 +24,7 @@ interface Row {
 }
 const COLUMNS = "id,campaign_id,video_id,account,status,posted_at,created_at,views_checked_at";
 
-async function save(s: Row, lockDays: number, v: TikTokStats, source: "yt-dlp" | "apify") {
+async function save(s: Row, terms: LockTerms, v: TikTokStats, source: "yt-dlp" | "apify") {
   const posted = s.posted_at ?? v.posted_at;
   const wrongOwner = v.owner !== null && s.account !== null && v.owner !== s.account.toLowerCase();
   const { error } = await db()
@@ -36,7 +36,7 @@ async function save(s: Row, lockDays: number, v: TikTokStats, source: "yt-dlp" |
       posted_at: posted,
       views_checked_at: new Date().toISOString(),
       views_error: null,
-      locked: shouldLock(posted, lockDays, jakartaDay(new Date())),
+      locked: shouldLock(posted, terms, jakartaDay(new Date())),
       ...(v.owner && s.account ? { owner_checked: wrongOwner ? "mismatch" : "ok" } : {}),
       ...(wrongOwner && s.status === "pending"
         ? { status: "rejected", reject_reason: `Video diposting oleh @${v.owner}, bukan dari akun terverifikasi @${s.account}` }
@@ -74,7 +74,7 @@ async function apify(ids: string[]): Promise<Map<string, TikTokStats>> {
   return out;
 }
 
-async function pull(rows: Row[], lockDays: Map<number, number>, deadline: number) {
+async function pull(rows: Row[], terms: Map<number, LockTerms>, deadline: number) {
   const blocked: { s: Row; detail: string }[] = [];
   const fail = (s: Row, message: string) => db().from("clip_submissions").update({ views_error: message.slice(0, 300) }).eq("id", s.id);
   let done = 0, hidden = 0, next = 0;
@@ -84,7 +84,7 @@ async function pull(rows: Row[], lockDays: Map<number, number>, deadline: number
         const s = rows[next++];
         const r = await readTikTok(s.video_id);
         if (r.ok) {
-          await save(s, lockDays.get(s.campaign_id) ?? 14, r.stats, "yt-dlp");
+          await save(s, terms.get(s.campaign_id)!, r.stats, "yt-dlp");
           done++;
         } else if (r.reason === "hidden") {
           await fail(s, HIDDEN);
@@ -103,7 +103,7 @@ async function pull(rows: Row[], lockDays: Map<number, number>, deadline: number
   for (const { s, detail } of blocked) {
     const v = paid.get(s.video_id);
     if (v) {
-      await save(s, lockDays.get(s.campaign_id) ?? 14, v, "apify");
+      await save(s, terms.get(s.campaign_id)!, v, "apify");
       done++;
     } else {
       await fail(s, `TikTok belum bisa dibaca otomatis (${detail}). Dicoba lagi pada jadwal berikutnya.`);
@@ -148,9 +148,9 @@ async function verifyAccounts(deadline: number) {
 export async function runClipViews() {
   const start = Date.now();
   const accounts = await verifyAccounts(start + 60_000);
-  const { data: campaigns, error } = await db().from("clip_campaigns").select("id,lock_days");
+  const { data: campaigns, error } = await db().from("clip_campaigns").select("id,lock_days,end_date,status");
   if (error) throw error;
-  const lockDays = new Map((campaigns ?? []).map((c) => [c.id as number, c.lock_days as number]));
+  const terms = new Map((campaigns ?? []).map((c) => [c.id as number, c as LockTerms]));
   const rows: Row[] = [];
   for (let from = 0; ; from += 1000) {
     const res = await db().from("clip_submissions").select(COLUMNS).eq("platform", "tiktok").eq("locked", false).neq("status", "rejected").order("id").range(from, from + 999);
@@ -160,10 +160,10 @@ export async function runClipViews() {
   }
   const today = jakartaDay(new Date());
   const due = rows
-    .filter((s) => dueForViews(s, lockDays.get(s.campaign_id) ?? 14, today))
+    .filter((s) => terms.has(s.campaign_id) && dueForViews(s.views_checked_at, today))
     // longest unread first, so a long queue still gets through over the day
     .sort((a, b) => (a.views_checked_at ?? "").localeCompare(b.views_checked_at ?? ""));
-  return { accounts, clips: await pull(due, lockDays, start + BUDGET_MS) };
+  return { accounts, clips: await pull(due, terms, start + BUDGET_MS) };
 }
 
 /** First reading, right after a clip is submitted. */
@@ -171,6 +171,7 @@ export async function readNewClip(submissionId: number) {
   const { data } = await db().from("clip_submissions").select(COLUMNS).eq("id", submissionId).maybeSingle();
   if (!data) return;
   const s = data as Row;
-  const { data: c } = await db().from("clip_campaigns").select("lock_days").eq("id", s.campaign_id).maybeSingle();
-  await pull([s], new Map([[s.campaign_id, c?.lock_days ?? 14]]), Date.now() + 30_000);
+  const { data: c } = await db().from("clip_campaigns").select("lock_days,end_date,status").eq("id", s.campaign_id).maybeSingle();
+  if (!c) return;
+  await pull([s], new Map([[s.campaign_id, c as LockTerms]]), Date.now() + 30_000);
 }

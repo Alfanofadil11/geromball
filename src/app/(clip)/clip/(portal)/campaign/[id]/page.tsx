@@ -53,7 +53,7 @@ export default async function ClipperCampaign({ params }: { params: Promise<{ id
             ))}
           </div>
           <div className="mt-3 text-xs opacity-80">
-            Minimum {rupiah(c.min_payout)} per klip{c.max_payout ? `, maksimum ${rupiah(c.max_payout)}` : ""}. Views dihitung sampai {c.lock_days} hari setelah posting.
+            Minimum {rupiah(c.min_payout)} per klip{c.max_payout ? `, maksimum ${rupiah(c.max_payout)}` : ""}. Views dihitung sampai {c.lock_days} hari setelah posting{c.end_date ? " atau sampai campaign selesai, mana yang lebih dulu" : ""}.
             {example !== null && firstPlatform ? ` Contoh: 50.000 views di ${PLATFORM_LABEL[firstPlatform]} = ${rupiah(example)}.` : ""}
           </div>
         </div>
