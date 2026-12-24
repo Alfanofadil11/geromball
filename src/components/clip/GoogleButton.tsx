@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useTransition } from "react";
-import { continueWithGoogle } from "@/app/(clip)/clip/actions";
+import { continueWithGoogle, verifyEmailWithGoogle } from "@/app/(clip)/clip/actions";
 
 interface GoogleId {
   initialize(o: { client_id: string; callback: (r: { credential: string }) => void; ux_mode: "popup" }): void;
@@ -16,7 +16,7 @@ declare global {
 const SRC = "https://accounts.google.com/gsi/client";
 
 /** Google's own button. It hands us a signed token, which the server verifies. */
-export default function GoogleButton({ clientId }: { clientId: string }) {
+export default function GoogleButton({ clientId, verify }: { clientId: string; verify: boolean }) {
   const box = useRef<HTMLDivElement>(null);
   const [error, setError] = useState<string | null>(null);
   const [inApp, setInApp] = useState(false);
@@ -32,7 +32,7 @@ export default function GoogleButton({ clientId }: { clientId: string }) {
         ux_mode: "popup",
         callback: ({ credential }) =>
           start(async () => {
-            setError(await continueWithGoogle(credential));
+            setError(await (verify ? verifyEmailWithGoogle : continueWithGoogle)(credential));
           }),
       });
       box.current.replaceChildren();
@@ -59,7 +59,7 @@ export default function GoogleButton({ clientId }: { clientId: string }) {
       script.removeEventListener("load", draw);
       script.removeEventListener("error", failed);
     };
-  }, [clientId]);
+  }, [clientId, verify]);
 
   return (
     <div className="mt-6 space-y-3">

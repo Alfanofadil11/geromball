@@ -1,12 +1,14 @@
 import "server-only";
-import { createHmac, timingSafeEqual } from "node:crypto";
+import { createHmac, randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { db } from "@/lib/dashboard/db";
 import type { GoogleUser } from "./google";
 
-// Clippers sign in with Google (see google.ts). The session is a signed, expiring cookie that
-// carries the clipper id; it is separate from the internal dashboard's password cookie.
+// Clippers sign in with email + password or with Google (see google.ts). A typed-in address proves
+// nothing, so it stays unverified until Google confirms it, and an unverified clipper is not paid.
+// The session is a signed, expiring cookie that carries the clipper id; it is separate from the
+// internal dashboard's password cookie.
 export const CLIP_COOKIE = "gb_clip";
 const DAYS = 30;
 
@@ -25,14 +27,14 @@ export function makeClipSession(clipperId: number, now = Date.now()): string {
   return `${payload}.${sign(payload)}`;
 }
 
-export function readClipSession(value: string | undefined, now = Date.now()): number | null {
+export function readClipSession(value: string | undefined, now = Date.now()): { id: number; issuedAt: number } | null {
   if (!value) return null;
   const [id, expires, mac] = value.split(".");
   if (!id || !expires || !mac || Number(expires) < now) return null;
   const expected = Buffer.from(sign(`${id}.${expires}`));
   const given = Buffer.from(mac);
   if (expected.length !== given.length || !timingSafeEqual(expected, given)) return null;
-  return Number(id);
+  return { id: Number(id), issuedAt: Number(expires) - DAYS * 86_400_000 };
 }
 
 export async function setClipSession(clipperId: number) {
@@ -47,6 +49,21 @@ export async function setClipSession(clipperId: number) {
 
 export async function clearClipSession() {
   (await cookies()).delete({ name: CLIP_COOKIE, path: "/" });
+}
+
+export function hashPassword(password: string): string {
+  const salt = randomBytes(16);
+  const hash = scryptSync(password, salt, 32);
+  return `scrypt$${salt.toString("base64url")}$${hash.toString("base64url")}`;
+}
+
+/** False for an account without a password (it signs in with Google). */
+export function checkPassword(password: string, stored: string | null): boolean {
+  const [scheme, salt, hash] = (stored ?? "").split("$");
+  if (scheme !== "scrypt" || !salt || !hash) return false;
+  const expected = Buffer.from(hash, "base64url");
+  const given = scryptSync(password, Buffer.from(salt, "base64url"), expected.length);
+  return timingSafeEqual(expected, given);
 }
 
 // Between "Lanjut dengan Google" and the name + WhatsApp step, the verified Google user waits in a
@@ -89,18 +106,20 @@ export interface Clipper {
   kind: "community" | "internal";
   status: "active" | "blocked";
   created_at: string;
-  /** set once Google confirmed the address; without it the clipper cannot get in */
+  /** set once Google confirmed the address; without it the clipper can submit but is not paid */
   email_verified_at: string | null;
 }
 
 export const CLIPPER_COLUMNS = "id,name,email,phone,payout_method,payout_account,kind,status,created_at,email_verified_at";
 
-/** The signed-in clipper with a verified Gmail address, or null. */
+/** The signed-in clipper, or null. */
 export async function currentClipper(): Promise<Clipper | null> {
-  const id = readClipSession((await cookies()).get(CLIP_COOKIE)?.value);
-  if (!id) return null;
-  const { data } = await db().from("clip_clippers").select(CLIPPER_COLUMNS).eq("id", id).maybeSingle();
-  if (!data || data.status !== "active" || !data.email_verified_at) return null;
+  const session = readClipSession((await cookies()).get(CLIP_COOKIE)?.value);
+  if (!session) return null;
+  const { data } = await db().from("clip_clippers").select(CLIPPER_COLUMNS).eq("id", session.id).maybeSingle();
+  if (!data || data.status !== "active") return null;
+  // Sessions from before the address was proven may belong to someone who only typed it in.
+  if (data.email_verified_at && session.issuedAt < Date.parse(data.email_verified_at)) return null;
   return data as Clipper;
 }
 

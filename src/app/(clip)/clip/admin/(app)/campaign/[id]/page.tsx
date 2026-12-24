@@ -144,7 +144,7 @@ export default async function ClipCampaignPage({
         )}
       </Card>
 
-      <Card title="Clipper & pembayaran" subtitle="Earnings dihitung dari klip yang disetujui. Catat transfer di sini setelah dibayar.">
+      <Card title="Clipper & pembayaran" subtitle="Earnings dihitung dari klip yang disetujui. Catat transfer di sini setelah dibayar. Clipper yang emailnya belum terverifikasi belum bisa dibayar.">
         {clippers.length === 0 ? (
           <p className="text-sm text-faint">Belum ada clipper di campaign ini.</p>
         ) : (
@@ -174,12 +174,12 @@ export default async function ClipCampaignPage({
                     <td className={tdR}>{rupiah(r.paid)}</td>
                     <td className={`${tdR} ${owed > 0 ? "font-semibold" : "text-faint"}`}>{rupiah(owed)}</td>
                     <td className={td}>
-                      <form action={addPayout} className="flex items-center gap-2">
+                      {!r.verified ? <span className="text-sm text-warn">Email belum diverifikasi</span> : <form action={addPayout} className="flex items-center gap-2">
                         <input type="hidden" name="campaign_id" value={c.id} />
                         <input type="hidden" name="clipper_id" value={r.clipper_id} />
                         <input name="amount" inputMode="numeric" defaultValue={owed > 0 ? owed.toLocaleString("id-ID") : ""} placeholder="Jumlah" aria-label="Jumlah transfer" className={`${small} w-32`} />
                         <SubmitButton className={`${btnGhost} px-3 py-1.5`}>Dibayar</SubmitButton>
-                      </form>
+                      </form>}
                     </td>
                   </tr>
                 );
