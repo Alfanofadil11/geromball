@@ -5,7 +5,7 @@ import { jakartaDay, readTikTok, type TikTokStats } from "./tiktok-stats";
 import { dueForViews, shouldLock, type LockTerms } from "./views-schedule";
 
 // Runs on Vercel, so no office computer has to stay on: once right after a clip is submitted, and
-// a few times a day from the cron in vercel.json. When TikTok blocks the server and APIFY_TOKEN is
+// a few times a day from the cron in vercel.json, and when the admin asks for it. When TikTok blocks the server and APIFY_TOKEN is
 // set, Apify reads the clip instead (about $0.003 per clip).
 
 const HIDDEN = "Video tidak bisa dilihat publik (dihapus, atau akun/video privat). Ubah ke publik supaya views terbaca.";
@@ -145,25 +145,44 @@ async function verifyAccounts(deadline: number) {
   return { checked, verified };
 }
 
+/** TikTok clips whose views are not final yet, of one campaign or of all. */
+async function openClips(campaignId?: number): Promise<Row[]> {
+  const rows: Row[] = [];
+  for (let from = 0; ; from += 1000) {
+    let q = db().from("clip_submissions").select(COLUMNS).eq("platform", "tiktok").eq("locked", false).neq("status", "rejected");
+    if (campaignId !== undefined) q = q.eq("campaign_id", campaignId);
+    const res = await q.order("id").range(from, from + 999);
+    if (res.error) throw res.error;
+    rows.push(...((res.data ?? []) as Row[]));
+    if ((res.data ?? []).length < 1000) return rows;
+  }
+}
+
+// longest unread first, so a long queue still gets through
+const oldestFirst = (a: Row, b: Row) => (a.views_checked_at ?? "").localeCompare(b.views_checked_at ?? "");
+
 export async function runClipViews() {
   const start = Date.now();
   const accounts = await verifyAccounts(start + 60_000);
   const { data: campaigns, error } = await db().from("clip_campaigns").select("id,lock_days,end_date,status");
   if (error) throw error;
   const terms = new Map((campaigns ?? []).map((c) => [c.id as number, c as LockTerms]));
-  const rows: Row[] = [];
-  for (let from = 0; ; from += 1000) {
-    const res = await db().from("clip_submissions").select(COLUMNS).eq("platform", "tiktok").eq("locked", false).neq("status", "rejected").order("id").range(from, from + 999);
-    if (res.error) throw res.error;
-    rows.push(...((res.data ?? []) as Row[]));
-    if ((res.data ?? []).length < 1000) break;
-  }
+  const rows = await openClips();
   const today = jakartaDay(new Date());
   const due = rows
     .filter((s) => terms.has(s.campaign_id) && dueForViews(s.views_checked_at, today))
-    // longest unread first, so a long queue still gets through over the day
-    .sort((a, b) => (a.views_checked_at ?? "").localeCompare(b.views_checked_at ?? ""));
+    .sort(oldestFirst);
   return { accounts, clips: await pull(due, terms, start + BUDGET_MS) };
+}
+
+/** The admin's "Perbarui views": one campaign now, whatever was read today. Clips read in the last minute are left alone. */
+export async function refreshCampaignViews(campaignId: number) {
+  const start = Date.now();
+  const { data: c, error } = await db().from("clip_campaigns").select("lock_days,end_date,status").eq("id", campaignId).maybeSingle();
+  if (error) throw error;
+  if (!c) throw new Error(`campaign ${campaignId} not found`);
+  const rows = (await openClips(campaignId)).filter((s) => !s.views_checked_at || start - Date.parse(s.views_checked_at) > 60_000).sort(oldestFirst);
+  return pull(rows, new Map([[campaignId, c as LockTerms]]), start + BUDGET_MS);
 }
 
 /** First reading, right after a clip is submitted. */
