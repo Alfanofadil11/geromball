@@ -14,6 +14,7 @@ import { db } from "@/lib/dashboard/db";
 import { runSync } from "@/lib/dashboard/sync";
 import { campaignDetail } from "@/lib/clip/data";
 import { PLATFORMS } from "@/lib/clip/links";
+import { refreshCampaignViews } from "@/lib/clip/views";
 
 // Admin side of Geromball Rewards. Every function checks the Geromball Rewards admin session first.
 
@@ -229,6 +230,22 @@ export async function setClipViews(form: FormData) {
   if (error) throw error;
   await db().from("clip_view_snapshots").insert({ submission_id: sid, views, source: "manual" });
   done();
+}
+
+/** Read the TikTok views of one campaign now, then say on the page how it went. */
+export async function refreshViews(form: FormData) {
+  await requireClipAdmin();
+  const cid = id(form, "campaign_id");
+  let outcome: string;
+  try {
+    const r = await refreshCampaignViews(cid);
+    outcome = `${r.done}-${r.due}`;
+  } catch (e) {
+    console.error("refresh views failed", e);
+    outcome = "gagal";
+  }
+  done();
+  redirect(`/clip/admin/campaign/${cid}?${new URLSearchParams({ status: text(form, "status") ?? "all", views: outcome })}`);
 }
 
 export async function removeClip(form: FormData) {

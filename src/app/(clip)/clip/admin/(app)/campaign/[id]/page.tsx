@@ -11,7 +11,7 @@ import StatusDot from "@/components/clip/StatusDot";
 import CountUp from "@/components/clip/CountUp";
 import BudgetBar from "@/components/clip/BudgetBar";
 import VideoThumb from "@/components/clip/VideoThumb";
-import { addPayout, approveEligible, removeClip, removePayout, reviewClip, setClipViews, updateClipCampaign } from "../../../actions";
+import { addPayout, approveEligible, refreshViews, removeClip, removePayout, reviewClip, setClipViews, updateClipCampaign } from "../../../actions";
 import { IconCheck, IconChevronLeft, IconTrash } from "@/app/(dashboard)/dashboard/(app)/icons";
 import SubmitButton from "@/app/(dashboard)/dashboard/(app)/SubmitButton";
 import { Card, Stat, TableFrame, btnGhost, btnPrimary, td, tdR, th, thR, theadRow, tr } from "@/app/(dashboard)/dashboard/(app)/ui";
@@ -19,6 +19,8 @@ import CampaignForm from "../../CampaignForm";
 
 export const metadata: Metadata = { title: "Clip campaign" };
 export const dynamic = "force-dynamic";
+// "Perbarui views" opens every clip on TikTok
+export const maxDuration = 300;
 
 const FILTERS = [
   { key: "pending", label: "Menunggu review" },
@@ -34,7 +36,7 @@ export default async function ClipCampaignPage({
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ status?: string; ubah?: string; kurang?: string }>;
+  searchParams: Promise<{ status?: string; ubah?: string; kurang?: string; views?: string }>;
 }) {
   await requireClipAdmin();
   const cid = Number((await params).id);
@@ -56,6 +58,9 @@ export default async function ClipCampaignPage({
     recentSourceVideos(),
   ]);
   const names = new Map(clippers.map((r) => [r.clipper_id, r.name]));
+  const lastRead = subs.reduce((a, s) => (s.platform === "tiktok" && s.views_checked_at && s.views_checked_at > a ? s.views_checked_at : a), "");
+  const refreshable = subs.some((s) => s.platform === "tiktok" && s.status !== "rejected" && !s.locked);
+  const [readOk, readDue] = (query.views ?? "").split("-").map(Number);
   const cpm = views > 0 ? (d.used / views) * 1000 : null;
 
   return (
@@ -123,6 +128,23 @@ export default async function ClipCampaignPage({
             </Link>
           ))}
         </div>
+        {refreshable && (
+          <form action={refreshViews} className="mb-4 flex flex-wrap items-center gap-3 text-sm">
+            <input type="hidden" name="campaign_id" value={c.id} />
+            <input type="hidden" name="status" value={filter} />
+            <SubmitButton className={btnGhost} pendingText="Membaca dari TikTok…">Perbarui views</SubmitButton>
+            {query.views === "gagal" ? (
+              <span role="alert" className="text-bad">Views gagal diperbarui. Coba lagi sebentar lagi.</span>
+            ) : readDue === 0 ? (
+              <span className="text-ink-soft">Views baru saja dibaca. Coba lagi setelah satu menit.</span>
+            ) : readDue > 0 && readOk === readDue ? (
+              <span className="text-good">{readOk} klip diperbarui.</span>
+            ) : readDue > 0 ? (
+              <span className="text-warn">{readOk} dari {readDue} klip diperbarui. Alasannya ada di klip yang belum terbaca.</span>
+            ) : null}
+            {lastRead && <span className="text-faint">Terakhir dibaca {new Date(lastRead).toLocaleString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jakarta" })} WIB</span>}
+          </form>
+        )}
         {shown.length === 0 ? (
           <p className="text-sm text-faint">Tidak ada klip di sini.</p>
         ) : (
