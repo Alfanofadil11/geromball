@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { requireClipper } from "@/lib/clip/auth";
-import { campaignSummaries, clipperOverview, videoKind } from "@/lib/clip/data";
+import { campaignSummaries, clipperOverview } from "@/lib/clip/data";
 import { PLATFORM_LABEL, type Platform } from "@/lib/clip/links";
 import { rupiah } from "@/lib/clip/earnings";
 import { fmt } from "@/lib/dashboard/metrics";
@@ -64,7 +64,7 @@ export default async function ClipperHome() {
                 <div className="flex gap-3">
                   <VideoThumb video={s.campaign.video} className="h-20 w-36" />
                   <div className="min-w-0 flex-1">
-                    <div className="text-xs text-faint">{videoKind(s.campaign.video)}{s.campaign.brand && s.campaign.brand !== "Geromball" ? ` · ${s.campaign.brand}` : ""}</div>
+                    <div className="text-xs text-faint">Video YouTube{s.campaign.brand && s.campaign.brand !== "Geromball" ? ` · ${s.campaign.brand}` : ""}</div>
                     <div className="mt-1 line-clamp-3 font-semibold leading-snug tracking-tight">{s.campaign.name}</div>
                   </div>
                 </div>
