@@ -39,6 +39,7 @@ export default async function ClipperHome() {
         <div className="md:pr-8">
           <div className="text-sm text-ink-soft">Belum dibayar</div>
           <div className="mt-2 text-3xl tabular-nums text-accent"><CountUp value={owed} format="rupiah" /></div>
+          {!me.email_verified_at && <Link href="/clip/profil#email" className="mt-2 block text-xs text-warn underline hover:text-ink">Verifikasi email dulu supaya bisa dibayar</Link>}
           {!me.payout_account && <Link href="/clip/profil" className="mt-2 inline-block text-xs text-ink-soft underline hover:text-ink">Isi rekening dulu supaya bisa dibayar</Link>}
         </div>
         {[

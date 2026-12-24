@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import GoogleSignIn from "@/components/clip/GoogleSignIn";
 import { requireClipper } from "@/lib/clip/auth";
 import { clipperAccounts } from "@/lib/clip/data";
 import { PLATFORM_LABEL } from "@/lib/clip/links";
@@ -16,6 +17,23 @@ export default async function ClipperProfile() {
   return (
     <div className="space-y-6">
       <h1 className="text-4xl md:text-5xl">Profil & pembayaran</h1>
+
+      <div id="email">
+        {me.email_verified_at ? (
+          <Card title="Email">
+            <p className="break-words text-sm text-good">✓ {me.email} terverifikasi</p>
+          </Card>
+        ) : (
+          <Card title="Verifikasi email" subtitle="Wajib sebelum penghasilanmu bisa dibayar. Kamu tetap bisa submit klip sebelum verifikasi.">
+            <p className="break-words text-sm text-ink-soft">
+              {me.email.endsWith("@gmail.com")
+                ? `Klik tombol di bawah, lalu pilih ${me.email}.`
+                : `Klik tombol di bawah, lalu pilih Gmail aktifmu. Gmail itu akan menggantikan ${me.email} sebagai email akunmu.`}
+            </p>
+            <div className="max-w-sm"><GoogleSignIn verify /></div>
+          </Card>
+        )}
+      </div>
 
       <Card
         title="Akun media sosial"

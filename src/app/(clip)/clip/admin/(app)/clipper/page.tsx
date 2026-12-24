@@ -59,7 +59,7 @@ export default async function AdminClippers() {
                 return (
                   <tr key={c.id} className={tr}>
                     <td className={td}><div className="font-medium">{c.name}</div><div className="text-xs text-faint">sejak {fmt.d(c.created_at)}</div></td>
-                    <td className={td}><div>{c.email}</div><div className={`text-xs ${c.email_verified_at ? "text-good" : "text-faint"}`}>{c.email_verified_at ? "✓ Gmail terverifikasi" : "Gmail belum diverifikasi"}</div><div className="text-xs text-faint">{c.phone ?? "–"}</div></td>
+                    <td className={td}><div>{c.email}</div><div className={`text-xs ${c.email_verified_at ? "text-good" : "text-faint"}`}>{c.email_verified_at ? "✓ Email terverifikasi" : "Email belum diverifikasi"}</div><div className="text-xs text-faint">{c.phone ?? "–"}</div></td>
                     <td className={td}>
                       <div className="space-y-1">
                         {(accountsOf.get(c.id) ?? []).map((a) => (

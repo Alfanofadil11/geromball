@@ -4,8 +4,8 @@ import { redirect } from "next/navigation";
 import { after } from "next/server";
 import { revalidatePath } from "next/cache";
 import { db } from "@/lib/dashboard/db";
-import { clearClipSession, clearPendingSignUp, pendingSignUp, requireClipper, setClipSession, setPendingSignUp } from "@/lib/clip/auth";
-import { googleClientId, verifyGoogleToken } from "@/lib/clip/google";
+import { checkPassword, clearClipSession, clearPendingSignUp, hashPassword, pendingSignUp, requireClipper, setClipSession, setPendingSignUp } from "@/lib/clip/auth";
+import { googleClientId, verifyGoogleToken, type GoogleUser } from "@/lib/clip/google";
 import { campaignDetail, clipperAccounts } from "@/lib/clip/data";
 import { PLATFORM_LABEL, PLATFORMS, parseClipLink, resolveShortLink, tiktokPostedAt, type Platform } from "@/lib/clip/links";
 import { readNewClip } from "@/lib/clip/views";
@@ -15,17 +15,54 @@ function text(form: FormData, name: string): string {
   return String(form.get(name) ?? "").trim();
 }
 
-/** Sign in or start signing up with a Google ID token. Returns an error message, or redirects. */
-export async function continueWithGoogle(credential: string): Promise<string | null> {
+export async function signUp(_: string | null, form: FormData): Promise<string | null> {
+  const name = text(form, "name");
+  const email = text(form, "email").toLowerCase();
+  const phone = text(form, "phone");
+  const password = String(form.get("password") ?? "");
+  if (!name || !email || !phone) return "Nama, email, dan nomor WhatsApp wajib diisi.";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return "Format email tidak valid.";
+  if (password.length < 8) return "Password minimal 8 karakter.";
+  const { data, error } = await db()
+    .from("clip_clippers")
+    .insert({ name, email, phone, password_hash: hashPassword(password) })
+    .select("id")
+    .single();
+  if (error) {
+    if (error.code === "23505") return "Email ini sudah terdaftar. Silakan masuk.";
+    throw error;
+  }
+  await setClipSession(data.id);
+  redirect("/clip");
+}
+
+export async function signIn(_: string | null, form: FormData): Promise<string | null> {
+  const email = text(form, "email").toLowerCase();
+  const password = String(form.get("password") ?? "");
+  const { data, error } = await db().from("clip_clippers").select("id,password_hash,status").eq("email", email).maybeSingle();
+  if (error) throw error;
+  if (!data || !checkPassword(password, data.password_hash)) return "Email atau password salah. Kalau daftar lewat Google, pakai tombol Google di bawah.";
+  if (data.status !== "active") return "Akun ini dinonaktifkan. Hubungi admin Geromball.";
+  await setClipSession(data.id);
+  redirect("/clip");
+}
+
+/** The Google user behind a token, or an error message. */
+async function googleUser(credential: string): Promise<GoogleUser | string> {
   const clientId = googleClientId();
   if (!clientId) return "Login Google belum aktif. Hubungi admin Geromball.";
-  let user;
   try {
-    user = typeof credential === "string" ? await verifyGoogleToken(credential, clientId) : null;
+    const user = typeof credential === "string" ? await verifyGoogleToken(credential, clientId) : null;
+    return user ?? "Akun Google tidak bisa diverifikasi. Pakai akun @gmail.com, lalu coba lagi.";
   } catch {
     return "Google sedang tidak bisa dihubungi. Coba lagi sebentar lagi.";
   }
-  if (!user) return "Akun Google tidak bisa diverifikasi. Pakai akun @gmail.com, lalu coba lagi.";
+}
+
+/** Sign in or start signing up with a Google ID token. Returns an error message, or redirects. */
+export async function continueWithGoogle(credential: string): Promise<string | null> {
+  const user = await googleUser(credential);
+  if (typeof user === "string") return user;
 
   const columns = "id,status,google_sub";
   const bySub = await db().from("clip_clippers").select(columns).eq("google_sub", user.sub).maybeSingle();
@@ -43,10 +80,11 @@ export async function continueWithGoogle(credential: string): Promise<string | n
   }
   if (found.status !== "active") return "Akun ini dinonaktifkan. Hubungi admin Geromball.";
   if (!found.google_sub) {
-    // Signed up with a password before Google sign-in: whoever set it never proved the address, so drop it.
+    // Whoever signed up with this address never proved it, so their password and bank details go;
+    // their open sessions end too (see currentClipper).
     const { error } = await db()
       .from("clip_clippers")
-      .update({ google_sub: user.sub, email_verified_at: new Date().toISOString(), password_hash: null })
+      .update({ google_sub: user.sub, email_verified_at: new Date().toISOString(), password_hash: null, payout_method: null, payout_account: null })
       .eq("id", found.id);
     if (error) throw error;
   }
@@ -54,7 +92,28 @@ export async function continueWithGoogle(credential: string): Promise<string | n
   redirect("/clip");
 }
 
-/** Second step for a new clipper: the Gmail address is already verified, the rest is typed in. */
+/** A signed-in clipper proves their address with Google. The Gmail they pick becomes the account's email. */
+export async function verifyEmailWithGoogle(credential: string): Promise<string | null> {
+  const me = await requireClipper();
+  if (me.email_verified_at) return null;
+  const user = await googleUser(credential);
+  if (typeof user === "string") return user;
+  const { error } = await db()
+    .from("clip_clippers")
+    .update({ email: user.email, google_sub: user.sub, email_verified_at: new Date().toISOString() })
+    .eq("id", me.id)
+    .is("google_sub", null);
+  if (error) {
+    if (error.code === "23505") return `${user.email} sudah dipakai akun clipper lain. Pilih Gmail lain.`;
+    throw error;
+  }
+  await setClipSession(me.id);
+  revalidatePath("/clip", "layout");
+  revalidatePath("/clip/admin", "layout");
+  return null;
+}
+
+/** Second step for a new clipper who came through Google: the Gmail address is already verified, the rest is typed in. */
 export async function finishSignUp(_: string | null, form: FormData): Promise<string | null> {
   const user = await pendingSignUp();
   if (!user) return "Waktu pendaftaran habis. Muat ulang halaman, lalu lanjut dengan Google lagi.";

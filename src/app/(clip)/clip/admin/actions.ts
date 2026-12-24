@@ -242,6 +242,10 @@ export async function addPayout(form: FormData) {
   await requireClipAdmin();
   const amount = num(form, "amount");
   if (!amount) return;
+  // No payout before the clipper has verified their email; the page shows why the form is missing.
+  const { data: clipper, error: readError } = await db().from("clip_clippers").select("email_verified_at").eq("id", id(form, "clipper_id")).maybeSingle();
+  if (readError) throw readError;
+  if (!clipper?.email_verified_at) return done();
   const { error } = await db().from("clip_payouts").insert({
     campaign_id: id(form, "campaign_id"),
     clipper_id: id(form, "clipper_id"),

@@ -71,7 +71,7 @@ export interface Submission {
   account_id: number | null;
   /** TikTok only: whether the video's real poster matched the clipper's verified account */
   owner_checked: "ok" | "mismatch" | null;
-  clipper?: { name: string; kind: string } | null;
+  clipper?: { name: string; kind: string; email_verified_at: string | null } | null;
 }
 
 export interface Payout {
@@ -180,7 +180,7 @@ export async function campaignDetail(id: number): Promise<CampaignDetail | null>
   if (!campaign) return null;
   const [subs, payouts] = await Promise.all([
     all<Submission>((a, b) =>
-      db().from("clip_submissions").select(`${SUB_COLUMNS},clipper:clip_clippers(name,kind)`).eq("campaign_id", id).order("created_at", { ascending: false }).range(a, b),
+      db().from("clip_submissions").select(`${SUB_COLUMNS},clipper:clip_clippers(name,kind,email_verified_at)`).eq("campaign_id", id).order("created_at", { ascending: false }).range(a, b),
     ),
     all<Payout>((a, b) => db().from("clip_payouts").select("id,campaign_id,clipper_id,amount,paid_at,note").eq("campaign_id", id).order("paid_at", { ascending: false }).range(a, b)),
   ]);
@@ -193,6 +193,8 @@ export interface ClipperRow {
   clipper_id: number;
   name: string;
   kind: string;
+  /** only a clipper with a verified email can be paid */
+  verified: boolean;
   clips: number;
   views: number;
   earned: number;
@@ -204,7 +206,7 @@ export function clipperTotals(d: CampaignDetail): ClipperRow[] {
   const rows = new Map<number, ClipperRow>();
   for (const s of d.subs) {
     if (s.status === "rejected") continue;
-    const r = rows.get(s.clipper_id) ?? { clipper_id: s.clipper_id, name: s.clipper?.name ?? `Clipper ${s.clipper_id}`, kind: s.clipper?.kind ?? "community", clips: 0, views: 0, earned: 0, paid: 0 };
+    const r = rows.get(s.clipper_id) ?? { clipper_id: s.clipper_id, name: s.clipper?.name ?? `Clipper ${s.clipper_id}`, kind: s.clipper?.kind ?? "community", verified: !!s.clipper?.email_verified_at, clips: 0, views: 0, earned: 0, paid: 0 };
     r.clips += 1;
     r.views += s.views;
     r.earned += d.earnings.get(s.id)?.earned ?? 0;
