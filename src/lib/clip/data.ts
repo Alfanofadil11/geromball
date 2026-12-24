@@ -17,17 +17,11 @@ export interface SourceVideo {
   title: string;
   thumbnail: string | null;
   published_at: string;
-  is_live: boolean;
   duration_s: number | null;
   views: number;
 }
 
-export const VIDEO_COLUMNS = "id,title,thumbnail,published_at,is_live,duration_s,views";
-
-/** "Live reaction" for a live stream, otherwise "Video YouTube". */
-export function videoKind(v: Pick<SourceVideo, "is_live"> | null | undefined): string {
-  return v?.is_live ? "Live reaction" : "Video YouTube";
-}
+export const VIDEO_COLUMNS = "id,title,thumbnail,published_at,duration_s,views";
 
 export interface ClipCampaign {
   id: number;
@@ -84,7 +78,7 @@ export interface Payout {
 }
 
 const CAMPAIGN_COLUMNS =
-  "id,source_video_id,video:yt_videos(id,title,thumbnail,published_at,is_live,duration_s,views),brand,name,yt_campaign_id,brief,rules,budget,brand_value,min_payout,max_payout,start_date,end_date,lock_days,status,created_at,clip_campaign_rates(platform,rate_per_1k)";
+  "id,source_video_id,video:yt_videos(id,title,thumbnail,published_at,duration_s,views),brand,name,yt_campaign_id,brief,rules,budget,brand_value,min_payout,max_payout,start_date,end_date,lock_days,status,created_at,clip_campaign_rates(platform,rate_per_1k)";
 
 const SUB_COLUMNS =
   "id,campaign_id,clipper_id,platform,url,account,posted_at,status,reject_reason,views,likes,comments,views_checked_at,views_error,locked,created_at,video_id,account_id,owner_checked";

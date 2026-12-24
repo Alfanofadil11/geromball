@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { requireClipAdmin } from "@/lib/clip/admin-auth";
 import { db } from "@/lib/dashboard/db";
 import { fmt } from "@/lib/dashboard/metrics";
-import { STATUS_LABEL, campaignDetail, clipperTotals, recentSourceVideos, videoKind, type Submission } from "@/lib/clip/data";
+import { STATUS_LABEL, campaignDetail, clipperTotals, recentSourceVideos, type Submission } from "@/lib/clip/data";
 import { PLATFORM_LABEL, type Platform } from "@/lib/clip/links";
 import { rupiah, type Earning } from "@/lib/clip/earnings";
 import StatusDot from "@/components/clip/StatusDot";
@@ -67,7 +67,7 @@ export default async function ClipCampaignPage({
             <VideoThumb video={c.video} className="h-20 w-36" />
             <div className="min-w-0">
               <div className="text-sm text-faint">
-                {videoKind(c.video)}
+                Video YouTube
                 {c.video && <> · <a href={`https://youtu.be/${c.video.id}`} target="_blank" rel="noreferrer" className="hover:underline">buka di YouTube ↗</a></>}
                 {c.brand && c.brand !== "Geromball" ? ` · sponsor ${c.brand}` : ""}
               </div>

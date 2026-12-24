@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireClipper } from "@/lib/clip/auth";
-import { campaignDetail, clipperAccounts, terms, videoKind } from "@/lib/clip/data";
+import { campaignDetail, clipperAccounts, terms } from "@/lib/clip/data";
 import { PLATFORM_LABEL, type Platform } from "@/lib/clip/links";
 import { clipValue, rupiah } from "@/lib/clip/earnings";
 import { fmt } from "@/lib/dashboard/metrics";
@@ -35,7 +35,7 @@ export default async function ClipperCampaign({ params }: { params: Promise<{ id
     <div className="space-y-6">
       <div>
         <Link href="/clip" className="text-sm text-ink-soft hover:text-ink">← Semua campaign</Link>
-        <div className="mt-2 text-sm text-faint">{videoKind(c.video)}{c.brand && c.brand !== "Geromball" ? ` · sponsor ${c.brand}` : ""}</div>
+        <div className="mt-2 text-sm text-faint">Video YouTube{c.brand && c.brand !== "Geromball" ? ` · sponsor ${c.brand}` : ""}</div>
         <h1 className="text-3xl leading-tight md:text-4xl">{c.name}</h1>
         {(c.start_date || c.end_date) && <p className="mt-2 text-ink-soft">{c.start_date ? fmt.d(c.start_date) : "…"} – {c.end_date ? fmt.d(c.end_date) : "selesai"}</p>}
       </div>

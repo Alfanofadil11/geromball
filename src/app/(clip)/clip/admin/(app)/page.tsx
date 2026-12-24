@@ -3,7 +3,7 @@ import Link from "next/link";
 import { requireClipAdmin } from "@/lib/clip/admin-auth";
 import { db } from "@/lib/dashboard/db";
 import { fmt } from "@/lib/dashboard/metrics";
-import { STATUS_LABEL, campaignSummaries, recentSourceVideos, videoKind } from "@/lib/clip/data";
+import { STATUS_LABEL, campaignSummaries, recentSourceVideos } from "@/lib/clip/data";
 import { PLATFORM_LABEL, type Platform } from "@/lib/clip/links";
 import { rupiah } from "@/lib/clip/earnings";
 import BudgetBar from "@/components/clip/BudgetBar";
@@ -59,7 +59,7 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
                 <VideoThumb video={s.campaign.video} className="h-16 w-28" />
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2 text-xs text-faint">
-                    <span>{videoKind(s.campaign.video)}</span>
+                    <span>Video YouTube</span>
                     <StatusDot tone={STATUS_TONE[s.campaign.status]}>{STATUS_LABEL[s.campaign.status]}</StatusDot>
                   </div>
                   <div className="mt-1 line-clamp-2 font-semibold leading-snug tracking-tight">{s.campaign.name}</div>
@@ -96,7 +96,7 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
                 <VideoThumb video={v} />
                 <div className="min-w-0 flex-1 basis-56">
                   <a href={`https://youtu.be/${v.id}`} target="_blank" rel="noreferrer" className="line-clamp-2 text-sm font-medium hover:underline">{v.title}</a>
-                  <div className="mt-0.5 text-xs text-faint">{videoKind(v)} · {fmt.d(v.published_at)} · {fmt.n(v.views)} views</div>
+                  <div className="mt-0.5 text-xs text-faint">Video YouTube · {fmt.d(v.published_at)} · {fmt.n(v.views)} views</div>
                 </div>
                 <form action={createFromVideo}>
                   <input type="hidden" name="video_id" value={v.id} />

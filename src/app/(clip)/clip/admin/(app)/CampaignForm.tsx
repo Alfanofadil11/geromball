@@ -1,4 +1,4 @@
-import { videoKind, type ClipCampaign, type SourceVideo } from "@/lib/clip/data";
+import type { ClipCampaign, SourceVideo } from "@/lib/clip/data";
 import { PLATFORMS, PLATFORM_LABEL } from "@/lib/clip/links";
 import { fmt } from "@/lib/dashboard/metrics";
 import SubmitButton from "@/app/(dashboard)/dashboard/(app)/SubmitButton";
@@ -36,7 +36,7 @@ export default function CampaignForm({
         <select name="source_video_id" required defaultValue={c?.source_video_id ?? ""} className={field}>
           <option value="" disabled>Pilih video atau live reaction…</option>
           {options.map((v) => (
-            <option key={v.id} value={v.id}>{fmt.d(v.published_at)} · {videoKind(v)} · {v.title.slice(0, 90)}</option>
+            <option key={v.id} value={v.id}>{fmt.d(v.published_at)} · {v.title.slice(0, 90)}</option>
           ))}
         </select>
       </label>
