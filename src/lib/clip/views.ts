@@ -1,17 +1,17 @@
 import "server-only";
 import { db } from "@/lib/dashboard/db";
+import { readPaid } from "./paid-reader";
 import { readBio } from "./social";
 import { jakartaDay, readTikTok, type TikTokStats } from "./tiktok-stats";
 import { dueForViews, shouldLock, type LockTerms } from "./views-schedule";
 
 // Runs on Vercel, so no office computer has to stay on: once right after a clip is submitted, and
-// a few times a day from the cron in vercel.json, and when the admin asks for it. When TikTok blocks the server and APIFY_TOKEN is
-// set, Apify reads the clip instead (about $0.003 per clip).
+// a few times a day from the cron in vercel.json, and when the admin asks for it. A clip TikTok does not show to
+// this server is read by paid-reader.ts instead (needs TREG_TOKEN, about $0.002 per clip).
 
 const HIDDEN = "Video tidak bisa dilihat publik (dihapus, atau akun/video privat). Ubah ke publik supaya views terbaca.";
 // The clip is fine: the clipper has nothing to fix and it must not be rejected for this.
-const REGION = "Videonya publik, tapi TikTok menutupnya untuk server di luar Indonesia. Bukan kesalahan clipper: admin mengisi views lewat Ubah.";
-const APIFY_ACTOR = "clockworks~tiktok-video-scraper";
+const REGION = "Videonya publik, tapi TikTok menutupnya untuk server di luar Indonesia. Bukan kesalahan clipper. Dicoba lagi pada jadwal berikutnya, atau admin mengisi views lewat Ubah.";
 const BUDGET_MS = 200_000;
 
 interface Row {
@@ -47,33 +47,9 @@ async function save(s: Row, terms: LockTerms, v: TikTokStats, source: "yt-dlp" |
     .eq("id", s.id)
     .eq("locked", false);
   if (error) throw error;
-  // the table names free automatic reads "yt-dlp", whichever way the page was read
+  // the table knows two automatic sources: "yt-dlp" is any free reading, "apify" any paid one
   const snap = await db().from("clip_view_snapshots").insert({ submission_id: s.id, views: v.views, likes: v.likes, comments: v.comments, source });
   if (snap.error) throw snap.error;
-}
-
-async function apify(ids: string[]): Promise<Map<string, TikTokStats>> {
-  const out = new Map<string, TikTokStats>();
-  const token = process.env.APIFY_TOKEN;
-  if (!token || !ids.length) return out;
-  const res = await fetch(`https://api.apify.com/v2/acts/${APIFY_ACTOR}/run-sync-get-dataset-items`, {
-    method: "POST",
-    headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
-    body: JSON.stringify({ postURLs: ids.map((id) => `https://www.tiktok.com/@_/video/${id}`), shouldDownloadVideos: false }),
-    signal: AbortSignal.timeout(80_000),
-  });
-  if (!res.ok) throw new Error(`Apify HTTP ${res.status}`);
-  for (const it of await res.json()) {
-    if (!it?.id || typeof it.playCount !== "number") continue;
-    out.set(String(it.id), {
-      views: it.playCount,
-      likes: it.diggCount ?? null,
-      comments: it.commentCount ?? null,
-      posted_at: it.createTimeISO ? jakartaDay(new Date(it.createTimeISO)) : null,
-      owner: it.authorMeta?.name?.toLowerCase() ?? null,
-    });
-  }
-  return out;
 }
 
 async function pull(rows: Row[], terms: Map<number, LockTerms>, deadline: number) {
@@ -95,23 +71,22 @@ async function pull(rows: Row[], terms: Map<number, LockTerms>, deadline: number
       }
     }),
   );
-  let paid = new Map<string, TikTokStats>();
-  try {
-    paid = await apify(blocked.map((b) => b.s.video_id));
-  } catch (e) {
-    console.error("clip views: apify failed", e);
-  }
-  let failed = 0;
-  for (const { s, message } of blocked) {
-    const v = paid.get(s.video_id);
-    if (v) {
-      await save(s, terms.get(s.campaign_id)!, v, "apify");
-      done++;
-    } else {
-      await fail(s, message);
-      failed++;
-    }
-  }
+  let failed = 0, nextBlocked = 0;
+  await Promise.all(
+    Array.from({ length: Math.min(3, blocked.length) }, async () => {
+      while (nextBlocked < blocked.length) {
+        const { s, message } = blocked[nextBlocked++];
+        const v = Date.now() < deadline ? await readPaid(s.video_id, s.account).catch((e) => void console.error("clip views: paid reader failed", s.id, e)) : null;
+        if (v) {
+          await save(s, terms.get(s.campaign_id)!, v, "apify");
+          done++;
+        } else {
+          await fail(s, message);
+          failed++;
+        }
+      }
+    }),
+  );
   return { due: rows.length, done, hidden, failed };
 }
 
