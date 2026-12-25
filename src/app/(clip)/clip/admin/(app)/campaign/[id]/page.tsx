@@ -273,7 +273,7 @@ function ClipRow({ s, e }: { s: Submission; e?: Earning }) {
       <td className={tdR}>
         <div className="font-semibold">{s.views.toLocaleString("id-ID")}</div>
         <div className="text-xs text-faint" title={s.views_error ?? undefined}>
-          {s.views_error ? <span className="text-bad">{s.views_error.startsWith("Video tidak bisa dilihat publik") ? "privat / dihapus" : "gagal tarik"}</span> : s.views_checked_at ? `cek ${fmt.d(s.views_checked_at)}` : "belum dicek"}
+          {s.views_error ? <span className="text-bad">{s.views_error.startsWith("Video tidak bisa dilihat publik") ? "privat / dihapus" : s.views_error.startsWith("Videonya publik") ? "isi manual (publik)" : "gagal tarik"}</span> : s.views_checked_at ? `cek ${fmt.d(s.views_checked_at)}` : "belum dicek"}
           {s.locked && " · terkunci"}
         </div>
       </td>

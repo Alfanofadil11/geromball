@@ -11,8 +11,14 @@ export interface TikTokStats {
 
 export type TikTokRead =
   | { ok: true; stats: TikTokStats }
-  /** hidden: TikTok answered that this video is private or gone. unreadable: TikTok blocked us or sent a challenge page. */
-  | { ok: false; reason: "hidden" | "unreadable"; detail: string };
+  /**
+   * hidden: TikTok answered that this video is private or gone.
+   * region: the video is public, but TikTok does not show it in the country this server is in.
+   * unreadable: TikTok blocked us or sent a challenge page.
+   */
+  | { ok: false; reason: "hidden" | "region" | "unreadable"; detail: string };
+
+const CROSS_BORDER = 10231; // "cross_border_violation"
 
 const UA =
   "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36";
@@ -36,6 +42,7 @@ export function parseTikTokPage(html: string, videoId: string): TikTokRead {
     return { ok: false, reason: "unreadable", detail: "data halaman rusak" };
   }
   if (!detail) return { ok: false, reason: "unreadable", detail: "data video tidak ada di halaman" };
+  if (detail.statusCode === CROSS_BORDER) return { ok: false, reason: "region", detail: "hanya terbuka di negara tertentu" };
   if (detail.statusCode) return { ok: false, reason: "hidden", detail: `TikTok status ${detail.statusCode}` };
   const item = detail.itemInfo?.itemStruct;
   const views = count(item?.statsV2?.playCount) ?? count(item?.stats?.playCount);
@@ -68,7 +75,7 @@ export async function readTikTok(videoId: string): Promise<TikTokRead> {
     } catch (e) {
       last = { ok: false, reason: "unreadable", detail: e instanceof Error ? e.name : "gagal" };
     }
-    if (last.ok || last.reason === "hidden") return last;
+    if (last.ok || last.reason !== "unreadable") return last;
   }
   return last;
 }
