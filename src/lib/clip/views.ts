@@ -9,6 +9,8 @@ import { dueForViews, shouldLock, type LockTerms } from "./views-schedule";
 // set, Apify reads the clip instead (about $0.003 per clip).
 
 const HIDDEN = "Video tidak bisa dilihat publik (dihapus, atau akun/video privat). Ubah ke publik supaya views terbaca.";
+// The clip is fine: the clipper has nothing to fix and it must not be rejected for this.
+const REGION = "Videonya publik, tapi TikTok menutupnya untuk server di luar Indonesia. Bukan kesalahan clipper: admin mengisi views lewat Ubah.";
 const APIFY_ACTOR = "clockworks~tiktok-video-scraper";
 const BUDGET_MS = 200_000;
 
@@ -75,7 +77,7 @@ async function apify(ids: string[]): Promise<Map<string, TikTokStats>> {
 }
 
 async function pull(rows: Row[], terms: Map<number, LockTerms>, deadline: number) {
-  const blocked: { s: Row; detail: string }[] = [];
+  const blocked: { s: Row; message: string }[] = [];
   const fail = (s: Row, message: string) => db().from("clip_submissions").update({ views_error: message.slice(0, 300) }).eq("id", s.id);
   let done = 0, hidden = 0, next = 0;
   await Promise.all(
@@ -89,7 +91,7 @@ async function pull(rows: Row[], terms: Map<number, LockTerms>, deadline: number
         } else if (r.reason === "hidden") {
           await fail(s, HIDDEN);
           hidden++;
-        } else blocked.push({ s, detail: r.detail });
+        } else blocked.push({ s, message: r.reason === "region" ? REGION : `TikTok belum bisa dibaca otomatis (${r.detail}). Dicoba lagi pada jadwal berikutnya.` });
       }
     }),
   );
@@ -100,13 +102,13 @@ async function pull(rows: Row[], terms: Map<number, LockTerms>, deadline: number
     console.error("clip views: apify failed", e);
   }
   let failed = 0;
-  for (const { s, detail } of blocked) {
+  for (const { s, message } of blocked) {
     const v = paid.get(s.video_id);
     if (v) {
       await save(s, terms.get(s.campaign_id)!, v, "apify");
       done++;
     } else {
-      await fail(s, `TikTok belum bisa dibaca otomatis (${detail}). Dicoba lagi pada jadwal berikutnya.`);
+      await fail(s, message);
       failed++;
     }
   }
