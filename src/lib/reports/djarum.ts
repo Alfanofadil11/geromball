@@ -1,4 +1,4 @@
-// Generated from the Djarum Super phase 2 tracking data on 11 Desember 2026. Access code is sent separately.
+// Generated from the Djarum Super phase 2 tracking data on 28 Desember 2026. Access code is sent separately.
 import type { Report } from "./types";
 
 export const djarumReport: Report = {
@@ -18,26 +18,26 @@ export const djarumReport: Report = {
     "#fadadd"
   ],
   "title": "Report campaign Djarum Super × Geromball (Fase 2)",
-  "period": "21 September – 11 Desember 2026",
-  "updated": "11 Desember 2026",
+  "period": "21 September – 28 Desember 2026",
+  "updated": "28 Desember 2026",
   "summary": [
     {
-      "value": "14,98 jt",
+      "value": "17,28 jt",
       "label": "total views semua konten",
       "note": "long form YouTube, short form, dan clip clipper TikTok"
     },
     {
-      "value": "1,51 jt",
+      "value": "1,55 jt",
       "label": "views long form",
-      "note": "14 episode, rata-rata 108 rb"
+      "note": "14 episode, rata-rata 111 rb"
     },
     {
-      "value": "4,08 jt",
+      "value": "6,25 jt",
       "label": "views short form",
-      "note": "17 reels di TikTok, IG, dan YT Shorts"
+      "note": "23 reels di TikTok, IG, dan YT Shorts"
     },
     {
-      "value": "9,40 jt",
+      "value": "9,47 jt",
       "label": "views clip clipper TikTok",
       "note": "451 clip dari 19 akun"
     },
@@ -53,16 +53,16 @@ export const djarumReport: Report = {
       "format": "Pojok Debat",
       "date": "21 Sep",
       "ytId": "dRuQ_sOIT-E",
-      "views": 108589,
-      "likes": 1669,
-      "comments": "358"
+      "views": 108776,
+      "likes": 1668,
+      "comments": "357"
     },
     {
       "title": "Menuju King Indo versus Malaysia (DERBY ASEAN)",
       "format": "Pojok Debat",
       "date": "27 Sep",
       "ytId": "vMTQ1wwcW1o",
-      "views": 37118,
+      "views": 37136,
       "likes": 380,
       "comments": "66"
     },
@@ -71,16 +71,16 @@ export const djarumReport: Report = {
       "format": "Menjadi Manajer",
       "date": "8 Okt",
       "ytId": "sdYH__Ltoi8",
-      "views": 216749,
-      "likes": 2780,
-      "comments": "563"
+      "views": 230650,
+      "likes": 2859,
+      "comments": "571"
     },
     {
       "title": "Liverpool Masih “Dibantai” City (di Luar dan Dalam Lapangan)",
       "format": "Pojok Debat",
       "date": "12 Okt",
       "ytId": "pHrNiePa7wg",
-      "views": 72968,
+      "views": 73125,
       "likes": 1139,
       "comments": "147"
     },
@@ -89,8 +89,8 @@ export const djarumReport: Report = {
       "format": "Pojok Debat",
       "date": "19 Okt",
       "ytId": "1CRwxGaSL3c",
-      "views": 92413,
-      "likes": 1692,
+      "views": 92598,
+      "likes": 1693,
       "comments": "317"
     },
     {
@@ -98,8 +98,8 @@ export const djarumReport: Report = {
       "format": "Pojok Debat",
       "date": "22 Okt",
       "ytId": "3CCZtbLJHYY",
-      "views": 83316,
-      "likes": 1439,
+      "views": 83485,
+      "likes": 1440,
       "comments": "217"
     },
     {
@@ -107,8 +107,8 @@ export const djarumReport: Report = {
       "format": "Pojok Debat",
       "date": "26 Okt",
       "ytId": "-P5nvkcZXWM",
-      "views": 119150,
-      "likes": 1712,
+      "views": 119690,
+      "likes": 1715,
       "comments": "304"
     },
     {
@@ -116,26 +116,26 @@ export const djarumReport: Report = {
       "format": "Pojok Debat",
       "date": "30 Okt",
       "ytId": "7kIYJj-tPu0",
-      "views": 94544,
-      "likes": 1368,
-      "comments": "220"
+      "views": 94849,
+      "likes": 1371,
+      "comments": "221"
     },
     {
       "title": "Era KEPUNAHAN Duo Manchester! Big Match Keras!",
       "format": "Pojok Debat",
       "date": "2 Nov",
       "ytId": "V73Wlwjmkh4",
-      "views": 79332,
-      "likes": 1276,
-      "comments": "295"
+      "views": 79639,
+      "likes": 1277,
+      "comments": "294"
     },
     {
       "title": "Rombak Skuad COMO 26/27",
       "format": "Menjadi Manajer",
       "date": "4 Nov",
       "ytId": "YjlMz-UuGlE",
-      "views": 179898,
-      "likes": 2362,
+      "views": 187961,
+      "likes": 2416,
       "comments": "317"
     },
     {
@@ -143,8 +143,8 @@ export const djarumReport: Report = {
       "format": "Pojok Debat",
       "date": "5 Nov",
       "ytId": "88czLQ9VKOc",
-      "views": 72960,
-      "likes": 1073,
+      "views": 73257,
+      "likes": 1075,
       "comments": "246"
     },
     {
@@ -152,26 +152,26 @@ export const djarumReport: Report = {
       "format": "Pojok Debat",
       "date": "9 Nov",
       "ytId": "ohgirJyyuG0",
-      "views": 87532,
-      "likes": 1279,
-      "comments": "311"
+      "views": 88127,
+      "likes": 1283,
+      "comments": "312"
     },
     {
       "title": "Rombak Skuad CHELSEA 26/27",
       "format": "Menjadi Manajer",
       "date": "25 Nov",
       "ytId": "ZIQSqbeGPA8",
-      "views": 178414,
-      "likes": 2554,
-      "comments": "312"
+      "views": 197657,
+      "likes": 2670,
+      "comments": "321"
     },
     {
       "title": "Penentuan 3 Besar Liga Inggris! Pochettino MU Debut di Old Trafford!",
       "format": "Pojok Debat",
       "date": "27 Nov",
       "ytId": "Uq3IWNQFI3c",
-      "views": 84929,
-      "likes": 1076,
+      "views": 85770,
+      "likes": 1081,
       "comments": "152"
     }
   ],
@@ -184,7 +184,7 @@ export const djarumReport: Report = {
         {
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@geromball/video/7690890114964147464",
-          "views": 690204
+          "views": 709500
         },
         {
           "platform": "IG Reels",
@@ -194,7 +194,7 @@ export const djarumReport: Report = {
         {
           "platform": "YT Shorts",
           "url": "https://www.youtube.com/shorts/mhx-SLcl2hY",
-          "views": 152214
+          "views": 152983
         }
       ],
       "thumb": "/report/djarum/sf-mhx-SLcl2hY.webp"
@@ -207,7 +207,7 @@ export const djarumReport: Report = {
         {
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@geromball/video/7691267164594048263",
-          "views": 197646
+          "views": 204700
         },
         {
           "platform": "IG Reels",
@@ -217,7 +217,7 @@ export const djarumReport: Report = {
         {
           "platform": "YT Shorts",
           "url": "https://www.youtube.com/shorts/5Fm0rymCt2U",
-          "views": 204677
+          "views": 209221
         }
       ],
       "thumb": "/report/djarum/sf-5Fm0rymCt2U.webp"
@@ -230,7 +230,7 @@ export const djarumReport: Report = {
         {
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@geromball/video/7693108266502589704",
-          "views": 26042
+          "views": 26600
         },
         {
           "platform": "IG Reels",
@@ -240,7 +240,7 @@ export const djarumReport: Report = {
         {
           "platform": "YT Shorts",
           "url": "https://www.youtube.com/shorts/BjW0TH0zZhw",
-          "views": 14329
+          "views": 14806
         }
       ],
       "thumb": "/report/djarum/sf-BjW0TH0zZhw.webp"
@@ -253,7 +253,7 @@ export const djarumReport: Report = {
         {
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@geromball/video/7693123510624947474",
-          "views": 34678
+          "views": 35300
         },
         {
           "platform": "IG Reels",
@@ -263,7 +263,7 @@ export const djarumReport: Report = {
         {
           "platform": "YT Shorts",
           "url": "https://www.youtube.com/shorts/URyiQK-QR-A",
-          "views": 1167
+          "views": 7278
         }
       ],
       "thumb": "/report/djarum/sf-nongkrong.webp"
@@ -276,7 +276,7 @@ export const djarumReport: Report = {
         {
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@geromball/video/7693140497686220039",
-          "views": 48044
+          "views": 50300
         },
         {
           "platform": "IG Reels",
@@ -286,7 +286,7 @@ export const djarumReport: Report = {
         {
           "platform": "YT Shorts",
           "url": "https://www.youtube.com/shorts/tiJW2O2e2_g",
-          "views": 52345
+          "views": 53379
         }
       ],
       "thumb": "/report/djarum/sf-tiJW2O2e2_g.webp"
@@ -299,7 +299,7 @@ export const djarumReport: Report = {
         {
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@geromball/video/7694286807831219462",
-          "views": 48264
+          "views": 51100
         },
         {
           "platform": "IG Reels",
@@ -309,7 +309,7 @@ export const djarumReport: Report = {
         {
           "platform": "YT Shorts",
           "url": "https://www.youtube.com/shorts/_Ne0rQkZux0",
-          "views": 43216
+          "views": 44512
         }
       ],
       "thumb": "/report/djarum/sf-_Ne0rQkZux0.webp"
@@ -322,7 +322,7 @@ export const djarumReport: Report = {
         {
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@geromball/video/7696100979808161031",
-          "views": 38664
+          "views": 39600
         },
         {
           "platform": "IG Reels",
@@ -332,7 +332,7 @@ export const djarumReport: Report = {
         {
           "platform": "YT Shorts",
           "url": "https://www.youtube.com/shorts/3D7RcS8TZ0s",
-          "views": 11775
+          "views": 12482
         }
       ],
       "thumb": "/report/djarum/sf-3D7RcS8TZ0s.webp"
@@ -345,7 +345,7 @@ export const djarumReport: Report = {
         {
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@geromball/video/7696200956337245447",
-          "views": 54307
+          "views": 56600
         },
         {
           "platform": "IG Reels",
@@ -355,7 +355,7 @@ export const djarumReport: Report = {
         {
           "platform": "YT Shorts",
           "url": "https://www.youtube.com/shorts/rZCPTBDjJDM",
-          "views": 23418
+          "views": 24213
         }
       ],
       "thumb": "/report/djarum/sf-rZCPTBDjJDM.webp"
@@ -368,7 +368,7 @@ export const djarumReport: Report = {
         {
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@geromball/video/7698710538850815240",
-          "views": 61889
+          "views": 63600
         },
         {
           "platform": "IG Reels",
@@ -378,7 +378,7 @@ export const djarumReport: Report = {
         {
           "platform": "YT Shorts",
           "url": "https://www.youtube.com/shorts/vGoWtHZ1woE",
-          "views": 21503
+          "views": 22665
         }
       ],
       "thumb": "/report/djarum/sf-vGoWtHZ1woE.webp"
@@ -391,7 +391,7 @@ export const djarumReport: Report = {
         {
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@geromball/video/7701322033870769415",
-          "views": 52214
+          "views": 54100
         },
         {
           "platform": "IG Reels",
@@ -401,7 +401,7 @@ export const djarumReport: Report = {
         {
           "platform": "YT Shorts",
           "url": "https://www.youtube.com/shorts/Gt5r0_BdVfs",
-          "views": 24085
+          "views": 25349
         }
       ],
       "thumb": "/report/djarum/sf-Gt5r0_BdVfs.webp"
@@ -414,7 +414,7 @@ export const djarumReport: Report = {
         {
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@geromball/video/7704287362687208722",
-          "views": 29373
+          "views": 31600
         },
         {
           "platform": "IG Reels",
@@ -424,7 +424,7 @@ export const djarumReport: Report = {
         {
           "platform": "YT Shorts",
           "url": "https://www.youtube.com/shorts/9GTaFDT3_yQ",
-          "views": 20920
+          "views": 22485
         }
       ],
       "thumb": "/report/djarum/sf-9GTaFDT3_yQ.webp"
@@ -437,7 +437,7 @@ export const djarumReport: Report = {
         {
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@geromball/video/7704398072750640391",
-          "views": 41320
+          "views": 43500
         },
         {
           "platform": "IG Reels",
@@ -447,7 +447,7 @@ export const djarumReport: Report = {
         {
           "platform": "YT Shorts",
           "url": "https://www.youtube.com/shorts/UXZY2HO7wKI",
-          "views": 3016
+          "views": 11120
         }
       ],
       "thumb": "/report/djarum/sf-song.webp"
@@ -460,7 +460,7 @@ export const djarumReport: Report = {
         {
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@geromball/video/7710616505091738887",
-          "views": 729642
+          "views": 839400
         },
         {
           "platform": "IG Reels",
@@ -470,7 +470,7 @@ export const djarumReport: Report = {
         {
           "platform": "YT Shorts",
           "url": "https://www.youtube.com/shorts/v3FYufqz5Lw",
-          "views": 42616
+          "views": 45980
         }
       ],
       "thumb": "/report/djarum/sf-v3FYufqz5Lw.webp"
@@ -483,7 +483,7 @@ export const djarumReport: Report = {
         {
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@geromball/video/7711139807010852103",
-          "views": 242056
+          "views": 291200
         },
         {
           "platform": "IG Reels",
@@ -493,7 +493,7 @@ export const djarumReport: Report = {
         {
           "platform": "YT Shorts",
           "url": "https://www.youtube.com/shorts/JVBc-S0gMc0",
-          "views": 122751
+          "views": 157479
         }
       ],
       "thumb": "/report/djarum/sf-JVBc-S0gMc0.webp"
@@ -506,7 +506,7 @@ export const djarumReport: Report = {
         {
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@geromball/video/7712093646371228936",
-          "views": 74074
+          "views": 101200
         },
         {
           "platform": "IG Reels",
@@ -516,7 +516,7 @@ export const djarumReport: Report = {
         {
           "platform": "YT Shorts",
           "url": "https://www.youtube.com/shorts/02uku_6qyBw",
-          "views": 19023
+          "views": 21075
         }
       ],
       "thumb": "/report/djarum/sf-02uku_6qyBw.webp"
@@ -529,7 +529,7 @@ export const djarumReport: Report = {
         {
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@geromball/video/7719060194034044168",
-          "views": 22000
+          "views": 46400
         },
         {
           "platform": "IG Reels"
@@ -537,7 +537,7 @@ export const djarumReport: Report = {
         {
           "platform": "YT Shorts",
           "url": "https://www.youtube.com/shorts/j4IkubDXqIg",
-          "views": 4442
+          "views": 14869
         }
       ],
       "thumb": "/report/djarum/sf-j4IkubDXqIg.webp"
@@ -550,7 +550,7 @@ export const djarumReport: Report = {
         {
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@geromball/video/7719145819852590344",
-          "views": 15500
+          "views": 48000
         },
         {
           "platform": "IG Reels"
@@ -558,127 +558,265 @@ export const djarumReport: Report = {
         {
           "platform": "YT Shorts",
           "url": "https://www.youtube.com/shorts/ZyhKwiEemRM",
-          "views": 7091
+          "views": 20684
         }
       ],
       "thumb": "/report/djarum/sf-ZyhKwiEemRM.webp"
+    },
+    {
+      "sow": "Reels",
+      "title": "Jadi Mbappe kapan ke Liverpool, Li?",
+      "date": "24 Des",
+      "posts": [
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@geromball/video/7722793987538423058",
+          "views": 392000
+        },
+        {
+          "platform": "IG Reels",
+          "url": "https://www.instagram.com/reel/DhU1Fjyy_Ry/",
+          "views": 131000
+        },
+        {
+          "platform": "YT Shorts",
+          "url": "https://www.youtube.com/shorts/4DYhZhvZqIM",
+          "views": 272518
+        }
+      ],
+      "thumb": "/report/djarum/sf-4DYhZhvZqIM.webp"
+    },
+    {
+      "sow": "Reels",
+      "title": "Pemain MU yang bisa masuk starting Arsenal",
+      "date": "25 Des",
+      "posts": [
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@geromball/video/7723203657012956423",
+          "views": 63400
+        },
+        {
+          "platform": "IG Reels",
+          "url": "https://www.instagram.com/reel/DhXqheTyEVW/",
+          "views": 44800
+        },
+        {
+          "platform": "YT Shorts",
+          "url": "https://www.youtube.com/shorts/E2rN9BTNAfY",
+          "views": 45135
+        }
+      ],
+      "thumb": "/report/djarum/sf-E2rN9BTNAfY.webp"
+    },
+    {
+      "sow": "Reels",
+      "title": "Nuggy masih belum bisa dikalahkan",
+      "date": "26 Des",
+      "posts": [
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@geromball/video/7723393815024815368",
+          "views": 21100
+        },
+        {
+          "platform": "IG Reels",
+          "url": "https://www.instagram.com/reel/DhZH6Y6BHFm/",
+          "views": 29400
+        },
+        {
+          "platform": "YT Shorts",
+          "url": "https://www.youtube.com/shorts/TZ5ExOo6sIo",
+          "views": 12390
+        }
+      ],
+      "thumb": "/report/djarum/sf-TZ5ExOo6sIo.webp"
+    },
+    {
+      "sow": "Reels",
+      "title": "Sangat kompak mereka bertiga ini",
+      "date": "27 Des",
+      "posts": [
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@geromball/video/7723800234152824065",
+          "views": 228900
+        },
+        {
+          "platform": "IG Reels",
+          "url": "https://www.instagram.com/reel/Dhb0HS1TglX/",
+          "views": 69400
+        },
+        {
+          "platform": "YT Shorts",
+          "url": "https://www.youtube.com/shorts/dbY7HcU6fuo",
+          "views": 134694
+        }
+      ],
+      "thumb": "/report/djarum/sf-dbY7HcU6fuo.webp"
+    },
+    {
+      "sow": "Reels",
+      "title": "Jadi Haaland musim depan ke Liverpool, Li?",
+      "date": "27 Des",
+      "posts": [
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@geromball/video/7723959586717256978",
+          "views": 117000
+        },
+        {
+          "platform": "IG Reels",
+          "url": "https://www.instagram.com/reel/Dhc60H7SMLr/",
+          "views": 31700
+        },
+        {
+          "platform": "YT Shorts",
+          "url": "https://www.youtube.com/shorts/4YQYsXr377M",
+          "views": 88397
+        }
+      ],
+      "thumb": "/report/djarum/sf-4YQYsXr377M.webp"
+    },
+    {
+      "sow": "Reels",
+      "title": "Sengit kali ini dari Ali & Hasan",
+      "date": "28 Des",
+      "posts": [
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@geromball/video/7724174994602839314",
+          "views": 61400
+        },
+        {
+          "platform": "IG Reels",
+          "url": "https://www.instagram.com/reel/DheaAHtzZq2/",
+          "views": 17200
+        },
+        {
+          "platform": "YT Shorts",
+          "url": "https://www.youtube.com/shorts/Obs1CZkJPq0",
+          "views": 38293
+        }
+      ],
+      "thumb": "/report/djarum/sf-Obs1CZkJPq0.webp"
     }
   ],
   "channels": [
     {
       "name": "Long form YouTube",
-      "views": 1507912
+      "views": 1552720
     },
     {
       "name": "Short form",
-      "views": 4076853
+      "views": 6254355
     },
     {
       "name": "Clip clipper TikTok",
-      "views": 9398255
+      "views": 9472907
     }
   ],
   "clippers": {
     "clips": 451,
-    "views": 9398255,
+    "views": 9472907,
     "accounts": 19,
     "episodes": [
       {
         "name": "Pojok Debat 21 Sep",
         "ytId": "dRuQ_sOIT-E",
         "clips": 15,
-        "views": 369411,
+        "views": 370050,
         "basket": 0
       },
       {
         "name": "Pojok Debat 27 Sep",
         "ytId": "vMTQ1wwcW1o",
         "clips": 10,
-        "views": 75677,
+        "views": 75688,
         "basket": 0
       },
       {
         "name": "Menjadi Manajer: Liverpool",
         "ytId": "sdYH__Ltoi8",
         "clips": 1,
-        "views": 4945,
+        "views": 4986,
         "basket": 0
       },
       {
         "name": "Pojok Debat 12 Okt",
         "ytId": "pHrNiePa7wg",
         "clips": 27,
-        "views": 556672,
+        "views": 558201,
         "basket": 0
       },
       {
         "name": "Pojok Debat 19 Okt",
         "ytId": "1CRwxGaSL3c",
         "clips": 39,
-        "views": 858725,
+        "views": 859672,
         "basket": 0
       },
       {
         "name": "Pojok Debat 22 Okt",
         "ytId": "3CCZtbLJHYY",
         "clips": 40,
-        "views": 974032,
+        "views": 975443,
         "basket": 0
       },
       {
         "name": "Pojok Debat 26 Okt",
         "ytId": "-P5nvkcZXWM",
         "clips": 47,
-        "views": 1144038,
+        "views": 1151461,
         "basket": 0
       },
       {
         "name": "Pojok Debat 30 Okt",
         "ytId": "7kIYJj-tPu0",
         "clips": 55,
-        "views": 1739722,
+        "views": 1743567,
         "basket": 0
       },
       {
         "name": "Pojok Debat 2 Nov",
         "ytId": "V73Wlwjmkh4",
         "clips": 57,
-        "views": 983166,
+        "views": 993903,
         "basket": 0
       },
       {
         "name": "Menjadi Manajer: Como",
         "ytId": "YjlMz-UuGlE",
         "clips": 3,
-        "views": 105261,
+        "views": 105372,
         "basket": 0
       },
       {
         "name": "Pojok Debat 5 Nov",
         "ytId": "88czLQ9VKOc",
         "clips": 55,
-        "views": 761753,
+        "views": 769731,
         "basket": 0
       },
       {
         "name": "Pojok Debat 9 Nov",
         "ytId": "ohgirJyyuG0",
         "clips": 50,
-        "views": 1194316,
+        "views": 1218011,
         "basket": 0
       },
       {
         "name": "Menjadi Manajer: Chelsea",
         "ytId": "ZIQSqbeGPA8",
         "clips": 9,
-        "views": 27144,
+        "views": 32010,
         "basket": 0
       },
       {
         "name": "Pojok Debat 27 Nov",
         "ytId": "Uq3IWNQFI3c",
         "clips": 43,
-        "views": 603393,
+        "views": 614812,
         "basket": 0
       }
     ],
@@ -687,7 +825,7 @@ export const djarumReport: Report = {
         "account": "clipsbola4",
         "episode": "Pojok Debat 22 Okt",
         "ytId": "3CCZtbLJHYY",
-        "views": 284553,
+        "views": 284900,
         "url": "https://www.tiktok.com/@clipsbola4/video/7699456606995582228",
         "thumb": "/report/djarum/clip-7699456606995582228.webp"
       },
@@ -703,7 +841,7 @@ export const djarumReport: Report = {
         "account": "elmbun_clip",
         "episode": "Pojok Debat 9 Nov",
         "ytId": "ohgirJyyuG0",
-        "views": 202401,
+        "views": 212000,
         "url": "https://www.tiktok.com/@elmbun_clip/video/7706334555149585672",
         "thumb": "/report/djarum/clip-7706334555149585672.webp"
       },
@@ -711,7 +849,7 @@ export const djarumReport: Report = {
         "account": "finestfansemyu_",
         "episode": "Pojok Debat 9 Nov",
         "ytId": "ohgirJyyuG0",
-        "views": 184494,
+        "views": 191900,
         "url": "https://www.tiktok.com/@finestfansemyu_/video/7706173223041273096",
         "thumb": "/report/djarum/clip-7706173223041273096.webp"
       },
@@ -727,7 +865,7 @@ export const djarumReport: Report = {
         "account": "midoriyaizk1",
         "episode": "Pojok Debat 30 Okt",
         "ytId": "7kIYJj-tPu0",
-        "views": 144978,
+        "views": 145100,
         "url": "https://www.tiktok.com/@midoriyaizk1/video/7702841426035379464",
         "thumb": "/report/djarum/clip-7702841426035379464.webp"
       },
@@ -759,7 +897,7 @@ export const djarumReport: Report = {
         "account": "midoriyaizk1",
         "episode": "Pojok Debat 19 Okt",
         "ytId": "1CRwxGaSL3c",
-        "views": 116613,
+        "views": 116900,
         "url": "https://www.tiktok.com/@midoriyaizk1/video/7698387598418513170",
         "thumb": "/report/djarum/clip-7698387598418513170.webp"
       }
@@ -768,57 +906,57 @@ export const djarumReport: Report = {
       {
         "date": "21 Sep",
         "clips": 21,
-        "views": 291107
+        "views": 291469
       },
       {
         "date": "28 Sep",
         "clips": 3,
-        "views": 55764
+        "views": 55769
       },
       {
         "date": "5 Okt",
         "clips": 1,
-        "views": 4945
+        "views": 4986
       },
       {
         "date": "12 Okt",
         "clips": 28,
-        "views": 654889
+        "views": 656701
       },
       {
         "date": "19 Okt",
         "clips": 77,
-        "views": 1830618
+        "views": 1832933
       },
       {
         "date": "26 Okt",
         "clips": 98,
-        "views": 2814660
+        "views": 2825877
       },
       {
         "date": "2 Nov",
         "clips": 119,
-        "views": 1907366
+        "views": 1926148
       },
       {
         "date": "9 Nov",
         "clips": 50,
-        "views": 1207545
+        "views": 1231328
       },
       {
         "date": "16 Nov",
         "clips": 2,
-        "views": 824
+        "views": 874
       },
       {
         "date": "23 Nov",
         "clips": 51,
-        "views": 629576
+        "views": 645832
       },
       {
         "date": "30 Nov",
         "clips": 1,
-        "views": 961
+        "views": 990
       },
       {
         "date": "7 Des",
@@ -831,27 +969,27 @@ export const djarumReport: Report = {
       {
         "account": "midoriyaizk1",
         "clips": 99,
-        "views": 2797203
+        "views": 2811901
       },
       {
         "account": "clipsbola4",
         "clips": 58,
-        "views": 1665189
+        "views": 1680797
       },
       {
         "account": "clipeerss.._",
         "clips": 102,
-        "views": 1458161
+        "views": 1463055
       },
       {
         "account": "finestfansemyu_",
         "clips": 32,
-        "views": 1290373
+        "views": 1298989
       },
       {
         "account": "elmbun_clip",
         "clips": 31,
-        "views": 753299
+        "views": 768070
       },
       {
         "account": "clipst44",
@@ -861,67 +999,67 @@ export const djarumReport: Report = {
       {
         "account": "clippers_bola",
         "clips": 24,
-        "views": 386238
+        "views": 393684
       },
       {
         "account": "theatclipper",
         "clips": 6,
-        "views": 164910
+        "views": 165352
       },
       {
         "account": "kliptonyte_",
         "clips": 6,
-        "views": 156887
+        "views": 157690
       },
       {
         "account": "d20nnmn",
         "clips": 5,
-        "views": 56090
+        "views": 56357
       },
       {
         "account": "just4you3185",
         "clips": 4,
-        "views": 40198
+        "views": 40257
       },
       {
         "account": "ahmad.fahrudin47",
         "clips": 9,
-        "views": 24919
+        "views": 24982
       },
       {
         "account": "user4750912427578",
         "clips": 3,
-        "views": 18909
+        "views": 19208
       },
       {
         "account": "csltclip2",
         "clips": 8,
-        "views": 14720
+        "views": 17032
       },
       {
         "account": "stoneball88",
         "clips": 1,
-        "views": 12787
+        "views": 12900
       },
       {
         "account": "akbarhungkul3",
         "clips": 4,
-        "views": 7957
+        "views": 12117
       },
       {
         "account": "clipnoob61",
         "clips": 7,
-        "views": 2723
+        "views": 2772
       },
       {
         "account": "foofballframe.id",
         "clips": 2,
-        "views": 2653
+        "views": 2703
       },
       {
         "account": "tik.bol3",
         "clips": 1,
-        "views": 802
+        "views": 804
       }
     ]
   },
@@ -1064,19 +1202,19 @@ export const djarumReport: Report = {
       "name": "Pojok Debat",
       "done": 11,
       "target": 11,
-      "note": "Selesai: 10 episode + 1 bonus. Rata-rata 84.805 views per episode."
+      "note": "Selesai: 10 episode + 1 bonus. Rata-rata 85.132 views per episode."
     },
     {
       "name": "Menjadi Manajer",
       "done": 3,
       "target": 3,
-      "note": "Selesai. Rata-rata 191.687 views per episode."
+      "note": "Selesai. Rata-rata 205.423 views per episode."
     },
     {
       "name": "Creative Reels dan Highlight Reels",
-      "done": 17,
+      "done": 23,
       "target": 26,
-      "note": "13 creative + 13 highlight, mirror ke IG, TikTok, dan YT Shorts."
+      "note": "Creative 11 dari 13, highlight 12 dari 13. Mirror ke IG, TikTok, dan YT Shorts."
     },
     {
       "name": "Nobar offair",
@@ -1234,6 +1372,30 @@ export const djarumReport: Report = {
         {
           "label": "14 Des: Cole Palmer ternyata bukan pemain yang nggak bisa dijual!",
           "url": "https://www.tiktok.com/@geromball/video/7719145819852590344"
+        },
+        {
+          "label": "24 Des: Jadi Mbappe kapan ke Liverpool, Li?",
+          "url": "https://www.tiktok.com/@geromball/video/7722793987538423058"
+        },
+        {
+          "label": "25 Des: Pemain MU yang bisa masuk starting Arsenal",
+          "url": "https://www.tiktok.com/@geromball/video/7723203657012956423"
+        },
+        {
+          "label": "26 Des: Nuggy masih belum bisa dikalahkan",
+          "url": "https://www.tiktok.com/@geromball/video/7723393815024815368"
+        },
+        {
+          "label": "27 Des: Sangat kompak mereka bertiga ini",
+          "url": "https://www.tiktok.com/@geromball/video/7723800234152824065"
+        },
+        {
+          "label": "27 Des: Jadi Haaland musim depan ke Liverpool, Li?",
+          "url": "https://www.tiktok.com/@geromball/video/7723959586717256978"
+        },
+        {
+          "label": "28 Des: Sengit kali ini dari Ali & Hasan",
+          "url": "https://www.tiktok.com/@geromball/video/7724174994602839314"
         }
       ]
     }
