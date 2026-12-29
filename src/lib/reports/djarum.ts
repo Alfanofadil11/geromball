@@ -22,7 +22,7 @@ export const djarumReport: Report = {
   "updated": "28 Desember 2026",
   "summary": [
     {
-      "value": "17,28 jt",
+      "value": "17,30 jt",
       "label": "total views semua konten",
       "note": "long form YouTube, short form, dan clip clipper TikTok"
     },
@@ -37,9 +37,9 @@ export const djarumReport: Report = {
       "note": "23 reels di TikTok, IG, dan YT Shorts"
     },
     {
-      "value": "9,47 jt",
+      "value": "9,49 jt",
       "label": "views clip clipper TikTok",
-      "note": "451 clip dari 19 akun"
+      "note": "452 clip dari 19 akun"
     },
     {
       "value": "105",
@@ -713,19 +713,19 @@ export const djarumReport: Report = {
     },
     {
       "name": "Clip clipper TikTok",
-      "views": 9472907
+      "views": 9492607
     }
   ],
   "clippers": {
-    "clips": 451,
-    "views": 9472907,
+    "clips": 452,
+    "views": 9492607,
     "accounts": 19,
     "episodes": [
       {
         "name": "Pojok Debat 21 Sep",
         "ytId": "dRuQ_sOIT-E",
-        "clips": 15,
-        "views": 370050,
+        "clips": 16,
+        "views": 389750,
         "basket": 0
       },
       {
@@ -962,14 +962,19 @@ export const djarumReport: Report = {
         "date": "7 Des",
         "clips": 0,
         "views": 0
+      },
+      {
+        "date": "14 Des",
+        "clips": 1,
+        "views": 19700
       }
     ],
     "dailyUnit": "week",
     "accountsTop": [
       {
         "account": "midoriyaizk1",
-        "clips": 99,
-        "views": 2811901
+        "clips": 100,
+        "views": 2831601
       },
       {
         "account": "clipsbola4",
