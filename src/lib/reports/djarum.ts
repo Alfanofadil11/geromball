@@ -1,4 +1,4 @@
-// Generated from the Djarum Super phase 2 tracking data on 28 Desember 2026. Access code is sent separately.
+// Generated from the Djarum Super phase 2 tracking data on 30 Desember 2026. Access code is sent separately.
 import type { Report } from "./types";
 
 export const djarumReport: Report = {
@@ -18,23 +18,23 @@ export const djarumReport: Report = {
     "#fadadd"
   ],
   "title": "Report campaign Djarum Super × Geromball (Fase 2)",
-  "period": "21 September – 28 Desember 2026",
-  "updated": "28 Desember 2026",
+  "period": "21 September – 30 Desember 2026",
+  "updated": "30 Desember 2026",
   "summary": [
     {
-      "value": "17,30 jt",
+      "value": "18,13 jt",
       "label": "total views semua konten",
       "note": "long form YouTube, short form, dan clip clipper TikTok"
     },
     {
-      "value": "1,55 jt",
+      "value": "1,56 jt",
       "label": "views long form",
       "note": "14 episode, rata-rata 111 rb"
     },
     {
-      "value": "6,25 jt",
+      "value": "7,08 jt",
       "label": "views short form",
-      "note": "23 reels di TikTok, IG, dan YT Shorts"
+      "note": "24 reels di TikTok, IG, dan YT Shorts"
     },
     {
       "value": "9,49 jt",
@@ -53,7 +53,7 @@ export const djarumReport: Report = {
       "format": "Pojok Debat",
       "date": "21 Sep",
       "ytId": "dRuQ_sOIT-E",
-      "views": 108776,
+      "views": 108791,
       "likes": 1668,
       "comments": "357"
     },
@@ -62,7 +62,7 @@ export const djarumReport: Report = {
       "format": "Pojok Debat",
       "date": "27 Sep",
       "ytId": "vMTQ1wwcW1o",
-      "views": 37136,
+      "views": 37147,
       "likes": 380,
       "comments": "66"
     },
@@ -71,8 +71,8 @@ export const djarumReport: Report = {
       "format": "Menjadi Manajer",
       "date": "8 Okt",
       "ytId": "sdYH__Ltoi8",
-      "views": 230650,
-      "likes": 2859,
+      "views": 231850,
+      "likes": 2869,
       "comments": "571"
     },
     {
@@ -80,7 +80,7 @@ export const djarumReport: Report = {
       "format": "Pojok Debat",
       "date": "12 Okt",
       "ytId": "pHrNiePa7wg",
-      "views": 73125,
+      "views": 73150,
       "likes": 1139,
       "comments": "147"
     },
@@ -89,7 +89,7 @@ export const djarumReport: Report = {
       "format": "Pojok Debat",
       "date": "19 Okt",
       "ytId": "1CRwxGaSL3c",
-      "views": 92598,
+      "views": 92619,
       "likes": 1693,
       "comments": "317"
     },
@@ -98,7 +98,7 @@ export const djarumReport: Report = {
       "format": "Pojok Debat",
       "date": "22 Okt",
       "ytId": "3CCZtbLJHYY",
-      "views": 83485,
+      "views": 83510,
       "likes": 1440,
       "comments": "217"
     },
@@ -107,7 +107,7 @@ export const djarumReport: Report = {
       "format": "Pojok Debat",
       "date": "26 Okt",
       "ytId": "-P5nvkcZXWM",
-      "views": 119690,
+      "views": 119746,
       "likes": 1715,
       "comments": "304"
     },
@@ -116,7 +116,7 @@ export const djarumReport: Report = {
       "format": "Pojok Debat",
       "date": "30 Okt",
       "ytId": "7kIYJj-tPu0",
-      "views": 94849,
+      "views": 94874,
       "likes": 1371,
       "comments": "221"
     },
@@ -125,7 +125,7 @@ export const djarumReport: Report = {
       "format": "Pojok Debat",
       "date": "2 Nov",
       "ytId": "V73Wlwjmkh4",
-      "views": 79639,
+      "views": 79651,
       "likes": 1277,
       "comments": "294"
     },
@@ -134,8 +134,8 @@ export const djarumReport: Report = {
       "format": "Menjadi Manajer",
       "date": "4 Nov",
       "ytId": "YjlMz-UuGlE",
-      "views": 187961,
-      "likes": 2416,
+      "views": 188777,
+      "likes": 2425,
       "comments": "317"
     },
     {
@@ -143,7 +143,7 @@ export const djarumReport: Report = {
       "format": "Pojok Debat",
       "date": "5 Nov",
       "ytId": "88czLQ9VKOc",
-      "views": 73257,
+      "views": 73288,
       "likes": 1075,
       "comments": "246"
     },
@@ -152,7 +152,7 @@ export const djarumReport: Report = {
       "format": "Pojok Debat",
       "date": "9 Nov",
       "ytId": "ohgirJyyuG0",
-      "views": 88127,
+      "views": 88156,
       "likes": 1283,
       "comments": "312"
     },
@@ -161,8 +161,8 @@ export const djarumReport: Report = {
       "format": "Menjadi Manajer",
       "date": "25 Nov",
       "ytId": "ZIQSqbeGPA8",
-      "views": 197657,
-      "likes": 2670,
+      "views": 199523,
+      "likes": 2688,
       "comments": "321"
     },
     {
@@ -170,7 +170,7 @@ export const djarumReport: Report = {
       "format": "Pojok Debat",
       "date": "27 Nov",
       "ytId": "Uq3IWNQFI3c",
-      "views": 85770,
+      "views": 85836,
       "likes": 1081,
       "comments": "152"
     }
@@ -184,7 +184,7 @@ export const djarumReport: Report = {
         {
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@geromball/video/7690890114964147464",
-          "views": 709500
+          "views": 709700
         },
         {
           "platform": "IG Reels",
@@ -194,7 +194,7 @@ export const djarumReport: Report = {
         {
           "platform": "YT Shorts",
           "url": "https://www.youtube.com/shorts/mhx-SLcl2hY",
-          "views": 152983
+          "views": 153077
         }
       ],
       "thumb": "/report/djarum/sf-mhx-SLcl2hY.webp"
@@ -207,7 +207,7 @@ export const djarumReport: Report = {
         {
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@geromball/video/7691267164594048263",
-          "views": 204700
+          "views": 205500
         },
         {
           "platform": "IG Reels",
@@ -217,7 +217,7 @@ export const djarumReport: Report = {
         {
           "platform": "YT Shorts",
           "url": "https://www.youtube.com/shorts/5Fm0rymCt2U",
-          "views": 209221
+          "views": 209414
         }
       ],
       "thumb": "/report/djarum/sf-5Fm0rymCt2U.webp"
@@ -240,7 +240,7 @@ export const djarumReport: Report = {
         {
           "platform": "YT Shorts",
           "url": "https://www.youtube.com/shorts/BjW0TH0zZhw",
-          "views": 14806
+          "views": 14887
         }
       ],
       "thumb": "/report/djarum/sf-BjW0TH0zZhw.webp"
@@ -263,7 +263,7 @@ export const djarumReport: Report = {
         {
           "platform": "YT Shorts",
           "url": "https://www.youtube.com/shorts/URyiQK-QR-A",
-          "views": 7278
+          "views": 7887
         }
       ],
       "thumb": "/report/djarum/sf-nongkrong.webp"
@@ -276,7 +276,7 @@ export const djarumReport: Report = {
         {
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@geromball/video/7693140497686220039",
-          "views": 50300
+          "views": 50600
         },
         {
           "platform": "IG Reels",
@@ -286,7 +286,7 @@ export const djarumReport: Report = {
         {
           "platform": "YT Shorts",
           "url": "https://www.youtube.com/shorts/tiJW2O2e2_g",
-          "views": 53379
+          "views": 53501
         }
       ],
       "thumb": "/report/djarum/sf-tiJW2O2e2_g.webp"
@@ -299,7 +299,7 @@ export const djarumReport: Report = {
         {
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@geromball/video/7694286807831219462",
-          "views": 51100
+          "views": 51500
         },
         {
           "platform": "IG Reels",
@@ -309,7 +309,7 @@ export const djarumReport: Report = {
         {
           "platform": "YT Shorts",
           "url": "https://www.youtube.com/shorts/_Ne0rQkZux0",
-          "views": 44512
+          "views": 44687
         }
       ],
       "thumb": "/report/djarum/sf-_Ne0rQkZux0.webp"
@@ -322,7 +322,7 @@ export const djarumReport: Report = {
         {
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@geromball/video/7696100979808161031",
-          "views": 39600
+          "views": 39700
         },
         {
           "platform": "IG Reels",
@@ -332,7 +332,7 @@ export const djarumReport: Report = {
         {
           "platform": "YT Shorts",
           "url": "https://www.youtube.com/shorts/3D7RcS8TZ0s",
-          "views": 12482
+          "views": 12571
         }
       ],
       "thumb": "/report/djarum/sf-3D7RcS8TZ0s.webp"
@@ -345,7 +345,7 @@ export const djarumReport: Report = {
         {
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@geromball/video/7696200956337245447",
-          "views": 56600
+          "views": 56800
         },
         {
           "platform": "IG Reels",
@@ -355,7 +355,7 @@ export const djarumReport: Report = {
         {
           "platform": "YT Shorts",
           "url": "https://www.youtube.com/shorts/rZCPTBDjJDM",
-          "views": 24213
+          "views": 24314
         }
       ],
       "thumb": "/report/djarum/sf-rZCPTBDjJDM.webp"
@@ -368,7 +368,7 @@ export const djarumReport: Report = {
         {
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@geromball/video/7698710538850815240",
-          "views": 63600
+          "views": 63800
         },
         {
           "platform": "IG Reels",
@@ -378,7 +378,7 @@ export const djarumReport: Report = {
         {
           "platform": "YT Shorts",
           "url": "https://www.youtube.com/shorts/vGoWtHZ1woE",
-          "views": 22665
+          "views": 22821
         }
       ],
       "thumb": "/report/djarum/sf-vGoWtHZ1woE.webp"
@@ -391,7 +391,7 @@ export const djarumReport: Report = {
         {
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@geromball/video/7701322033870769415",
-          "views": 54100
+          "views": 54300
         },
         {
           "platform": "IG Reels",
@@ -401,7 +401,7 @@ export const djarumReport: Report = {
         {
           "platform": "YT Shorts",
           "url": "https://www.youtube.com/shorts/Gt5r0_BdVfs",
-          "views": 25349
+          "views": 25505
         }
       ],
       "thumb": "/report/djarum/sf-Gt5r0_BdVfs.webp"
@@ -414,7 +414,7 @@ export const djarumReport: Report = {
         {
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@geromball/video/7704287362687208722",
-          "views": 31600
+          "views": 31900
         },
         {
           "platform": "IG Reels",
@@ -424,7 +424,7 @@ export const djarumReport: Report = {
         {
           "platform": "YT Shorts",
           "url": "https://www.youtube.com/shorts/9GTaFDT3_yQ",
-          "views": 22485
+          "views": 22685
         }
       ],
       "thumb": "/report/djarum/sf-9GTaFDT3_yQ.webp"
@@ -437,7 +437,7 @@ export const djarumReport: Report = {
         {
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@geromball/video/7704398072750640391",
-          "views": 43500
+          "views": 43800
         },
         {
           "platform": "IG Reels",
@@ -447,7 +447,7 @@ export const djarumReport: Report = {
         {
           "platform": "YT Shorts",
           "url": "https://www.youtube.com/shorts/UXZY2HO7wKI",
-          "views": 11120
+          "views": 11862
         }
       ],
       "thumb": "/report/djarum/sf-song.webp"
@@ -460,7 +460,7 @@ export const djarumReport: Report = {
         {
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@geromball/video/7710616505091738887",
-          "views": 839400
+          "views": 863700
         },
         {
           "platform": "IG Reels",
@@ -470,7 +470,7 @@ export const djarumReport: Report = {
         {
           "platform": "YT Shorts",
           "url": "https://www.youtube.com/shorts/v3FYufqz5Lw",
-          "views": 45980
+          "views": 46189
         }
       ],
       "thumb": "/report/djarum/sf-v3FYufqz5Lw.webp"
@@ -483,7 +483,7 @@ export const djarumReport: Report = {
         {
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@geromball/video/7711139807010852103",
-          "views": 291200
+          "views": 294700
         },
         {
           "platform": "IG Reels",
@@ -493,7 +493,7 @@ export const djarumReport: Report = {
         {
           "platform": "YT Shorts",
           "url": "https://www.youtube.com/shorts/JVBc-S0gMc0",
-          "views": 157479
+          "views": 159784
         }
       ],
       "thumb": "/report/djarum/sf-JVBc-S0gMc0.webp"
@@ -506,7 +506,7 @@ export const djarumReport: Report = {
         {
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@geromball/video/7712093646371228936",
-          "views": 101200
+          "views": 106000
         },
         {
           "platform": "IG Reels",
@@ -516,7 +516,7 @@ export const djarumReport: Report = {
         {
           "platform": "YT Shorts",
           "url": "https://www.youtube.com/shorts/02uku_6qyBw",
-          "views": 21075
+          "views": 21339
         }
       ],
       "thumb": "/report/djarum/sf-02uku_6qyBw.webp"
@@ -529,15 +529,17 @@ export const djarumReport: Report = {
         {
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@geromball/video/7719060194034044168",
-          "views": 46400
+          "views": 48100
         },
         {
-          "platform": "IG Reels"
+          "platform": "IG Reels",
+          "url": "https://www.instagram.com/reel/Dg67JD3zDmd/",
+          "views": 78700
         },
         {
           "platform": "YT Shorts",
           "url": "https://www.youtube.com/shorts/j4IkubDXqIg",
-          "views": 14869
+          "views": 15661
         }
       ],
       "thumb": "/report/djarum/sf-j4IkubDXqIg.webp"
@@ -550,15 +552,17 @@ export const djarumReport: Report = {
         {
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@geromball/video/7719145819852590344",
-          "views": 48000
+          "views": 49900
         },
         {
-          "platform": "IG Reels"
+          "platform": "IG Reels",
+          "url": "https://www.instagram.com/reel/Dg7hwUUTeRm/",
+          "views": 154000
         },
         {
           "platform": "YT Shorts",
           "url": "https://www.youtube.com/shorts/ZyhKwiEemRM",
-          "views": 20684
+          "views": 21624
         }
       ],
       "thumb": "/report/djarum/sf-ZyhKwiEemRM.webp"
@@ -571,17 +575,17 @@ export const djarumReport: Report = {
         {
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@geromball/video/7722793987538423058",
-          "views": 392000
+          "views": 447200
         },
         {
           "platform": "IG Reels",
           "url": "https://www.instagram.com/reel/DhU1Fjyy_Ry/",
-          "views": 131000
+          "views": 135000
         },
         {
           "platform": "YT Shorts",
           "url": "https://www.youtube.com/shorts/4DYhZhvZqIM",
-          "views": 272518
+          "views": 287725
         }
       ],
       "thumb": "/report/djarum/sf-4DYhZhvZqIM.webp"
@@ -594,17 +598,17 @@ export const djarumReport: Report = {
         {
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@geromball/video/7723203657012956423",
-          "views": 63400
+          "views": 73700
         },
         {
           "platform": "IG Reels",
           "url": "https://www.instagram.com/reel/DhXqheTyEVW/",
-          "views": 44800
+          "views": 46400
         },
         {
           "platform": "YT Shorts",
           "url": "https://www.youtube.com/shorts/E2rN9BTNAfY",
-          "views": 45135
+          "views": 49420
         }
       ],
       "thumb": "/report/djarum/sf-E2rN9BTNAfY.webp"
@@ -617,17 +621,17 @@ export const djarumReport: Report = {
         {
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@geromball/video/7723393815024815368",
-          "views": 21100
+          "views": 25700
         },
         {
           "platform": "IG Reels",
           "url": "https://www.instagram.com/reel/DhZH6Y6BHFm/",
-          "views": 29400
+          "views": 32900
         },
         {
           "platform": "YT Shorts",
           "url": "https://www.youtube.com/shorts/TZ5ExOo6sIo",
-          "views": 12390
+          "views": 14476
         }
       ],
       "thumb": "/report/djarum/sf-TZ5ExOo6sIo.webp"
@@ -640,17 +644,17 @@ export const djarumReport: Report = {
         {
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@geromball/video/7723800234152824065",
-          "views": 228900
+          "views": 334200
         },
         {
           "platform": "IG Reels",
           "url": "https://www.instagram.com/reel/Dhb0HS1TglX/",
-          "views": 69400
+          "views": 75500
         },
         {
           "platform": "YT Shorts",
           "url": "https://www.youtube.com/shorts/dbY7HcU6fuo",
-          "views": 134694
+          "views": 184904
         }
       ],
       "thumb": "/report/djarum/sf-dbY7HcU6fuo.webp"
@@ -663,17 +667,17 @@ export const djarumReport: Report = {
         {
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@geromball/video/7723959586717256978",
-          "views": 117000
+          "views": 173500
         },
         {
           "platform": "IG Reels",
           "url": "https://www.instagram.com/reel/Dhc60H7SMLr/",
-          "views": 31700
+          "views": 35700
         },
         {
           "platform": "YT Shorts",
           "url": "https://www.youtube.com/shorts/4YQYsXr377M",
-          "views": 88397
+          "views": 118693
         }
       ],
       "thumb": "/report/djarum/sf-4YQYsXr377M.webp"
@@ -686,30 +690,53 @@ export const djarumReport: Report = {
         {
           "platform": "TikTok",
           "url": "https://www.tiktok.com/@geromball/video/7724174994602839314",
-          "views": 61400
+          "views": 118900
         },
         {
           "platform": "IG Reels",
           "url": "https://www.instagram.com/reel/DheaAHtzZq2/",
-          "views": 17200
+          "views": 24400
         },
         {
           "platform": "YT Shorts",
           "url": "https://www.youtube.com/shorts/Obs1CZkJPq0",
-          "views": 38293
+          "views": 71098
         }
       ],
       "thumb": "/report/djarum/sf-Obs1CZkJPq0.webp"
+    },
+    {
+      "sow": "Reels",
+      "title": "Double Pivot diadu, siapa yang menang?",
+      "date": "29 Des",
+      "posts": [
+        {
+          "platform": "TikTok",
+          "url": "https://www.tiktok.com/@geromball/video/7724552615119342855",
+          "views": 39700
+        },
+        {
+          "platform": "IG Reels",
+          "url": "https://www.instagram.com/reel/DhhCOMJz_Cr/",
+          "views": 36400
+        },
+        {
+          "platform": "YT Shorts",
+          "url": "https://www.youtube.com/shorts/YKQroWGWZB8",
+          "views": 23987
+        }
+      ],
+      "thumb": "/report/djarum/sf-YKQroWGWZB8.webp"
     }
   ],
   "channels": [
     {
       "name": "Long form YouTube",
-      "views": 1552720
+      "views": 1556918
     },
     {
       "name": "Short form",
-      "views": 6254355
+      "views": 7084259
     },
     {
       "name": "Clip clipper TikTok",
@@ -1207,19 +1234,19 @@ export const djarumReport: Report = {
       "name": "Pojok Debat",
       "done": 11,
       "target": 11,
-      "note": "Selesai: 10 episode + 1 bonus. Rata-rata 85.132 views per episode."
+      "note": "Selesai: 10 episode + 1 bonus. Rata-rata 85.161 views per episode."
     },
     {
       "name": "Menjadi Manajer",
       "done": 3,
       "target": 3,
-      "note": "Selesai. Rata-rata 205.423 views per episode."
+      "note": "Selesai. Rata-rata 206.717 views per episode."
     },
     {
       "name": "Creative Reels dan Highlight Reels",
-      "done": 23,
+      "done": 24,
       "target": 26,
-      "note": "Creative 11 dari 13, highlight 12 dari 13. Mirror ke IG, TikTok, dan YT Shorts."
+      "note": "Creative 12 dari 13, highlight 12 dari 13. Mirror ke IG, TikTok, dan YT Shorts."
     },
     {
       "name": "Nobar offair",
@@ -1401,6 +1428,10 @@ export const djarumReport: Report = {
         {
           "label": "28 Des: Sengit kali ini dari Ali & Hasan",
           "url": "https://www.tiktok.com/@geromball/video/7724174994602839314"
+        },
+        {
+          "label": "29 Des: Double Pivot diadu, siapa yang menang?",
+          "url": "https://www.tiktok.com/@geromball/video/7724552615119342855"
         }
       ]
     }
